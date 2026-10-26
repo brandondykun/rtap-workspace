@@ -1,0 +1,6 @@
+# Project repos, each with its own git history
+/map/
+/api/
+
+.DS_Store
+.claude/settings.local.json
