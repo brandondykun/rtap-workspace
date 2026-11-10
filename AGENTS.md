@@ -9,7 +9,7 @@ This folder and each project below is its own git repo. Commit to each repo sepa
 | Path   | What                                                                           | Instructions                         |
 | ------ | ------------------------------------------------------------------------------ | ------------------------------------ |
 | `map/` | Expo / React Native mobile app (WatermelonDB local storage, Mapbox)            | `map/AGENTS.md`, `map/.claude/skills` |
-| `api/` | Django REST Framework backend, Dockerized, Postgres (managed), on DigitalOcean | `api/CLAUDE.md`, `api/.claude/skills` |
+| `api/` | Django REST Framework backend, Dockerized, Postgres (managed), on DigitalOcean | `api/AGENTS.md`, `api/.claude/skills`  |
 | `.`    | Shared rules, settings and cross-repo docs/plans (`docs/`)                     | this file                            |
 
 ## Before working in a repo
