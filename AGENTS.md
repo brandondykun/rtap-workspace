@@ -10,11 +10,12 @@ This folder and each project below is its own git repo. Commit to each repo sepa
 | ------ | ------------------------------------------------------------------------------ | ------------------------------------ |
 | `map/` | Expo / React Native mobile app (WatermelonDB local storage, Mapbox)            | `map/AGENTS.md`, `map/.claude/skills` |
 | `api/` | Django REST Framework backend, Dockerized, Postgres (managed), on DigitalOcean | `api/AGENTS.md`, `api/.claude/skills`  |
+| `web/` | Next.js marketing site (and future web app), deployed on Vercel                | `web/AGENTS.md`                       |
 | `.`    | Shared rules, settings and cross-repo docs/plans (`docs/`)                     | this file                            |
 
 ## Before working in a repo
 
-Each repo's instructions and skills load the first time a file in it is read. Before starting a task in `map/` or `api/`, read a file in that repo (e.g. its `AGENTS.md` / `CLAUDE.md`) so its rules and skills are active.
+Each repo's instructions and skills load the first time a file in it is read. Before starting a task in `map/`, `api/` or `web/`, read a file in that repo (e.g. its `AGENTS.md` / `CLAUDE.md`) so its rules and skills are active.
 
 ## Cross-repo rules
 

@@ -1,6 +1,10 @@
 # Project repos, each with its own git history
 /map/
 /api/
+/web/
 
 .DS_Store
 .claude/settings.local.json
+
+# Brainstorming mockups and plan-execution scratch
+.superpowers/
