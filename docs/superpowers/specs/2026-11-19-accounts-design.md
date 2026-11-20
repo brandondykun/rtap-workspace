@@ -106,9 +106,10 @@ Locate. Coordinate. Dominate.") on the left, the form on the right.
 - **Unconfirmed accounts** can sign in on any phone (the server allows it); cloud features stay locked until confirmed.
 - **Leaving Confirm email** is fine: the user stays signed in but unconfirmed; the Account screen prompts them to finish.
 - **Change** on Confirm email opens a field to fix the email (new server endpoint below) and sends a new code there.
-- Terms and Privacy Policy links open the website's `/terms` and `/privacy` pages. Both exist in `web/` but are marked
-  draft for owner review; before 2.0 ships they must be final and cover accounts and account deletion (a `web/` task,
-  not part of this step).
+- Terms and Privacy Policy links open the website's `/terms` and `/privacy` pages. Next to the checkbox the app shows
+  each one's "Updated" date, fetched from the server (left out if it can't be fetched). Both pages exist in `web/` but
+  are marked draft for owner review; before 2.0 ships they must be final and cover accounts and account deletion (a
+  `web/` task, with a new published version in the admin, not part of this step).
 
 ## Callsign
 
@@ -156,20 +157,33 @@ Locate. Coordinate. Dominate.") on the left, the form on the right.
    - The new email must be free (same rules and wording as register).
    - Sends a new code to the new address and cancels the old one; same rate limits as resend.
    - Returns the updated user.
-2. **Record terms agreement, with versions** (the user's decision).
-   - Register takes a required `accepted_terms: true`.
-   - The server records **which versions** were agreed to, not just when: the versions current on the server at that
-     moment, never a version sent by the app (an old app could claim a version the person never saw; the app's links
-     always open the live pages).
-   - **A version is the page's "Updated" date** as shown on the website (e.g. `2026-11-11`), so a stored version can be
-     matched to the page by eye. Terms and Privacy Policy have separate versions.
-   - **Current versions live in Site settings:** `terms_version` and `privacy_version`, both starting at `2026-11-11`
-     (today's pages), not blank. Help text: "When you publish a changed page on the website, set this to its Updated
-     date." Changing them needs no code change or deploy.
-   - **Each agreement is its own record** (`TermsAcceptance`: user, terms version, privacy version, accepted at), so a
-     future re-agreement adds a row instead of overwriting. One row per account in this step; deleted with the
-     account. Shown read-only on the user's admin page.
+2. **Terms and Privacy Policy stored on the server, with versions; record exactly which ones were agreed to**
+   (the user's decision).
+   - **Each version is a record** holding the full text: kind (Terms or Privacy Policy), version, title, the text in
+     Markdown, and when it was published. Terms and Privacy Policy have separate versions.
+   - **A version is a date** (e.g. `2026-11-11`), shown as "Updated 2026-11-11" wherever the text is shown, so a
+     stored version can be matched by eye. One version per kind per date.
+   - **Published versions are never edited or deleted.** Changing the text means publishing a new version; old ones
+     stay as they were, so what someone agreed to can always be shown word for word.
+   - **Admin flow:** write a new version as a draft (editable), then publish it (it becomes read-only). A new version's
+     date must be later than the current one's.
+   - **Current = the newest published version** of each kind. There's nothing to keep in step by hand.
+   - Register takes a required `accepted_terms: true`. The server records the **current published Terms and Privacy
+     Policy records** at that moment, never a version sent by the app (an old app could claim a version the person
+     never saw).
+   - **Each agreement is its own record** (`TermsAcceptance`: user, the Terms version record, the Privacy Policy
+     version record, accepted at), so a future re-agreement adds a row instead of overwriting. One row per account in
+     this step; deleted with the account. A version someone agreed to can't be deleted. Shown read-only on the user's
+     admin page.
+   - **Public endpoints** (no sign-in) serve the current version of each kind, any older version, and the list of
+     versions. The app uses them to show the "Updated" date on Create account; the website will use them later.
+   - **Seeded:** a data migration loads today's website Terms and Privacy Policy text, converted to Markdown, as
+     published version `2026-11-11` of each. If the owner changes the text before 2.0 ships, they publish a new
+     version (no one has registered yet, so nothing is lost).
    - Asking existing users to agree again when a version changes is not in this step; this keeps it possible.
+   - **The website (later, a `web/` task):** keeps its own copy of the pages until the API is deployed, then reads the
+     current text from these endpoints, so publishing in the admin updates the website too. Until then, an edit to
+     the website's copy must also be published in the admin; that's the one temporary gap.
 
 Both get tests, accurate OpenAPI docs (tags, summaries, descriptions, like the rest), and a regenerated schema. Then
 `map/` regenerates its types.
@@ -199,7 +213,9 @@ Both get tests, accurate OpenAPI docs (tags, summaries, descriptions, like the r
 - One-time note: shows for an existing 1.0 install, never for a new install, gone after it's opened or closed.
 - Callsign rules above.
 - Server: change email (unconfirmed only, taken email, new code sent, old code dead, rate limit); register refuses
-  without `accepted_terms`, and records an acceptance row with the site's current versions and the time.
+  without `accepted_terms`, and records an acceptance row pointing at the current published Terms and Privacy Policy
+  versions and the time; published versions can't be edited or deleted; drafts aren't current or public; the public
+  endpoints return the current, a given and the list of versions; the seed migration loads `2026-11-11`.
 
 ## Left to the builder
 
