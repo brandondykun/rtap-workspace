@@ -82,7 +82,7 @@ Locate. Coordinate. Dominate.") on the left, the form on the right.
 | # | Screen | Contents and behaviour |
 |---|---|---|
 | 1 | Sign in | Email, password (show/hide eye), Forgot?, SIGN IN, OR, CONTINUE WITHOUT AN ACCOUNT, "New to RTAP? Create account". |
-| 2 | Create account | Email, password with a 4-step strength meter, confirm password with a match tick, Terms + Privacy Policy checkbox, CREATE ACCOUNT, "Already have an account? Sign in". No callsign field: the phone's callsign, if any, is sent with it. |
+| 2 | Create account | Email, password with a 4-step strength meter (its eye shows what was typed; no confirm field, the user's decision 2026-11-20: a second password field made iOS reload the keyboard), Terms + Privacy Policy checkbox, CREATE ACCOUNT, "Already have an account? Sign in". No callsign field: the phone's callsign, if any, is sent with it. |
 | 3 | Confirm email | Six digit boxes (paste and the phone's one-time-code autofill fill all six), the address with **Change**, VERIFY (dimmed until six digits), "Didn't get it? Check your spam folder." and RESEND CODE. |
 | 4 | Forgot password | Email → sends a code. Always says "If that email has an account, we sent a code" (the server never reveals whether it exists). |
 | 5 | Reset password | Code + new password (with the same meter). Success signs the user in. 4 and 5 may be one screen in two steps. |
