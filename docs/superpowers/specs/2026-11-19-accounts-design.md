@@ -156,8 +156,20 @@ Locate. Coordinate. Dominate.") on the left, the form on the right.
    - The new email must be free (same rules and wording as register).
    - Sends a new code to the new address and cancels the old one; same rate limits as resend.
    - Returns the updated user.
-2. **Record terms agreement.** Register takes a required `accepted_terms: true` and stores when it was given
-   (`terms_accepted_at`). Additive migration. Shown read-only in the admin.
+2. **Record terms agreement, with versions** (the user's decision).
+   - Register takes a required `accepted_terms: true`.
+   - The server records **which versions** were agreed to, not just when: the versions current on the server at that
+     moment, never a version sent by the app (an old app could claim a version the person never saw; the app's links
+     always open the live pages).
+   - **A version is the page's "Updated" date** as shown on the website (e.g. `2026-11-11`), so a stored version can be
+     matched to the page by eye. Terms and Privacy Policy have separate versions.
+   - **Current versions live in Site settings:** `terms_version` and `privacy_version`, both starting at `2026-11-11`
+     (today's pages), not blank. Help text: "When you publish a changed page on the website, set this to its Updated
+     date." Changing them needs no code change or deploy.
+   - **Each agreement is its own record** (`TermsAcceptance`: user, terms version, privacy version, accepted at), so a
+     future re-agreement adds a row instead of overwriting. One row per account in this step; deleted with the
+     account. Shown read-only on the user's admin page.
+   - Asking existing users to agree again when a version changes is not in this step; this keeps it possible.
 
 Both get tests, accurate OpenAPI docs (tags, summaries, descriptions, like the rest), and a regenerated schema. Then
 `map/` regenerates its types.
@@ -187,7 +199,7 @@ Both get tests, accurate OpenAPI docs (tags, summaries, descriptions, like the r
 - One-time note: shows for an existing 1.0 install, never for a new install, gone after it's opened or closed.
 - Callsign rules above.
 - Server: change email (unconfirmed only, taken email, new code sent, old code dead, rate limit); register refuses
-  without `accepted_terms` and records the time.
+  without `accepted_terms`, and records an acceptance row with the site's current versions and the time.
 
 ## Left to the builder
 
