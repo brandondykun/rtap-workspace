@@ -248,10 +248,9 @@ streams:
   Subscription | null` (null when missing or `Date.parse(expires_at) <= now`); `subscriptionText(sub, now) -> {title:
   string; detail: string | null}`.
 
-- [ ] **Step 1: Failing tests.** `subscription.test.ts`: `subscriptionText(null)` → `{title: 'Free', detail: null}`
-  (Ruling: the row already says "Free", the user's approved copy, rather than the spec's "No subscription");
-  active team sub expiring 2026-12-07T14:05 local → `{title: 'Team', detail: 'Active until 7 Dec 2026, 14:05'}`;
-  expired → Free. `AccountScreen.test.tsx`: the Subscription row shows "Team" and the detail for a user with one.
+- [ ] **Step 1: Failing tests.** `subscription.test.ts`: `subscriptionText(null)` → `{title: 'No subscription', detail:
+  null}` (the user's choice; replaces today's "Free" and its TODO comment); active team sub expiring 2026-12-07T14:05 local → `{title: 'Team', detail: 'Active until 7 Dec 2026, 14:05'}`;
+  expired → No subscription. `AccountScreen.test.tsx`: the Subscription row shows "Team" and the detail for a user with one.
   `MissionsDevMenu.test.tsx`: "Start test subscription" calls `POST /api/v1/subscriptions/test/`, then `refreshMe`, and
   toasts info `Test subscription active until 14:15.` (emphasis the time).
 - [ ] **Step 2:** `npx jest src/features/account src/features/dev` → FAIL.
