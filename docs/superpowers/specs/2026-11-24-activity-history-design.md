@@ -91,7 +91,9 @@ teammates' names show automatically once sharing lands.
   so there is no pull to refresh; new synced events appear on their own.
 - **Messages:**
   - Nothing yet: "No changes yet."
-  - The end of the list: "Changes older than 30 days aren't kept."
+  - The end of the list, only when the mission was created more than 30 days ago: "Changes older than 30 days aren't
+    kept." Creating the mission is itself in its history, so an older mission has had entries dropped; a newer one
+    hasn't, and its list simply ends at its first entry. No extra tracking.
   - A mission that syncs while the account isn't syncing (lapsed or signed out): a line above the list, "Your team's
     changes stop at <date>, when syncing stopped. Turn your subscription back on to catch up."
 
