@@ -71,7 +71,8 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 | `This mission hasn't uploaded yet, so it can't be shared. Stay connected; sharing starts once it has uploaded.` | Team on a mission not uploaded yet |
 | `You're no longer in this mission, so there's no team to show. Go back to Missions; a notice there says what happened.` | Team on a departing mission |
 | `That isn't a public ID. Check it and type it again; it looks like ABCD-2345.` | Under the typed-ID field |
-| `Invite sent to <callsign or ID>` | Toast after an invite (typed or scanned) |
+| `Invite sent to <callsign or ID>` | Toast after an invite (typed or scanned), shown on Team |
+| `Updating pending invites…` + spinner | Under Pending invites while they're fetched again: back from the scanner, or after a typed invite |
 | `Reset the code? The old code stops working.` (**exact**) | Reset code confirm |
 | `They're no longer in this mission. There's nothing else to do.` | Toast when Force remove finds them already gone (the confirm closes) |
 | `This mission is in another account's missions on this phone, so it stays on this device. Sign in to that account to sync and share it.` | Team (and Activity) on another account's missions while signed in and subscribed |
@@ -82,6 +83,7 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 | String | Where |
 | --- | --- |
 | `Scan a person's code to invite them.` / `Scan a mission's code to request to join.` | Scanner prompt |
+| `Sending the invite…` / `Sending your request to join…` + spinner | Scanner, while a scanned code's invite or request is sent |
 | `That's a mission code. Scan a person's code to invite them.` (**exact**) | Wrong kind |
 | `That's a person's code. Scan a mission's code to request to join.` (**exact**) | Wrong kind |
 | `That isn't an RTAP code. Scan a code shown in the RTAP app.` (**exact**) | Unknown QR |
