@@ -367,7 +367,10 @@ tombstone on the departure copy's id, so a later departure's copy was refused an
   leave. The departure copy id is UUIDv5 of `departure:<public_id>:<token>:<original id>`, so every phone of the
   account still builds one shared copy for that departure, and a copy deleted after an earlier departure can never
   block a later one. The token reaches phones through the synced member row (departing), `GET departures/` and the
-  `mission_departing` error data. Lapsed copies keep their per-mission ids (they are refreshed, not repeated).
+  `mission_departing` error data. Lapsed copies have per-mission ids for each lapse: UUIDv5 of
+  `lapsed:<public_id>:<lapse>:<original id>`, the lapse being when the account's latest ended subscription ended
+  (`subscription_ended_at` on `GET /me/`, in ms; `none` if none has), so a copy deleted after one lapse never swallows
+  the next lapse's edits.
 - **Messages.** Every message, especially failures, says plainly what happened and the next step. No bare codes.
 - **Shared missions stand out on the Missions list**: a clear shared mark with the member count (e.g. "Shared · 4"),
   and "Owner" or "Member", so they are easy to tell from missions only on this phone. The builder picks the visual in
