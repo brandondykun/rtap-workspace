@@ -127,6 +127,17 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 - `<name> was removed from this phone by its owner.`
 - `<name> is no longer on this phone.`
 
+## Map popup when the open mission goes (never says who)
+
+`<next>` is `Your copy is kept on this phone: open it to keep working, or go to Missions.` with a copy, else `Go to Missions to open another mission.` Buttons: **Open my copy** (only with a copy) and **Go to Missions**.
+
+| Title | Message | When |
+| --- | --- | --- |
+| `Removed from mission` | `You've been removed from <name>. <next>` | Removed or force removed |
+| `Mission deleted` | `<Name> has been deleted. <next>` | The owner deleted it |
+| `You left this mission` | `You left <name> on another phone. <next>` | Left on the account's other phone |
+| `Mission no longer available` | `<Name> is no longer on this phone. <next>` | Reason not known |
+
 ## Lapsed subscription
 
 | String | Where |
