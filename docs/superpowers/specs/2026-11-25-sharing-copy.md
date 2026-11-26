@@ -62,7 +62,7 @@ Decline (invite or request) `tap Decline again`; Approve `tap Approve again`; Ca
 Reset code `tap Reset again`; Members can invite `change the switch again`; loading Team `tap Try again`;
 Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 
-## Team menu
+## Team screen
 
 | String | Where |
 | --- | --- |
@@ -85,7 +85,7 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 | `That's a mission code. Scan a person's code to invite them.` (**exact**) | Wrong kind |
 | `That's a person's code. Scan a mission's code to request to join.` (**exact**) | Wrong kind |
 | `That isn't an RTAP code. Scan a code shown in the RTAP app.` (**exact**) | Unknown QR |
-| `There's no mission to invite them to. Open the scanner from a mission's Team menu to invite someone.` | Person code with no mission |
+| `There's no mission to invite them to. Open the scanner from a mission's Team screen to invite someone.` | Person code with no mission |
 | `Request sent to <name>` (**exact**) | Toast after a join request |
 | `Camera access is off, so codes can't be scanned. Tap Open Settings, turn on Camera, then come back.` | Camera denied for good (button `Open Settings`) |
 | `Camera access is off, so codes can't be scanned. Tap Allow camera to turn it on.` | Camera denied, can ask again (button `Allow camera`) |
