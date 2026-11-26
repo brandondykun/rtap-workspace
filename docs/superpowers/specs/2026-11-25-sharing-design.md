@@ -104,6 +104,19 @@ Fixed first, each with its own diagnosis (they are bugs, not design):
 2. An innocent restored PUT in a refused range is marked `restore_refused`. A `restore_refused` mission has no in-app
    recovery today; the fix must leave the user a way out (never lose data).
 
+**Restores are invisible to the user (decided 2026-11-25).** The user found the "restored copy" confusing: a mission
+vanishing and coming back as "Op Alpha (restored)". The safety net stays (the engine deletes refused rows, so the app
+puts them back under a new internal id), but the user never sees it:
+
+- A restored mission keeps its name (no " (restored)"); a restored item keeps its place and name. New ids are never
+  shown.
+- A row refused even after being restored (`restore_refused`) is listed in Activity as: "<lead> didn't sync. It's
+  saved on this phone." / "Tap Try again. If it still doesn't sync, we've been told and an update will fix it." with a
+  **Try again** button (replacing Got it). Try again puts it back from the hidden originals and uploads it again
+  right away. The automatic retry after an app update stays.
+- While refused, it can't be on the map: the engine would delete it again, and putting it back each time would loop
+  uploads. It stays saved on the phone, hidden, and listed in Activity until Try again succeeds.
+
 ## Design
 
 ### Server: data
