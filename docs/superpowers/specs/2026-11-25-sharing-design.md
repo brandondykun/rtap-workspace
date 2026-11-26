@@ -210,6 +210,12 @@ Fixed first, each with its own diagnosis (they are bugs, not design):
 - Helpers: `myRole(missionId)` → `owner` | `member` | `departing` | `local` (not shared / file doesn't sync), and
   `canInvite(missionId)`. Lapsed = last known `/me` has no active subscription.
 
+### App: what the user sees
+
+The builder lays out every new piece (Team panel, My code, scanner, invites and requests, notices, view-only banner)
+in the app's existing patterns. Once it's built, the user reviews the pieces on the phone, makes proper designs, and
+hands them back for final styling (the user's plan, 2026-11-25). Function first; no pixel polish in this step.
+
 ### App: Team panel
 
 Opened from the mission's menu ("Team"), in the existing side-panel style, following the map card standards
