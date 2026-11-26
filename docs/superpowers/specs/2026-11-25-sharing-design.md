@@ -116,6 +116,9 @@ puts them back under a new internal id), but the user never sees it:
   right away. The automatic retry after an app update stays.
 - While refused, it can't be on the map: the engine would delete it again, and putting it back each time would loop
   uploads. It stays saved on the phone, hidden, and listed in Activity until Try again succeeds.
+- **A refused whole mission** has no Activity to open (Activity lives inside a mission). It stays in the Missions list
+  where it was, as a card built from its hidden originals (name, counts): dimmed, "Didn't sync. It's saved on this
+  phone.", with **Try again**. It can't be opened until it syncs. This closes a gap that exists today too.
 
 ## Design
 
