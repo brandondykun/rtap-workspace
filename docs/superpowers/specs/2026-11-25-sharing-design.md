@@ -348,3 +348,27 @@ mission would be refused as plain `forbidden` and lost when PowerSync removes th
 - Request refresh intervals; whether `already_requested` is an error or returns the existing request.
 - Exact event kinds for requests; admin layout.
 - File layout in both repos.
+
+## Revision 2026-11-26: leave asks about the copy; a fresh copy per departure; clear messages; shared missions stand out
+
+Decided by the user after the build's final review found that a refused Leave deleted its copy, which left a server
+tombstone on the departure copy's id, so a later departure's copy was refused and lost.
+
+- **Leave asks.** Tapping Leave asks "Leave <name>? You won't see your team's changes any more." with **Keep a copy**,
+  **Leave without a copy** and **Cancel**. Keep: copy, then leave. Without a copy: no copy, just leave; the mission
+  goes from the phone. Leave is only possible online and signed in: checked first, before any copy, with a message
+  saying so ("You're offline. Connect to the internet, then tap Leave again."). If the server still refuses after a
+  copy was made, the copy is **kept** (never deleted) and the message says what happened and what to do.
+- **The account's other phones follow the choice.** The server records it; a phone that later gets `mission_departing`
+  for that leave copies its unsent edits into the copy if the user kept one, and drops them with the mission if not,
+  with a notice saying which ("You left <name> on another phone and kept a copy." / "...without keeping a copy.").
+- **A fresh copy per departure.** Each departure has a server-issued departure token (a UUID). For a removal or a
+  deleted mission the server makes it when the membership ends; for a leave the phone makes it and sends it with the
+  leave. The departure copy id is UUIDv5 of `departure:<public_id>:<token>:<original id>`, so every phone of the
+  account still builds one shared copy for that departure, and a copy deleted after an earlier departure can never
+  block a later one. The token reaches phones through the synced member row (departing), `GET departures/` and the
+  `mission_departing` error data. Lapsed copies keep their per-mission ids (they are refreshed, not repeated).
+- **Messages.** Every message, especially failures, says plainly what happened and the next step. No bare codes.
+- **Shared missions stand out on the Missions list**: a clear shared mark with the member count (e.g. "Shared · 4"),
+  and "Owner" or "Member", so they are easy to tell from missions only on this phone. The builder picks the visual in
+  existing patterns; the user restyles later.
