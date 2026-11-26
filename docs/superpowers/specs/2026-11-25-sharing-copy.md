@@ -1,0 +1,134 @@
+# Sharing copy for sign-off
+
+Every user-facing sharing string, and where it shows. Almost all of them live in
+`map/src/features/sharing/messages.ts`. Strings marked **exact** are fixed by global-constraints.md and were not
+changed. `<again>` stands for the retry step for the action the user was taking (see the table at the end).
+
+## Shared mark (mission cards: Missions list and the Current mission card in the main menu)
+
+| String | Where |
+| --- | --- |
+| `Shared · <n>` (team icon in front) | Mark under the mission name; `<n>` = active members, you included. Only when someone else is in it (`<n>` ≥ 2): a mission only you are in (uploaded or not) has no mark |
+| `Owner` / `Member` | Same mark, after a divider |
+| `Shared mission, <n> members, you're the owner` / `... you're a member` | Screen reader label of the mark and the card's hint (after `Last opened`) |
+
+## Server refusals and connection failures (`sharingMessage`)
+
+Shown as a toast (Team actions, Accept/Decline/Cancel on Missions), under the field (typed-ID invite), in the
+scanner panel, or in the confirm dialog (Reset code, Force remove).
+
+| Code | String |
+| --- | --- |
+| offline (sending) | `You're offline, so nothing was sent. Connect to the internet, then <again>.` |
+| offline (loading Team) | `You're offline. Connect to the internet, then tap Try again.` |
+| unavailable | `Sharing isn't available in this version of RTAP. Update the app to share missions.` |
+| unknown (server error) | `Something went wrong on the server, so it didn't go through. Wait a moment, then <again>.` (loading Team: `Something went wrong on the server. Wait a moment, then tap Try again.`) |
+| rate_limited | `Too many tries in a short time. Wait <30 seconds / 1 second / 5 minutes / a minute>, then <again>.` |
+| subscription_required | `Sharing needs an active subscription, and this account doesn't have one. Your missions still work on this phone; once you've subscribed, <again>.` |
+| sharing_disabled | `Sharing is switched off for now, so it didn't go through. Your missions still work on this phone; <again> later.` |
+| not_authenticated / session_revoked / token_invalid | `Your sign-in has ended on this phone. Sign in again, then <again>.` |
+| account_disabled | `This account has been disabled, so it can't share. Contact support if you think that's a mistake.` |
+| account_pending_deletion | `This account is set to be deleted, so it can't share. Sign in again and keep the account, then <again>.` |
+| email_not_confirmed | `Your email isn't confirmed yet, so you can't share. Enter the code we emailed you, then <again>.` |
+| callsign_required (**exact**) | `Set a callsign so your team can see who you are` |
+| not_allowed_to_invite | `Only the owner can invite or approve people in this mission right now. Ask the owner, or ask them to turn on Members can invite.` |
+| not_mission_owner | `Only the mission's owner can do that. Ask the owner to do it.` |
+| not_mission_owner (cancel invite) | `Only the person who sent this invite or the mission's owner can cancel it. Ask one of them to.` |
+| user_not_found | `No account has that ID. Check it with your teammate, then <again>.` |
+| cannot_invite_self | `That's your own ID. Scan or type your teammate's ID instead.` |
+| already_invited | `They already have an invite to this mission. Ask them to accept it on their Missions list.` |
+| already_requested | `You've already asked to join that mission. Wait for an answer; your request is under My requests on Missions.` |
+| join_code_invalid | `That code doesn't work any more; the owner may have reset it. Ask for the mission's current code and scan that.` |
+| owner_cannot_leave | `You own this mission, so you can't leave it. Delete it from your Missions list instead.` |
+| already_member (invite) | `They're already in this mission, so there's nothing to send.` |
+| already_member (approve) | `They're already in this mission, so there's nothing to approve.` |
+| already_member (scan to join, accept) | `You're already in that mission. It shows on your Missions list once it syncs.` |
+| already_member (other) | `They're already in this mission, so there's nothing else to do.` |
+| mission_full (invite) | `This mission has no free seats, so the invite wasn't sent. Someone has to leave or be removed first, then send the invite again.` |
+| mission_full (approve) | `This mission has no free seats, so they weren't added. Someone has to leave or be removed first, then tap Approve again.` |
+| mission_full (scan to join) | `That mission has no free seats, so your request wasn't sent. Ask its owner to make room, then scan the code again.` |
+| mission_full (accept) | `That mission has no free seats, so you couldn't join. Ask its owner to make room, then tap Accept again.` |
+| mission_full (other) | `This mission has no free seats. Someone has to leave or be removed first, then <again>.` |
+| not_found (accept / decline invite) | `That invite is no longer open: it was cancelled or already answered. The list is up to date now.` |
+| not_found (cancel / dismiss my request) | `That request is already gone. The list is up to date now.` |
+| not_found (approve / decline request) | `That request is no longer waiting: it was withdrawn or already answered. The list is up to date now.` |
+| not_found (cancel invite) | `That invite is already gone: it was answered or cancelled. The list is up to date now.` |
+| not_found (remove member) | `They're no longer in this mission. There's nothing else to do.` |
+| not_found (other) | `This mission isn't shared with you any more: it was deleted, or you're no longer in it. Your Missions list catches up when it syncs.` |
+| any other code (`invalid`, `permission_denied`, new ones) | `RTAP couldn't do that. Update the app, then <again>.` |
+
+`<again>` by action: invite `send the invite again`; scan to join `scan the code again`; Accept `tap Accept again`;
+Decline (invite or request) `tap Decline again`; Approve `tap Approve again`; Cancel invite `tap Cancel again`;
+Reset code `tap Reset again`; Members can invite `change the switch again`; loading Team `tap Try again`;
+Leave `tap Leave again`; cancel my request, remove member, other `try again`.
+
+## Team menu
+
+| String | Where |
+| --- | --- |
+| `Couldn't load the mission code. <reason>` / `Couldn't load join requests and invites. <reason>` / `Couldn't load the mission code, join requests and invites. <reason>` + **Try again** button | Under the switch when a fetch fails; the code box shows a crossed-out QR icon instead of a spinner |
+| `Mission code didn't load` | Screen reader label of the crossed-out code box |
+| `This mission hasn't uploaded yet, so it can't be shared. Stay connected; sharing starts once it has uploaded.` | Team on a mission not uploaded yet |
+| `You're no longer in this mission, so there's no team to show. Go back to Missions; a notice there says what happened.` | Team on a departing mission |
+| `That isn't a public ID. Check it and type it again; it looks like ABCD-2345.` | Under the typed-ID field |
+| `Invite sent to <callsign or ID>` | Toast after an invite (typed or scanned) |
+| `Reset the code? The old code stops working.` (**exact**) | Reset code confirm |
+| `They're no longer in this mission. There's nothing else to do.` | Toast when Force remove finds them already gone (the confirm closes) |
+| `This mission is in another account's missions on this phone, so it stays on this device. Sign in to that account to sync and share it.` | Team (and Activity) on another account's missions while signed in and subscribed |
+| `Remove <callsign> and delete <name> from their phone?` (**exact**) | Force remove confirm |
+
+## Scanner
+
+| String | Where |
+| --- | --- |
+| `Scan a person's code to invite them.` / `Scan a mission's code to request to join.` | Scanner prompt |
+| `That's a mission code. Scan a person's code to invite them.` (**exact**) | Wrong kind |
+| `That's a person's code. Scan a mission's code to request to join.` (**exact**) | Wrong kind |
+| `That isn't an RTAP code. Scan a code shown in the RTAP app.` (**exact**) | Unknown QR |
+| `There's no mission to invite them to. Open the scanner from a mission's Team menu to invite someone.` | Person code with no mission |
+| `Request sent to <name>` (**exact**) | Toast after a join request |
+| `Camera access is off, so codes can't be scanned. Tap Open Settings, turn on Camera, then come back.` | Camera denied for good (button `Open Settings`) |
+| `Camera access is off, so codes can't be scanned. Tap Allow camera to turn it on.` | Camera denied, can ask again (button `Allow camera`) |
+
+## Invites and requests on Missions
+
+| String | Where |
+| --- | --- |
+| `Invited by <callsign> · <n> member(s)` | Invite card |
+| `You joined <name>. It shows on your Missions list once it syncs.` | Toast after Accept (new) |
+| `Waiting for approval` / `Declined` (**exact**) | My requests card (buttons `Cancel` / `Dismiss`) |
+
+## Leave (Team and a member's mission card)
+
+| String | Where |
+| --- | --- |
+| `Leave <name>?` / `You won't see your team's changes any more.` / `Keep a copy` · `Leave without a copy` · `Cancel` (**exact**) | Confirm |
+| `That mission isn't on this phone any more, so there's nothing to leave.` | Mission gone (or hidden after a departure) |
+| `You're signed out, so you're still in <name>.[ Your copy is kept on this phone.] Sign in, then tap Leave again.` | Signed out / session ended |
+| `You're offline, so you're still in <name>. Connect to the internet, then tap Leave again.` | Offline (checked first) |
+| `Couldn't reach the server, so you're still in <name>. Try Leave again in a moment.` | Server not reachable (server error on the check) |
+| `You're still in <name>. <reason and next step>` | The check refused (account disabled, set to be deleted, email not confirmed, rate limited): the refusal copy above with `tap Leave again` |
+| `Couldn't make the copy on this phone, so you're still in <name>. Try Leave again.` | Copy failed |
+| `Leaving <name> didn't work, so you're still in the shared mission.[ Your copy is kept on this phone.] <reason and next step>` | Refused; the reason is the refusal copy above with `tap Leave again` (callsign: `Set a callsign so your team can see who you are, then tap Leave again.`; a code without app copy: `RTAP couldn't do that. Update the app, then tap Leave again.`) |
+| `The connection dropped while leaving <name>, so it may not have gone through.[ Your copy is kept on this phone.] If <name> is still on your Missions list, tap Leave again.` | No answer (offline) |
+| `RTAP's server had a problem, so we can't tell whether you left <name>.[ Your copy is kept on this phone.] If <name> is still on your Missions list, wait a moment, then tap Leave again.` | Server error (5xx) answering the leave |
+| `You're no longer in <name>, so there was nothing to leave: an earlier Leave may have gone through, or you left or were removed on another phone.[ Your copy is kept on this phone.] <name> is off your Missions list now; there's nothing else to do.` | Already not a member: a toast; the dialog closes (Team goes to Missions) |
+| `Something went wrong while leaving <name>, so it may not have finished. If <name> is still on your Missions list, tap Leave again.` | Unexpected error |
+
+## Departure notices (top of Missions, **exact**)
+
+- `You were removed from <name>. Your copy is kept on this phone.`
+- `<name> was deleted by its owner. Your copy is kept on this phone.`
+- `You left <name> on another phone and kept a copy.`
+- `You left <name> on another phone without keeping a copy.`
+- `You left <name>. Your copy is kept on this phone.` / `You left <name>.` (this phone's leave whose answer it never heard; not marked exact in code, new 2026-11-26)
+- `<name> was removed from this phone by its owner.`
+- `<name> is no longer on this phone.`
+
+## Lapsed subscription
+
+| String | Where |
+| --- | --- |
+| `Your subscription has ended. This shared mission is view-only.` + `Make a copy` (**exact**) | Banner on the map |
+| `Couldn't make a copy on this phone. Tap Make a copy again.` | Make a copy failed |
+| `Changed while your subscription had ended.` / `Your changes are in <name> (copy); shared missions can't be changed without a subscription.` (**exact**) | Sync problem, `map/src/lib/sync/problem-messages.ts` |
