@@ -66,8 +66,14 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 
 | String | Where |
 | --- | --- |
-| `Couldn't load the mission code. <reason>` / `Couldn't load join requests and invites. <reason>` / `Couldn't load the mission code, join requests and invites. <reason>` + **Try again** button | Under the switch when a fetch fails; the code box shows a crossed-out QR icon instead of a spinner |
+| `Couldn't load the mission code. <reason>` / `Couldn't load join requests and invites. <reason>` / `Couldn't load the mission code, join requests and invites. <reason>` + **Try again** button | Under the Team header when a fetch fails; the code popup shows a crossed-out QR icon instead of a spinner |
 | `Mission code didn't load` | Screen reader label of the crossed-out code box |
+| `Mission code` / `Show the QR code people scan to join` | Team's Joining card row that opens the code popup |
+| `Scan in RTAP to request to join` / `Turn your screen brightness up if it won't scan.` | Mission code popup (the hint gives way to the load failure and **Try again** when the code didn't load) |
+| `Code shared with the wrong people? Reset it — the old one stops working.` + **Reset code** | Mission code popup, owner only |
+| `Members can invite` / `Let members add people too, not just you.` | Joining card, the owner's switch |
+| `Members can add people too, not just the owner.` / `Only the owner can add people.` + `ON` / `OFF` tag | Joining card, everyone else |
+| `OWNER` / `YOU` | Tags beside a member's callsign |
 | `This mission hasn't uploaded yet, so it can't be shared. Stay connected; sharing starts once it has uploaded.` | Team on a mission not uploaded yet |
 | `You're no longer in this mission, so there's no team to show. Go back to Missions; a notice there says what happened.` | Team on a departing mission |
 | `That isn't a public ID. Check it and type it again; it looks like ABCD-2345.` | Under the typed-ID field |
