@@ -113,6 +113,18 @@ it is, what scanning does, ✕).
 | `Your QR code` / `A teammate scans it in RTAP to invite you to their mission, or types the ID above. Turn your screen brightness up if it won't scan.` | Under the code |
 | `Show my code` | Screen reader label of the QR button on Account |
 
+## Name and rank (Account)
+
+Opened from the Edit button on the Name and rank row of Account's details card, as a form sheet like New mission. All three fields are optional; each person's line shows as `rank first last`, blanks skipped.
+
+| String | Where |
+| --- | --- |
+| `Name and rank` / `Add your name and rank` (muted, when none is set) | Row label on Account / its empty value |
+| `Name and rank` | Sheet title |
+| `Rank`, `First name`, `Last name` | The sheet's fields |
+| `Only people on your missions see these, and anyone you invite or ask to join.` | Hint under the fields |
+| `Rank can be up to 24 characters.` / `First name can be up to 40 characters.` / `Last name can be up to 40 characters.` | Over-length |
+
 ## Invites and requests on Missions
 
 | String | Where |
