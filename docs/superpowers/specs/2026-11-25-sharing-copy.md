@@ -102,6 +102,17 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 | `Camera access is off, so codes can't be scanned. Tap Open Settings, turn on Camera, then come back.` | Camera denied for good (button `Open Settings`) |
 | `Camera access is off, so codes can't be scanned. Tap Allow camera to turn it on.` | Camera denied, can ask again (button `Allow camera`) |
 
+## My code (Account)
+
+Opened from the QR button at the top right of Account, as the mission code is on Team, in the same sheet (code, whose
+it is, what scanning does, ✕).
+
+| String | Where |
+| --- | --- |
+| `My code` + your public ID | Sheet title, and the line under the code |
+| `Your QR code` / `A teammate scans it in RTAP to invite you to their mission, or types the ID above. Turn your screen brightness up if it won't scan.` | Under the code |
+| `Show my code` | Screen reader label of the QR button on Account |
+
 ## Invites and requests on Missions
 
 | String | Where |
