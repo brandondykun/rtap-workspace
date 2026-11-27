@@ -120,6 +120,7 @@ it is, what scanning does, ✕).
 | `Invited by <callsign> · <n> member(s)` | Invite card |
 | `You joined <name>. It shows on your Missions list once it syncs.` | Toast after Accept (new) |
 | `Waiting for approval` / `Declined` (**exact**) | My requests card (buttons `Cancel` / `Dismiss`) |
+| `Cancel request?` · `You'll stop waiting to join <mission>. To ask again, scan its code.` (buttons `Keep waiting` / `Cancel request`) | Confirm after `Cancel` on a waiting request (`Dismiss` on a declined one doesn't ask). An approved request leaves the list on its own once the mission arrives. |
 
 ## Leave (Team: the ⋯ on your own member row; and a member's mission card)
 
