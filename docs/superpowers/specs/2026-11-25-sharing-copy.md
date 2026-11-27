@@ -76,6 +76,8 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 | `OWNER` / `YOU` | Tags beside a member's callsign |
 | `This mission hasn't uploaded yet, so it can't be shared. Stay connected; sharing starts once it has uploaded.` | Team on a mission not uploaded yet |
 | `You're no longer in this mission, so there's no team to show. Go back to Missions; a notice there says what happened.` | Team on a departing mission |
+| `Invite by ID` under the mission's name, `PUBLIC ID` over the field | Invite by ID popup (Enter ID on Team) |
+| `Ask them for it — it's on their Account screen, under Public ID.` | Under the field (portrait); a refusal takes its place |
 | `That isn't a public ID. Check it and type it again; it looks like ABCD-2345.` | Under the typed-ID field |
 | `Invite sent to <callsign or ID>` | Toast after an invite (typed or scanned), shown on Team |
 | `Updating pending invites…` + spinner | Under Pending invites while they're fetched again: back from the scanner, or after a typed invite |
