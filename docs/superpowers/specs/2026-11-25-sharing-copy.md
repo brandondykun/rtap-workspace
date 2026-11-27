@@ -82,8 +82,11 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 
 | String | Where |
 | --- | --- |
-| `Scan a person's code to invite them.` / `Scan a mission's code to request to join.` | Scanner prompt |
-| `Sending the invite…` / `Sending your request to join…` + spinner | Scanner, while a scanned code's invite or request is sent |
+| `JOIN A MISSION` / `INVITE A TEAMMATE` | Scanner title |
+| `Point at a mission's QR code` / `It scans on its own. The mission owner gets your request to join.` | Scanner prompt, Scan to join |
+| `Point at a teammate's QR code` / `It scans on its own. They find their code on their Account screen, and get an invite to this mission.` | Scanner prompt, Invite |
+| `LOOKING FOR A CODE` + amber dot | Scanner status while it looks |
+| `SENDING THE INVITE…` / `SENDING YOUR REQUEST TO JOIN…` + spinner | Scanner status while a scanned code's invite or request is sent |
 | `That's a mission code. Scan a person's code to invite them.` (**exact**) | Wrong kind |
 | `That's a person's code. Scan a mission's code to request to join.` (**exact**) | Wrong kind |
 | `That isn't an RTAP code. Scan a code shown in the RTAP app.` (**exact**) | Unknown QR |
