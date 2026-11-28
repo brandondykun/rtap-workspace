@@ -213,7 +213,7 @@ strings; `<CALLSIGN>`, `<ACCOUNT>`, `<SHOWN>`, `<OLD>`, `<NEW>` and `<mission>` 
 | `Set for this mission. Tap Edit to change it.` | Team, Mission rank and callsign: set by you |
 | `Another member of <mission> already goes by <ACCOUNT>, so you're <SHOWN> there. Change it on its Team screen.` | Missions notice: numbered |
 | `Another member of <mission> already goes by <ACCOUNT>, so you're still <SHOWN> there. Change it on its Team screen.` | Missions notice: kept |
-| `Your default. You can set a different callsign and rank in each mission on its Team screen.` | Settings Callsign (under the field), Account Callsign card, Name and rank sheet; also ends the Callsign entry in the Settings guide |
+| `Your default. You can set a different callsign and rank in each mission on its Team screen.` | Account Callsign card, Name and rank sheet |
 | `<OLD> is now <NEW> here: another member already goes by <OLD>` | Activity: another member was numbered automatically (actor `<OLD>`) |
 | `You are now <NEW> here: another member already goes by <OLD>` | Activity: the phone's own numbered row |
 

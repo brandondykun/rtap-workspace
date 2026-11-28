@@ -18,7 +18,7 @@ confused.
   automatically, and the person is told why (see "Clashes").
 - **Outside a mission, the account callsign is used:** invites and join requests (both who sent them and who they're to),
   the invite cards on Missions and the approver's view of a request.
-- **It's explained on screen:** where the mission values are set, where the account values are set (Settings, Account,
+- **It's explained on screen:** where the mission values are set, where the account values are set (Account,
   the Name and rank sheet), and in a new About section.
 - Activity in a mission shows the callsign used in that mission.
 
@@ -171,7 +171,8 @@ It's shown once per mission and note. Which ones were shown is kept on the phone
 only ever added).
 
 **Explaining the defaults.** One line where the account values are set:
-- Settings (Callsign) and Account (Callsign card, Name and rank sheet):
+- Account (Callsign card, Name and rank sheet). Settings no longer has a callsign field (removed 2026-11-28: the
+  account callsign is edited on Account, a mission's on its Team screen):
   `Your default. You can set a different callsign and rank in each mission on its Team screen.`
 
 **About.** A new About section, **Callsign and rank**, covering:
