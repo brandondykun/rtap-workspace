@@ -327,8 +327,12 @@ mission would be refused as plain `forbidden` and lost when PowerSync removes th
 - A late phone with nothing queued just sees the mission go and shows the notice with the recorded reason ("You left
   Op Northfield on another phone. Your copy is kept." etc.), and gets the copy through sync from the first phone.
 - This replaces the deferred "per-device departure acks" item: no per-device acks are needed.
-- **Lapsed:** for missions the user doesn't own, editing tools and menus are disabled, with a banner "Your subscription
-  has ended. This shared mission is view-only." and **Make a copy**. Owned missions stay editable.
+- **Lapsed:** a mission the user doesn't own is **locked** (changed 2026-11-28 from a view-only map with a banner).
+  Sync stops at the subscription's end, so its map would be a frozen snapshot that looks live. Its Missions card is
+  dimmed with a lock and "Locked: your subscription has ended"; a tap opens a popup ("<name> is locked … Make a copy to
+  keep using what this phone has, from its last sync.") with **Make a copy** (opens the copy) and Cancel. Leave stays on
+  the swipe. If it ends while the map is open, the map goes back to Missions and shows the same popup. The map's editing
+  tools stay disabled for a lapsed member as a safety net until it has gone. Owned missions stay editable.
 
 ### App: callsign
 

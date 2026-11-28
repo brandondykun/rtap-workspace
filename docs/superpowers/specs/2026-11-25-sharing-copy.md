@@ -182,7 +182,9 @@ A departure from before this account's file was first checked on the phone gets 
 
 | String | Where |
 | --- | --- |
-| `Your subscription has ended. This shared mission is view-only.` + `Make a copy` (**exact**) | Banner on the map |
+| ~~`Your subscription has ended. This shared mission is view-only.` + `Make a copy`~~ | Banner on the map, removed 2026-11-28: a lapsed member's shared mission is locked instead (below) |
+| `Locked: your subscription has ended` (lock icon; the card dimmed, a lock in place of the chevron) | Missions card of a member's shared mission once their subscription ends |
+| Title `<name> is locked` · `Your subscription has ended, so this shared mission no longer updates. Make a copy to keep using what this phone has, from its last sync.` · `Make a copy` / `Cancel` | Popup on tapping a locked card, and on Missions when the subscription ends while its map is open (the map goes back to Missions) |
 | `Couldn't make a copy on this phone. Tap Make a copy again.` | Make a copy failed |
 | `Changed while your subscription had ended.` / `Your changes are in <name> (copy); shared missions can't be changed without a subscription.` (**exact**) | Sync problem, `map/src/lib/sync/problem-messages.ts` |
 
