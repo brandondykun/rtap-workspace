@@ -116,11 +116,12 @@ are tidied by the migration. *(My call.)*
   an existing member. Not for a new member's first callsign (their `joined` event carries it).
 - A change of account callsign no longer logs in missions where the shown callsign doesn't change (it has a mission
   callsign of its own).
-- An automatic change (numbering on an account change, `kept`, the migration's settling) names its reason in the event's
-  `values` (`"note": "numbered"` or `"kept"`), with the member as actor. Activity then words it so it doesn't read as
-  their choice: `HAWK is now HAWK 2 here: another member already goes by HAWK` and `HAWK stays HAWK here: another member
-  already goes by VIPER`. A change the person made reads as today: `VIPER changed callsign from ~~HAWK~~ to VIPER`.
-  *(My call.)*
+- Only an automatic **numbering** is logged as automatic: its `values` carry `"note": "numbered"`, with the member as
+  actor (their old callsign). Activity words it so it doesn't read as their choice: another member's row reads
+  `<OLD> is now <NEW> here: another member already goes by <OLD>`, and the phone's own numbered row reads
+  `You are now <NEW> here: another member already goes by <OLD>`. A `kept` change (the shown callsign doesn't change)
+  logs nothing in Activity; the Missions notice and the Team note explain it. A change the person made reads as today:
+  `VIPER changed callsign from ~~HAWK~~ to VIPER`. *(My call.)*
 - Every event's `actor_callsign`, and a member event's `subject_name`, use the callsign shown in that mission (the
   member row's `callsign`), not the account's. Someone acting in a mission they aren't in (none today) falls back to the
   account callsign.

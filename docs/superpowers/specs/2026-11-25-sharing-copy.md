@@ -194,3 +194,35 @@ person who left or was removed doesn't see their own row. Invites and join reque
 | `RAVEN force removed HAWK from the mission` | Force removed (also gone from HAWK's phone) |
 | `HAWK deleted their account and left the mission` | An active member's account deleted |
 | `VIPER changed callsign from ~~HAWK~~ to VIPER` | Callsign changed: logged in each mission they're active in, the old callsign struck through |
+
+## Callsign and rank per mission
+
+The account callsign and rank are the defaults; a mission can have its own (Team, the ⋯ on your own member row). Exact
+strings; `<CALLSIGN>`, `<ACCOUNT>`, `<SHOWN>`, `<OLD>`, `<NEW>` and `<mission>` are filled in.
+
+| String | Where |
+| --- | --- |
+| `Callsign and rank` | Title of the sheet |
+| `Callsign and rank in this mission` | Menu item on your own member row (Team ⋯) |
+| `Only in <mission>. Leave a field empty to use your account's: <CALLSIGN> · <RANK>.` | Sheet note (no ` · <RANK>` when the account has no rank) |
+| `Another member of this mission already goes by <CALLSIGN>. Choose another.` | Sheet: the callsign is taken |
+| `Another member already goes by <ACCOUNT>, so you're <SHOWN> here. Tap ⋯ to change it.` | Team, your own row: numbered |
+| `Another member already goes by <ACCOUNT>, so you're still <SHOWN> here. Tap ⋯ to change it.` | Team, your own row: kept |
+| `Set for this mission. Tap ⋯ to change it.` | Team, your own row: set by you |
+| `Another member of <mission> already goes by <ACCOUNT>, so you're <SHOWN> there. Change it on its Team screen.` | Missions notice: numbered |
+| `Another member of <mission> already goes by <ACCOUNT>, so you're still <SHOWN> there. Change it on its Team screen.` | Missions notice: kept |
+| `Your default. You can set a different callsign and rank in each mission on its Team screen.` | Settings Callsign (under the field), Account Callsign card, Name and rank sheet; also ends the Callsign entry in the Settings guide |
+| `<OLD> is now <NEW> here: another member already goes by <OLD>` | Activity: another member was numbered automatically (actor `<OLD>`) |
+| `You are now <NEW> here: another member already goes by <OLD>` | Activity: the phone's own numbered row |
+
+A `kept` change logs nothing in Activity (the shown callsign doesn't change); the Missions notice and the Team note
+explain it.
+
+About, section **Callsign and rank** (`Your defaults, and a different callsign or rank in each mission`):
+
+| Entry | Text |
+| --- | --- |
+| `Your defaults` | `Your account callsign and rank are used in every mission, and in invites and requests to join.` |
+| `Per mission` | `A mission can have its own: tap ⋯ on your row on its Team screen. Only that mission's team sees them. Leave them empty to use your defaults.` |
+| `Unique in a mission` | `No two members of a mission share a callsign. If yours is taken when you join, you get a number (HAWK 2) and a notice saying so. Change it any time.` |
+| `In Activity` | `Activity shows each person by the callsign they had in that mission at the time, and notes when it changes.` |
