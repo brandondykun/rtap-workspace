@@ -180,3 +180,17 @@ Opened from the Edit button on the Name and rank row of Account's details card, 
 | `Your subscription has ended. This shared mission is view-only.` + `Make a copy` (**exact**) | Banner on the map |
 | `Couldn't make a copy on this phone. Tap Make a copy again.` | Make a copy failed |
 | `Changed while your subscription had ended.` / `Your changes are in <name> (copy); shared missions can't be changed without a subscription.` (**exact**) | Sync problem, `map/src/lib/sync/problem-messages.ts` |
+
+## Members in Activity
+
+Each row starts with who did it, in mono (their callsign when it happened). Seen by everyone still in the mission; the
+person who left or was removed doesn't see their own row. Invites and join requests aren't listed.
+
+| String | Where |
+| --- | --- |
+| `HAWK joined the mission` | Accepted an invite, or their request to join was approved |
+| `HAWK left the mission` | Left the mission |
+| `RAVEN removed HAWK` | Removed; HAWK keeps a read-only copy |
+| `RAVEN force removed HAWK from the mission` | Force removed (also gone from HAWK's phone) |
+| `HAWK deleted their account and left the mission` | An active member's account deleted |
+| `VIPER changed callsign from ~~HAWK~~ to VIPER` | Callsign changed: logged in each mission they're active in, the old callsign struck through |
