@@ -136,8 +136,10 @@ changes.
 
 ### App
 
-**Setting them (Team).** Every member's own row on Team gets the ⋯ menu (the owner's too, today it has none) with
-**Callsign and rank in this mission**, above Leave mission. It opens a sheet, like Name and rank:
+**Setting them (Team).** A **You in this mission** card sits above the Members list (in the open, not in a menu;
+revised 2026-11-27 from an item in the own row's ⋯). It shows the callsign and rank you have here, a line under them
+(below), and **Edit**, which opens a sheet like Name and rank. The own row's ⋯ keeps only Leave mission (the owner's
+row has none).
 
 ```
 CALLSIGN AND RANK                                  ✕
@@ -153,11 +155,11 @@ your account's: HAWK · SGT.
 - Other failures say what happened and what to do, as other sharing requests do (offline: try again once connected).
 - In landscape it follows Name and rank: the ✕, and the fields in one row.
 
-**Team, own row.** Under the name and rank line:
-- `numbered`: `Another member already goes by HAWK, so you're HAWK 2 here. Tap ⋯ to change it.`
-- `kept`: `Another member already goes by VIPER, so you're still HAWK here. Tap ⋯ to change it.`
-- A mission callsign or rank you set: `Set for this mission. Tap ⋯ to change it.` *(My call: so it's clear why it
-  differs from Settings.)*
+**Team, You in this mission.** The line under your callsign and rank:
+- `numbered`: `Another member already goes by HAWK, so you're HAWK 2 here. Tap Edit to change it.`
+- `kept`: `Another member already goes by VIPER, so you're still HAWK here. Tap Edit to change it.`
+- A mission callsign or rank you set: `Set for this mission. Tap Edit to change it.`
+- Nothing set: `Your account's callsign and rank. Tap Edit to use different ones in this mission.`
 
 **One-time notice on Missions.** The first time the phone sees its own row in a mission with a `numbered` or `kept`
 note, a notice joins the others at the top of Missions, dismissible like the departure notices:
