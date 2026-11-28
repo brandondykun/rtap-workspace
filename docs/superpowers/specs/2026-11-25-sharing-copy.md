@@ -31,7 +31,7 @@ scanner panel, or in the confirm dialog (Reset code, Force remove).
 | account_pending_deletion | `This account is set to be deleted, so it can't share. Sign in again and keep the account, then <again>.` |
 | email_not_confirmed | `Your email isn't confirmed yet, so you can't share. Enter the code we emailed you, then <again>.` |
 | callsign_required (**exact**) | `Set a callsign so your team can see who you are` |
-| not_allowed_to_invite | `Only the owner can invite or approve people in this mission right now. Ask the owner, or ask them to turn on Members can invite.` |
+| not_allowed_to_invite | `Only the owner can invite or approve people in this mission right now. Ask the owner, or ask them to turn on Members can add people.` |
 | not_mission_owner | `Only the mission's owner can do that. Ask the owner to do it.` |
 | not_mission_owner (cancel invite) | `Only the person who sent this invite or the mission's owner can cancel it. Ask one of them to.` |
 | user_not_found | `No account has that ID. Check it with your teammate, then <again>.` |
@@ -59,7 +59,7 @@ scanner panel, or in the confirm dialog (Reset code, Force remove).
 
 `<again>` by action: invite `send the invite again`; scan to join `scan the code again`; Accept `tap Accept again`;
 Decline (invite or request) `tap Decline again`; Approve `tap Approve again`; Cancel invite `tap Cancel again`;
-Reset code `tap Reset again`; Members can invite `change the switch again`; loading Team `tap Try again`;
+Reset code `tap Reset again`; Members can add people `change the switch again`; loading Team `tap Try again`;
 Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 
 ## Team screen
@@ -72,7 +72,9 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 | `Show mission code` | Screen reader label of the QR button at the right of Team's top bar, which opens the mission code sheet |
 | `Scan in RTAP to request to join` / `Turn your screen brightness up if it won't scan.` | Mission code sheet, under the mission's name (the hint gives way to the not-on-this-phone line until the code has synced) |
 | `Code shared with the wrong people? Reset it — the old one stops working.` + **Reset code** | Mission code sheet, owner only |
-| `Members can invite` / `Let members add people too, not just you.` | Team, under Invite someone: the owner's switch (others don't see it) |
+| `Anyone who scans this asks to join. RAVEN approves requests.` | Mission code sheet, a member while Members can add people is off (the owner's callsign) |
+| `Anyone who scans this asks to join. Requests show on Team, where you can approve them.` | Mission code sheet, a member while Members can add people is on |
+| `Members can add people` / `Invite people and approve requests to join.` | Team, under Invite someone: the owner's switch (others don't see it) |
 | `OWNER` / `YOU` | Tags beside a member's callsign |
 | `This mission hasn't uploaded yet, so it can't be shared. Stay connected; sharing starts once it has uploaded.` | Team on a mission not uploaded yet |
 | `You're no longer in this mission, so there's no team to show. Go back to Missions; a notice there says what happened.` | Team on a departing mission |

@@ -22,7 +22,7 @@ builds on the synced member list from this one. Push notifications are out of sc
     request to join; an approver approves or declines. **Scanning the mission's QR code is the only way to request to
     join** (no typed mission code, no link).
 - **Who can invite and approve:** the owner, plus every active member when the owner turns on a per-mission switch
-  "Members can invite". Off by default.
+  "Members can add people". Off by default.
 - **No push notifications** in this step. In-app badges only.
 - **Approach B (below):** membership syncs to the phone; invites, requests and every action are direct API calls.
 - **Earlier decisions carried in (2026-11-24):**
@@ -40,7 +40,7 @@ builds on the synced member list from this one. Push notifications are out of sc
 
 - From a mission, an approver can invite by scanning a person's QR code or typing their ID, see pending invites and
   cancel them, see and answer join requests, see members, and (owner) remove or force remove a member, reset the
-  mission's QR code, and turn "Members can invite" on or off.
+  mission's QR code, and turn "Members can add people" on or off.
 - Anyone signed in can show their own QR code, scan a mission's QR code to request to join, see their pending
   requests and cancel them, and see and answer invites, with a badge when something waits.
 - The phone knows, offline, who is in each synced mission, whether you own it, and whether you are departing.
@@ -88,7 +88,7 @@ How the phone learns who is in a mission and what its own role and state are:
   phone can't tell owner from member (owner-only menus and lapsed view-only would guess), and a removal is noticed
   only when the app asks, so the automatic copy can be late.
 - **B. Sync the membership; direct calls for everything else (chosen by the user).** Member rows (with role and state)
-  and the mission's "Members can invite" switch come down with the mission through sync, so roles are right offline
+  and the mission's "Members can add people" switch come down with the mission through sync, so roles are right offline
   and a departure is seen as soon as it syncs. Invites, join requests and all actions are API calls, because an
   invitee or requester isn't a member yet and may have no subscription, so sync can't reach them. Live location will
   also use the synced member list.
@@ -153,7 +153,7 @@ puts them back under a new internal id), but the user never sees it:
 | See the mission's pending invites | **same as invite** |
 | See the mission's QR code (join code) | **any active member** (showing it is harmless: every request still needs a yes) — my call |
 | Reset the join code | **owner** |
-| Turn "Members can invite" on/off | **owner** |
+| Turn "Members can add people" on/off | **owner** |
 | Request to join (by join code) | **any signed-in user with a subscription and a callsign, not already a member** |
 | See / cancel / dismiss my own requests | **the requester** |
 | See the mission's join requests; approve / decline | **owner, or any active member when `members_can_invite`** |
@@ -242,7 +242,7 @@ Opened from the mission's menu ("Team"), in the existing side-panel style, follo
  ┌──────────┐  Scan to request to join
  │ ▓▓ QR ▓▓ │  [Reset code]              (owner)
  └──────────┘
- Members can invite  [ off ]             (owner; others see the state as text)
+ Members can add people  [ off ]             (owner; others see the state as text)
  REQUESTS (1)      K9-ALPHA     [Decline] [Approve]      (approvers)
  MEMBERS           RAVEN (owner) · K9-BRAVO  [⋯]  (owner: Remove / Force remove)
  PENDING INVITES   HAWK          [Cancel]               (approvers)

@@ -15,7 +15,7 @@ request.
   organisation's ranks work (`SGT`, `Capt`, `Lt Cmdr`, `Firefighter II`).
 - The owner of the account edits them on the Account screen.
 - **Team screen:** each member row shows rank and name under the callsign.
-- **Join requests:** the people who can approve a request (the owner, or every member while Members can invite is on)
+- **Join requests:** the people who can approve a request (the owner, or every member while Members can add people is on)
   see the requester's rank and name.
 - **Invitations:** someone invited to a mission sees the inviter's rank and name.
 - Works offline: teammates' names arrive with the mission through sync, like callsigns today.
