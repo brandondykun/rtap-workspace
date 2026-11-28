@@ -25,6 +25,7 @@ scanner panel, or in the confirm dialog (Reset code, Force remove).
 | unknown (server error) | `Something went wrong on the server, so it didn't go through. Wait a moment, then <again>.` (loading Team: `Something went wrong on the server. Wait a moment, then tap Try again.`) |
 | rate_limited | `Too many tries in a short time. Wait <30 seconds / 1 second / 5 minutes / a minute>, then <again>.` |
 | subscription_required | `Sharing needs an active subscription, and this account doesn't have one. Your missions still work on this phone; once you've subscribed, <again>.` |
+| subscription_required (the Join a mission scanner) | `Sharing needs an active subscription, and this account doesn't have one. Once you've subscribed, scan the code again to join this mission.` |
 | sharing_disabled | `Sharing is switched off for now, so it didn't go through. Your missions still work on this phone; <again> later.` |
 | not_authenticated / session_revoked / token_invalid | `Your sign-in has ended on this phone. Sign in again, then <again>.` |
 | account_disabled | `This account has been disabled, so it can't share. Contact support if you think that's a mistake.` |
