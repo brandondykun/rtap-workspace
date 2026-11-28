@@ -159,11 +159,14 @@ Opened from the Edit button on the Name and rank row of Account's details card, 
 
 - `You were removed from <name>. Your copy is kept on this phone.`
 - `<name> was deleted by its owner. Your copy is kept on this phone.`
+- `You were removed from <name>.` / `<name> was deleted by its owner.` (the mission had already gone from this phone, so no copy was made here; new 2026-11-28)
 - `You left <name> on another phone and kept a copy.`
 - `You left <name> on another phone without keeping a copy.`
 - `You left <name>. Your copy is kept on this phone.` / `You left <name>.` (this phone's leave whose answer it never heard; not marked exact in code, new 2026-11-26)
 - `<name> was removed from this phone by its owner.`
 - `<name> is no longer on this phone.`
+
+A departure from before this account's file was first checked on the phone gets no notice: that phone never had the mission (new 2026-11-28). Dismissing is per phone.
 
 ## Map popup when the open mission goes (never says who)
 
