@@ -99,9 +99,10 @@ are tidied by the migration. *(My call.)*
 - **An auto-assigned callsign follows the account:** when the account callsign changes, a `numbered` or `kept` mission
   callsign is replaced by the new account callsign (or numbered again if that is taken too). A callsign the person set
   themselves never changes with the account. *(My call: an automatic one was never their choice.)*
-- **Rejoining** (a departing member reactivated): a mission callsign they set themselves is kept if it's still free;
-  if another member took it meanwhile, it's numbered like a join (`numbered`). Their mission rank is kept. *(My call:
-  it keeps what they chose where it can.)*
+- **Rejoining** (a departing member reactivated): a mission callsign they set themselves is kept if it's still free. If
+  another member took it meanwhile, it's dropped and the join rule applies to their account callsign (used if free,
+  else numbered, `numbered`), so the notes and notices name the right clash. Their mission rank is kept. *(My call,
+  revised in the build: numbering from the hand-set callsign made the explanation name the wrong callsign.)*
 - **A blank account callsign** (cleared after joining) never clashes and is never numbered: blanks are skipped.
   Sharing already needs a callsign to join.
 - **A clash going away changes nothing:** if the other HAWK leaves, HAWK 2 stays HAWK 2 until its owner changes it or
