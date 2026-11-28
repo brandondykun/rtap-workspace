@@ -66,10 +66,11 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 
 | String | Where |
 | --- | --- |
-| `Couldn't load the mission code. <reason>` / `Couldn't load join requests and invites. <reason>` / `Couldn't load the mission code, join requests and invites. <reason>` + **Try again** button | Under the Team header when requests or invites fail; in the mission code sheet when the code fails, with a crossed-out QR icon instead of a spinner |
-| `Mission code didn't load` | Screen reader label of the crossed-out code box |
+| `Couldn't load join requests and invites. <reason>` + **Try again** button | Under the Team header when requests or invites fail |
+| `The mission code hasn't reached this phone yet. Connect to the internet; it shows here once it arrives.` | Mission code sheet, with a crossed-out QR icon, while the synced code hasn't arrived (no Try again: it shows on its own) |
+| `Mission code not on this phone yet` | Screen reader label of the crossed-out code box |
 | `Show mission code` | Screen reader label of the QR button at the right of Team's top bar, which opens the mission code sheet |
-| `Scan in RTAP to request to join` / `Turn your screen brightness up if it won't scan.` | Mission code sheet, under the mission's name (the hint gives way to the load failure and **Try again** when the code didn't load) |
+| `Scan in RTAP to request to join` / `Turn your screen brightness up if it won't scan.` | Mission code sheet, under the mission's name (the hint gives way to the not-on-this-phone line until the code has synced) |
 | `Code shared with the wrong people? Reset it — the old one stops working.` + **Reset code** | Mission code sheet, owner only |
 | `Members can invite` / `Let members add people too, not just you.` | Team, under Invite someone: the owner's switch (others don't see it) |
 | `OWNER` / `YOU` | Tags beside a member's callsign |

@@ -126,7 +126,7 @@ puts them back under a new internal id), but the user never sees it:
 
 - `Mission` gains:
   - `members_can_invite` (bool, default false). **Synced** to members.
-  - `join_code` (server-only, never synced; served only to active members by the join-code endpoint): a random, URL-safe code with enough entropy
+  - `join_code` (**synced** to members, changed only through the API; 2026-11-27, was server-only: the QR then shows at once and offline, and a reset reaches every member's phone): a random, URL-safe code with enough entropy
     that guessing is impractical (≥ 128 bits; builder picks the encoding), unique, created with the mission (backfill
     existing ones). Reset replaces it; the old code stops working at once.
 - `MissionMember` gains denormalized, synced columns so a phone can show members without another call:
