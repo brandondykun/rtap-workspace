@@ -160,8 +160,7 @@ Opened from the Edit button on the Name and rank row of Account's details card, 
 - `You were removed from <name>. Your copy is kept on this phone.`
 - `<name> was deleted by its owner. Your copy is kept on this phone.`
 - `You were removed from <name>.` / `<name> was deleted by its owner.` (the mission had already gone from this phone, so no copy was made here; new 2026-11-28)
-- `You left <name> on another phone and kept a copy.`
-- `You left <name> on another phone without keeping a copy.`
+- ~~`You left <name> on another phone and kept a copy.`~~ / ~~`…without keeping a copy.`~~ Not shown since 2026-11-28: the person left, so they know (kept dismissed, so it isn't added again).
 - `You left <name>. Your copy is kept on this phone.` / `You left <name>.` (this phone's leave whose answer it never heard; not marked exact in code, new 2026-11-26)
 - `<name> was removed from this phone by its owner.`
 - `<name> is no longer on this phone.`
@@ -176,7 +175,7 @@ A departure from before this account's file was first checked on the phone gets 
 | --- | --- | --- |
 | `Removed from mission` | `You've been removed from <name>. <next>` | Removed or force removed |
 | `Mission deleted` | `<Name> has been deleted. <next>` | The owner deleted it |
-| `You left this mission` | `You left <name> on another phone. <next>` | Left on the account's other phone |
+| ~~`You left this mission`~~ | ~~`You left <name> on another phone. <next>`~~ | Not shown since 2026-11-28: left on the account's other phone, the map goes quietly to the copy (waiting up to 15 s for it to sync), else to Missions |
 | `Mission no longer available` | `<Name> is no longer on this phone. <next>` | Reason not known |
 
 ## Lapsed subscription
