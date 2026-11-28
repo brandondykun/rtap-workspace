@@ -58,6 +58,9 @@ New columns (each nullable or with `db_default`, per the migrations rule):
   - `kept`: their new account callsign was taken in this mission, so they kept their previous one here.
   - '': nothing to explain (their account callsign, or a mission callsign they set).
 - An auto-assigned callsign (`numbered` or `kept`) is stored in `mission_callsign` with its note.
+- `callsign_note_at` (null without a note, added 2026-11-28): when the note was set; kept while the same note stands,
+  cleared with it; existing notes took the join time. A phone tells the person about a note only when it was set after
+  the account reached that phone (its first check there), so signing in on another phone doesn't repeat old notices.
 
 The existing `callsign` and `rank` columns keep meaning "what this mission shows":
 - `callsign` = `mission_callsign` if set, else the account callsign.
@@ -130,7 +133,7 @@ are tidied by the migration. *(My call.)*
 
 ### Sync
 
-`synced_mission_members` adds `mission_callsign`, `mission_rank` and `callsign_note`. They're needed for the member's
+`synced_mission_members` adds `mission_callsign`, `mission_rank`, `callsign_note` and `callsign_note_at`. They're needed for the member's
 own row (to fill the sheet and explain a note), and harmless on others' (they only repeat what's shown). Nothing else
 changes.
 
