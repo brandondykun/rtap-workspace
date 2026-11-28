@@ -145,7 +145,7 @@ Opened from the Edit button on the Name and rank row of Account's details card, 
 | `Leave <name>?` / `You won't see your team's changes any more.` / `Keep a copy` · `Leave without a copy` · `Cancel` (**exact**) | Confirm |
 | `That mission isn't on this phone any more, so there's nothing to leave.` | Mission gone (or hidden after a departure) |
 | `You're signed out, so you're still in <name>.[ Your copy is kept on this phone.] Sign in, then tap Leave again.` | Signed out / session ended |
-| `You're offline, so you're still in <name>. Connect to the internet, then tap Leave again.` | Offline (checked first) |
+| `Couldn't reach the server, so leaving <name> was unsuccessful. Make sure you're online, then try again.` | Offline (checked first) |
 | `Couldn't reach the server, so you're still in <name>. Try Leave again in a moment.` | Server not reachable (server error on the check) |
 | `You're still in <name>. <reason and next step>` | The check refused (account disabled, set to be deleted, email not confirmed, rate limited): the refusal copy above with `tap Leave again` |
 | `Couldn't make the copy on this phone, so you're still in <name>. Try Leave again.` | Copy failed |
