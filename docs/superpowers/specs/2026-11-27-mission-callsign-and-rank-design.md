@@ -144,9 +144,10 @@ row has none).
 ```
 CALLSIGN AND RANK                                  ✕
 [ Callsign    HAWK          ]   (placeholder: the account callsign)
-[ Rank        SGT           ]   (placeholder: the account rank)
-Only in Op Northfield. Leave a field empty to use
-your account's: HAWK · SGT.
+[ Rank        SGT  Optional ]   (placeholder: the account rank; "Optional" while empty)
+Set a different callsign and rank for Op Northfield.
+This will not affect your account callsign and rank.
+Leave empty to use HAWK · SGT.
                          [Cancel]  [Save]
 ```
 

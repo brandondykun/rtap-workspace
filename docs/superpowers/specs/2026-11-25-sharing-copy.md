@@ -204,7 +204,8 @@ strings; `<CALLSIGN>`, `<ACCOUNT>`, `<SHOWN>`, `<OLD>`, `<NEW>` and `<mission>` 
 | --- | --- |
 | `Callsign and rank` | Title of the sheet |
 | `Mission rank and callsign` + your callsign and rank + **Edit** (label `Edit your callsign and rank in this mission`) | Team, a card above Members (not in a menu); Edit opens the sheet |
-| `Only in <mission>. Leave a field empty to use your account's: <CALLSIGN> · <RANK>.` | Sheet note (no ` · <RANK>` when the account has no rank) |
+| `Set a different callsign and rank for <mission>. This will not affect your account callsign and rank. Leave empty to use <CALLSIGN> · <RANK>.` | Sheet note (no ` · <RANK>` when the account has no rank) |
+| `Optional` | Inside the empty Rank field of the sheet (screen readers: hint `Optional`) |
 | `Another member of this mission already goes by <CALLSIGN>. Choose another.` | Sheet: the callsign is taken |
 | `Set a different callsign and rank for this mission.` | Team, Mission rank and callsign: nothing set |
 | `Another member already goes by <ACCOUNT>, so you're <SHOWN> here. Tap Edit to change it.` | Team, Mission rank and callsign: numbered |
