@@ -122,8 +122,8 @@ are tidied by the migration. *(My call.)*
   callsign of its own).
 - Only an automatic **numbering** is logged as automatic: its `values` carry `"note": "numbered"`, with the member as
   actor (their old callsign). Activity words it so it doesn't read as their choice: another member's row reads
-  `<OLD> is now <NEW> here: another member already goes by <OLD>`, and the phone's own numbered row reads
-  `You are now <NEW> here: another member already goes by <OLD>`. A `kept` change (the shown callsign doesn't change)
+  `<OLD> is now <NEW> here: the callsign <OLD> was already taken`, and the phone's own numbered row reads
+  `You are now <NEW> here: the callsign <OLD> was already taken`. A `kept` change (the shown callsign doesn't change)
   logs nothing in Activity; the Missions notice and the Team note explain it. A change the person made reads as today:
   `VIPER changed callsign from ~~HAWK~~ to VIPER`. *(My call.)*
 - Every event's `actor_callsign`, and a member event's `subject_name`, use the callsign shown in that mission (the
@@ -160,15 +160,15 @@ Leave empty to use HAWK · SGT.
 - In landscape it follows Name and rank: the ✕, and the fields in one row.
 
 **Team, Mission rank and callsign.** The line under your callsign and rank:
-- `numbered`: `Another member already goes by HAWK, so you're HAWK 2 here. Tap Edit to change it.`
-- `kept`: `Another member already goes by VIPER, so you're still HAWK here. Tap Edit to change it.`
+- `numbered`: `HAWK is already taken in this mission, so you're HAWK 2 here. Tap Edit to change it.`
+- `kept`: `VIPER is already taken in this mission, so you're still HAWK here. Tap Edit to change it.`
 - A mission callsign or rank you set: `Set for this mission. Tap Edit to change it.`
 - Nothing set: `Set a different callsign and rank for this mission.`
 
 **One-time notice on Missions.** The first time the phone sees its own row in a mission with a `numbered` or `kept`
 note, a notice joins the others at the top of Missions, dismissible like the departure notices:
-- `numbered`: `Another member of Op Northfield already goes by HAWK, so you're HAWK 2 there. Change it on its Team screen.`
-- `kept`: `Another member of Op Northfield already goes by VIPER, so you're still HAWK there. Change it on its Team screen.`
+- `numbered`: `HAWK is already taken in Op Northfield, so you're HAWK 2 there. Change it on its Team screen.`
+- `kept`: `VIPER is already taken in Op Northfield, so you're still HAWK there. Change it on its Team screen.`
 
 It's shown once per mission and note. Which ones were shown is kept on the phone in a new local table (local keys are
 only ever added).

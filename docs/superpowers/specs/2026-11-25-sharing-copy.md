@@ -224,14 +224,14 @@ strings; `<CALLSIGN>`, `<ACCOUNT>`, `<SHOWN>`, `<OLD>`, `<NEW>` and `<mission>` 
 | `Optional` | Inside the empty Rank field of the sheet (screen readers: hint `Optional`) |
 | `The callsign <CALLSIGN> is already taken in this mission. Callsigns within a mission must be unique. Choose another.` (changed 2026-11-29) | Sheet: the callsign is taken |
 | `Set a different callsign and rank for this mission.` | Team, Mission rank and callsign: nothing set |
-| `Another member already goes by <ACCOUNT>, so you're <SHOWN> here. Tap Edit to change it.` | Team, Mission rank and callsign: numbered |
-| `Another member already goes by <ACCOUNT>, so you're still <SHOWN> here. Tap Edit to change it.` | Team, Mission rank and callsign: kept |
+| `<ACCOUNT> is already taken in this mission, so you're <SHOWN> here. Tap Edit to change it.` | Team, Mission rank and callsign: numbered |
+| `<ACCOUNT> is already taken in this mission, so you're still <SHOWN> here. Tap Edit to change it.` | Team, Mission rank and callsign: kept |
 | `Set for this mission. Tap Edit to change it.` | Team, Mission rank and callsign: set by you |
-| `Another member of <mission> already goes by <ACCOUNT>, so you're <SHOWN> there. Change it on its Team screen.` | Missions notice: numbered |
-| `Another member of <mission> already goes by <ACCOUNT>, so you're still <SHOWN> there. Change it on its Team screen.` | Missions notice: kept |
+| `<ACCOUNT> is already taken in <mission>, so you're <SHOWN> there. Change it on its Team screen.` | Missions notice: numbered |
+| `<ACCOUNT> is already taken in <mission>, so you're still <SHOWN> there. Change it on its Team screen.` | Missions notice: kept |
 | `Your default. You can set a different callsign and rank in each mission on its Team screen.` | Account Callsign card, Name and rank sheet |
-| `<OLD> is now <NEW> here: another member already goes by <OLD>` | Activity: another member was numbered automatically (actor `<OLD>`) |
-| `You are now <NEW> here: another member already goes by <OLD>` | Activity: the phone's own numbered row |
+| `<OLD> is now <NEW> here: the callsign <OLD> was already taken` | Activity: another member was numbered automatically (actor `<OLD>`) |
+| `You are now <NEW> here: the callsign <OLD> was already taken` | Activity: the phone's own numbered row |
 
 A `kept` change logs nothing in Activity (the shown callsign doesn't change); the Missions notice and the Team note
 explain it.
