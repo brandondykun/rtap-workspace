@@ -244,3 +244,13 @@ About, section **Callsign and rank** (`Your defaults, and a different callsign o
 | `Per mission` | `A mission can have its own: tap Edit under Mission rank and callsign on its Team screen. Only that mission's team sees them. Leave them empty to use your defaults.` |
 | `Unique in a mission` | `No two members of a mission share a callsign. If yours is taken when you join, you get a number (HAWK 2) and a notice saying so. Change it any time.` |
 | `In Activity` | `Activity shows each person by the callsign they had in that mission at the time, and notes when it changes.` |
+
+## Live locations (added 2026-11-29)
+
+| Entry | Text |
+| --- | --- |
+| Settings, Location: switch label | `Share my location` |
+| Settings, Location: switch hint | `Your team sees where you are while you have a shared mission open.` |
+| Age label, under a minute | `<N> s ago` |
+| Age label, under an hour | `<N> min ago` |
+| Age label, an hour or more | `<N> h ago` |
