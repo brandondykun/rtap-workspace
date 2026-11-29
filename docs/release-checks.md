@@ -224,8 +224,8 @@ Missions.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Teammate appears and moves | With both phones on the shared mission's map, B's marker appears on A within seconds and follows B as B moves. It's fuchsia with a facing arrow and B's callsign. | Hand |
-| Heading arrow | The arrow turns as B turns. | Hand |
+| Teammate appears and moves | With both phones on the shared mission's map, B's marker appears on A within seconds and follows B as B moves. It's the friendly dismounted infantry symbol (blue hexagon with an X), smaller than unit symbols, with a small facing triangle and B's callsign. | Hand |
+| Heading marker | The triangle circles B's symbol as B turns, pointing the way B faces; the symbol itself stays upright, also when A rotates the map. With no heading there's no triangle. | Hand |
 | Closing the app dims | B closes the app. On A the marker dims after 60 s and shows the age: "<N> s ago", then "<N> min ago", then "<N> h ago". | Hand |
 | Gone after 24 h | With B still closed, B's marker stays on A, dimmed, with its age in hours ("3 h ago"), and disappears 24 h after B's last update. (The 24 h cut-off itself is covered by the server tests; a hand check only needs the marker still there after an hour or more.) | Hand |
 | Standing still doesn't dim | B stays still with the map open. B's marker stays fresh on A and doesn't dim. | Hand |

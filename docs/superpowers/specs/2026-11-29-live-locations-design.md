@@ -155,14 +155,15 @@ person is). Builder's call whether GPS averaging changes anything (it shouldn't)
 
 **Showing teammates.** A new map layer draws each teammate in the connection's snapshot and updates:
 
-- a marker distinct from your own blue dot and from unit symbols, with an arrow rotated to their heading when there is
-  one, and their callsign as a label in the readout outline style (1 px outline, no dark backing);
+- the friendly dismounted infantry symbol (MIL-STD-2525D `10032700001101010000`: hexagon frame with the infantry
+  cross, friendly blue), drawn smaller than unit symbols and always upright, with a small triangle outside it that
+  circles the symbol to point the way they face when there is a heading (chosen by the user, 2026-11-29, replacing the
+  first fuchsia dot); and their callsign as a label in the readout outline style (1 px outline, no dark backing);
 - older than 60 s: dimmed, with its age under the callsign ("4 min ago");
 - removed on `gone`, or when the connection closes for good.
 
 Teammates follow the map's symbol and label size settings. They're drawn above map items but below the crosshair and
-your own position. The builder picks the exact marker art and colour (it must read in every basemap and in both
-themes).
+your own position. The symbol must read in every basemap and in both themes.
 
 **The switch.** Settings → Location: **Share my location**, on by default, kept on the phone with the other settings
 (one switch for every mission). Under it: "Your team sees where you are while you have a shared mission open." Shown
