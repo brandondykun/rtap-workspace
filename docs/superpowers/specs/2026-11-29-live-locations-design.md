@@ -100,10 +100,21 @@ without anything new here.
 15-minute expiry from its last update. No Postgres table, no PowerSync change. When a key expires, the members still connected get `gone`.
 (Builder's choice how: keyspace notifications, or a periodic sweep in the consumer.)
 
-**One account on two phones** (my call). Each phone shares on its own: its own key, its own switch, its own `stop`,
-which deletes only that phone's position. Teammates see one marker per person: the freshest of that person's phones.
-The "older than the stored one" rule applies per phone. The account's other phone doesn't show it as a teammate (it's
-you). Updates and `gone` are per person: `gone` goes out only when none of that person's phones has a position left.
+**One account on two phones** (decided with the user). Only one phone's position is shown for a person, so the marker
+never jumps between devices:
+
+- Each phone has its own key, its own switch and its own `stop` (which deletes only that phone's position).
+- The first phone to share **holds** the marker. While it holds it, the account's other phones' positions are stored
+  but not sent to teammates.
+- The holder hands over when it stops sharing: its switch goes off, its map closes, it signs out, or it sends nothing
+  for **60 s** (the same point a teammate's marker dims). Then the most recently updated other phone, if it has a fresh
+  position, becomes the holder, and teammates get its position: the marker moves once.
+- A phone that comes back doesn't take the marker back. The holder keeps it until it stops.
+- `gone` goes out only when none of the person's phones has a position left. The snapshot shows the holder's position.
+- The phone that isn't shown sees no difference on screen in this version. Its own phone never shows the account as a
+  teammate (it's you).
+- Builder's choice how the holder is tracked (for example a per-mission, per-person holder key in Redis with the
+  holder's session and last update), as long as two phones connecting at the same moment can't both become holder.
 
 **Ending access.** When a member leaves, is removed or force removed, the mission is deleted, or the account's
 deletion is requested (not 30 days later, when it's purged), the server deletes their stored positions, sends `gone` to the others, and closes that member's connection
@@ -179,7 +190,8 @@ only when signed in. The future background switch goes under it.
 
 ## Testing
 
-- Server: two phones on one account (one marker, per-phone `stop`, `gone` only when both are off); DELETE and sign out
+- Server: two phones on one account (only the holder's positions reach teammates; handover on stop, map closed, sign
+  out and 60 s silence; no taking back; `gone` only when both are off; two phones connecting at once); DELETE and sign out
   or session revoke clearing positions; deletion requested; the setting off. Consumer tests with the in-memory channel layer for auth failures and each close reason; snapshot on join;
   updates reaching only the same mission's members; `stop`; rate limit and stale or future `at`; expiry sending
   `gone`; leave, remove, force remove, mission deleted and subscription ended each closing and sending `gone`; the
