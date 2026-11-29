@@ -155,7 +155,7 @@ Leave empty to use HAWK · SGT.
 ```
 
 - Empty fields save as '' (back to the account's).
-- A taken callsign keeps the sheet open: `Another member of this mission already goes by HAWK. Choose another.`
+- A taken callsign keeps the sheet open: `The callsign HAWK is already taken in this mission. Callsigns within a mission must be unique. Choose another.`
 - Other failures say what happened and what to do, as other sharing requests do (offline: try again once connected).
 - In landscape it follows Name and rank: the ✕, and the fields in one row.
 
