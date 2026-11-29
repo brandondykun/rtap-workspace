@@ -12,6 +12,14 @@ changed. `<again>` stands for the retry step for the action the user was taking 
 | `Owner` / `Member` | Same mark, after a divider |
 | `Shared mission, <n> members, you're the owner` / `... you're a member` | Screen reader label of the mark and the card's hint (after `Last opened`) |
 
+## Missions filter (added 2026-11-28)
+
+| String | Where |
+| --- | --- |
+| `All <n>` · `Shared <n>` · `Personal <n>` (pills, the chosen one in amber) | Above the sort row on Missions, only once any mission is shared; until then every mission is listed. Shared = someone else is in it, or you're leaving it (locked ones included); Personal = the rest, including one uploaded with nobody else in it yet. The choice is remembered; search and sort work within it |
+| `All, <n> missions` / `Shared, <n> missions` / `Personal, <n> missions` | Screen reader labels of the pills |
+| `No shared missions. Tap All to see every mission.` / `No personal missions. Every mission here is shared. Tap All to see them.` | The list when the chosen filter has nothing in it |
+
 ## Server refusals and connection failures (`sharingMessage`)
 
 Shown as a toast (Team actions, Accept/Decline/Cancel on Missions), under the field (typed-ID invite), in the
