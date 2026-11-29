@@ -20,6 +20,90 @@ Platforms: both iPhone and Android unless a check says otherwise.
   owner, and B). Some sections need a third account (C) or B signed in on a second phone (B2).
 - The API is deployed with its migrations run, and PowerSync has been restarted after any change to its rules.
 - Each phone runs the build you're releasing. Look for a change you know is new.
+- Sign in, Accounts, Map and Quick plot need only one phone. Run them in portrait and landscape.
+
+## Sign in and the welcome screen
+
+| Check | Expected | Automate |
+|---|---|---|
+| First launch | A fresh install opens the welcome screen ("Locate. Communicate. Dominate.") → GET STARTED → Sign in, with a back arrow to the welcome. Signing in from there lands on Missions. | E2E |
+| Continue without an account | "Continue without an account" goes to Missions. Making missions and using the map all work signed out. | E2E |
+| Sign in | Email and password sign in. From the menu, you return to where you were. | E2E |
+| Empty fields | "Enter your email." / "Enter your password." | E2E |
+| Wrong details | "Wrong email or password." | E2E |
+| Offline | With Wi-Fi and data off: "No connection. Try again when you have signal." | E2E |
+| Too many tries | Repeated wrong passwords: "Too many tries. Wait N s." | E2E + API |
+| Forgot password | Forgot? → email → Send code: "If that email has an account, we sent a code." (the same for an unknown email). Code + New password → Reset password signs you in. A wrong code: "That code didn't work." Resend counts down 60 s. "Remembered it? Sign in" goes back. | E2E + API |
+| Forgot password, back (Android) | On the code step, the back button returns to the email step. | E2E |
+| Keyboard and autofill (iPhone) | On sign in, create account and change password, the keyboard doesn't blink when a password field is focused with the Passwords bar showing. Autofill offers saved passwords, and suggests a strong one on Create account. | Hand |
+| Fields stay above the keyboard | On every account screen, portrait and landscape, the focused field and its button stay visible. | Hand |
+| Reinstall (iPhone) | Delete and reinstall the app: it opens signed out, not on the old account. | Hand |
+
+## Accounts
+
+| Check | Expected | Automate |
+|---|---|---|
+| Create account | Sign in → Create account. Email, Callsign (starts as the phone's) and Password, with the strength meter. Create stays disabled until "I agree to the Terms and Privacy Policy" is ticked; both links open with their Updated dates. Success goes to Confirm email. | E2E + API |
+| Password rules | Short, numbers-only and common passwords are refused with "At least 8 characters.", "Can't be only numbers.", "Too common."; one like the email with "Too close to your email." | E2E |
+| Email already used | "That email already has an account." | E2E + API |
+| Confirm email | The six-digit code autofills or pastes and verifies. A wrong code: "That code didn't work." Resend counts down 60 s. Change fixes the address and sends a new code. Later, Account shows CONFIRMED (or "Not confirmed yet." with Confirm). | E2E + API |
+| Account screen | Callsign, Email, Public ID (Copy shows Copied), Name and rank, Subscription ("No subscription", or Team with its end date), Change password, Sign out, DELETE ACCOUNT, and the My code button. Landscape shows two columns. Offline it shows the last copy. | E2E + API |
+| Edit callsign | Edit → Save. Over 16 characters or other symbols shows the rule; it can't be emptied while signed in. Edited offline, it's sent once back online. | E2E + API |
+| Callsign from the account | Signing in to an account with a different callsign shows "Callsign set to X from your account". | E2E + API |
+| First-launch callsign sheet | Opens once from Missions; Not now closes it and it doesn't come back. | E2E |
+| My code | The QR draws. | E2E |
+| Change password | Step 1 current, step 2 new. A wrong current password goes back to step 1. Success: "Password changed. This device stays signed in; your other devices were signed out." A second phone on the account is signed out. Android's back button acts like the back arrow. | E2E + API |
+| Sign out | Instant, back to the map. Missions and callsign stay on the phone. | E2E |
+| Signed out elsewhere | Sign the account out from another phone (change password there). This phone shows "Your sign-in ended. Sign in again to use your account." on the map, or "You're signed out." on Account. | E2E + API |
+| Delete account | DELETE ACCOUNT shows the 30-day timeline, asks for the password, and "Keep my account" backs out. Deleting shows "Account deleted. Sign in within 30 days to restore it." Maps stay on the phone. | E2E + API |
+| Restore | Signing in to a deleted account within 30 days asks "Restore account?" with the date it was requested. Restore account brings everything back; Sign out leaves it deleted. | E2E + API |
+| First sign-in with missions on the phone | Asks "Add this device's missions to your account?". Add and sign in keeps them under the account; Cancel leaves you signed out. | E2E + API |
+| A second account on the phone | Signing in as another account opens its own (maybe empty) missions on Missions, with its own callsign. Signing back in to the first brings its missions and callsign back. Nothing from the other account's open map (selection, drafts, quick plot) carries over. | E2E + API |
+| Accounts picker | Signed out with two or more accounts used on the phone, Missions shows the MISSIONS OF … picker; switching shows that account's missions. | E2E + API |
+
+## Map
+
+| Check | Expected | Automate |
+|---|---|---|
+| Open a mission | Opens where you left it; a new mission centres on your first GPS fix. | E2E |
+| Toolbar | Menu, Activity, LAYERS, UNIT, POINT, LINE, POLYGON, MEASURE, PLOT, AVG, LABELS, 3D, OP. Portrait: full width, scrolls sideways. Landscape: top right, narrowing beside an open panel. Rotate back and forth a few times: it never runs off the edge, and Android's width doesn't wobble. Show toolbar text switches labels and icons. | Hand |
+| Add a unit | UNIT → "Tap map" → tap or CTR → Add unit. Name, affiliation, type, echelon, rings, notes, location (Center / Map). No name: "Enter a name." The unit shows on the map. | E2E |
+| Add a point | POINT, the same way. | E2E |
+| Long press | Adds an enemy unit (with Long press to add unit on). While adding or editing a unit, it moves that unit. While drawing, it adds a point. Never in OP or while measuring. | Hand |
+| Draw a line | LINE → tap points, CTR, Move to CTR, Undo, Done. Fewer than 2 points: "A line needs at least 2 points". | Hand |
+| Draw a polygon | POLYGON → points, or a circle with Radius (0 or over 500 km: "Radius must be more than 0 and at most 500 km"). | Hand |
+| View and edit an item | Tap an item: read-only view with Center (Fit for lines and polygons), Show/Hide, Ring, Lengths, Delete ("Tap again" to confirm). Edit unlocks, Save or Cancel locks. Opening a saved line fits it on screen. | E2E |
+| Notes | "No notes — tap to add" edits in place. On Android the keyboard opens, not just a cursor. | Hand |
+| Copy a coordinate (iPhone) | Long-press an item's coordinate copies it. | E2E |
+| Stray map tap | Tapping blank map clears the selection, but never loses text typed in Set manually or Quick plot. | Hand |
+| Layers | Units / Points / Lines / Polys tabs with counts (99+). Unit chips: All plus each affiliation; an empty one is dimmed. Search, Show all / Hide all, rings on and off, hide per row, tap a row to open it (Back returns to Layers). An empty tab: "No … yet". The Top button after scrolling. | E2E |
+| Overlays | Add overlay, rename, show/hide, delete ("Delete overlay?" … "Its items are not deleted…"). A duplicate name: "There is already an overlay named …". In an item: Add to / Take out of / Move to Base. | E2E |
+| Labels and 3D | LABELS turns names on and off; 3D tilts the map. | E2E |
+| OP | OP → tap or CTR to place, drag to look around, the eye-height slider, Exit. The ME row shows the OP. On iPhone, a two-finger tap doesn't zoom out and snap back. | Hand |
+| Measure | Set start → Set end → tap a point to edit, Set at CTR, Stop measuring. Snaps to units and points. | Hand |
+| Averaging | AVG shows AVERAGE MODE; walking pauses it ("you moved …") with Resume / Stop. With location off or not on GPS, the message says what to switch on. | Hand |
+| Readouts | CTR: the crosshair's grid, distance and bearing from you. ME: your grid, ALT, ± accuracy; tapping it recentres and follows. Landscape is compact bottom right; Minimal grids in landscape shows just the grids. Show center grid off hides CTR. A menu pulled past halfway hides them. Text and icons have the 1 px outline, no dark backing. | Hand |
+| Crosshair and CTR buttons | The crosshair sits in the middle of the visible map beside any open panel. CTR actions show the crosshair icon. | E2E |
+| Zoom and north | Zoom +/− (Show zoom buttons) and North up work. | E2E |
+| MGRS grid | Show MGRS grid, labels, 100 m lines, color and line strength all change the map. | Hand |
+| Units of measure | Coordinates (MGRS · Lat/Lon), Angles (Degrees · Mils), Altitude (Meters · Feet) change every readout and form. | E2E |
+| Map settings | Basemap, symbol size, label size, terrain height, terrain in 2D, north reference, manual declination and panel background each take effect. | Hand |
+| Location off | Deny location: the banner "Location is off, so your position and range are hidden…" with Settings and Dismiss; dismissed, it stays gone. Settings shows "Location is off…" with Open Settings. Turning it on in system settings and coming back shows your position. | Hand |
+| Manual position | Use my position from manual: type a grid, or Choose on map / Adjust on map. The ME row uses it. | E2E |
+| Allow Once (iPhone) | After an Allow Once grant expires, choosing GPS asks again. | Hand |
+| Activity dots | Amber while changes wait to upload, red when one needs fixing, blue for unseen changes from others. | E2E + API |
+
+## Quick plot
+
+| Check | Expected | Automate |
+|---|---|---|
+| Open | PLOT → the card under the toolbar with zone, square, easting, northing. Zone and square come from the crosshair, and easting has the keyboard up (on Android too, not just a cursor). | E2E |
+| Typing | Pasting a full grid into the first field spreads it across all four. Backspace in an empty field goes back one. | E2E |
+| Validation | "Valid · … from you" for a good grid; "Easting and northing are digits only", "Easting and northing need the same number of digits", "Not an MGRS reference". Plot stays disabled until valid. | E2E |
+| Plot | Plot works on the first tap with the keyboard up (iPhone). The map moves to the TEMP POINT with a dashed line from you; the card shows its grid and ALT. | E2E |
+| Clear and save | Clear removes it. Save → Unit / Point opens Add with the location filled in. | E2E |
+| Stays open | Tapping the map doesn't close the card; Cancel does. Opening another menu ends quick plot. | E2E |
+| Landscape keyboard (Android) | Cancel and Plot stay above the keyboard. | Hand |
 
 ## Sync and the shared mark
 
