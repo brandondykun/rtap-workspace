@@ -231,10 +231,11 @@ Missions.
 | Standing still doesn't dim | B stays still with the map open. B's marker stays fresh on A and doesn't dim. | Hand |
 | Share off hides you | B turns off Settings → Location → Team → Share my location, with B's map open, then again with B's map closed. B vanishes from A at once both times. | E2E + API |
 | Share off while offline | With B in airplane mode, turn Share my location off, then turn airplane mode off. B vanishes from A once B is back online. | Hand |
-| Switch hidden | With live locations off on the server, Settings → Location → Team has no Share my location switch. | E2E + API |
+| Switch hidden | With live locations off on the server, Settings → Location → Team has no Share my location switch. The switch is also hidden when signed out. | E2E + API |
 | One marker for one account | B and B2 are on the same account and both have the map open. A sees one marker for B, not two. | Hand |
-| Hand over | B's phone stops (closes the map, signs out, or is silent for 60 s). About 60 s after it stops, B2's position shows as the marker on A. There's never a gap or a second marker. | Hand |
-| Removed, left or lapsed | When B is removed from the mission, leaves it, or its subscription lapses, B's marker vanishes from A's map. | E2E + API |
+| Hand over | B's phone switches Share my location off, closes the map or signs out: B2's marker shows on A at once. If B's phone just goes silent, B2 takes over 60 s after it stops. There's never a gap or a second marker. | Hand |
+| Removed, left or lapsed | When B is removed from the mission, leaves it, its subscription lapses or the mission is deleted, B's marker vanishes from A's map. | E2E + API |
+| Share my location on by default | A fresh sign-in shows the Share my location switch already on in Settings → Location → Team. B's marker appears for teammates without touching it. | E2E + API |
 | Manual position | B switches its position to Manual: B's marker disappears for A. Switching back to GPS brings it back. | Hand |
 | Two teammates close together | With B and C close together, both labels are readable on satellite and on a light basemap, in light and dark themes. | Hand |
 
