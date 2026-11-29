@@ -43,6 +43,7 @@ locked (background) comes later; this design leaves room for it without building
 - Shared by default; a switch turns it off; a separate background switch later.
 - Teammates show callsign and facing direction only.
 - **Approach A** (below): websockets inside the existing Django app, with Redis.
+- A position that stops updating stays on the map, dimmed, for 24 hours after its last update, then disappears.
 - The API runs locally in development and will be deployed on DigitalOcean App Platform.
 
 ## Approaches considered
@@ -97,7 +98,8 @@ set) from the synced `mission_members` rows, so no names travel on this connecti
 without anything new here.
 
 **Storage.** Redis only: one key per mission and **session** (one phone) holding that phone's last position, with a
-15-minute expiry from its last update. No Postgres table, no PowerSync change. When a key expires, the members still connected get `gone`.
+24-hour expiry from its last update (raised from 15 minutes with the user, 2026-11-29, so a teammate who
+went quiet stays on the map, dimmed with its age, for a day). No Postgres table, no PowerSync change. When a key expires, the members still connected get `gone`.
 (Builder's choice how: keyspace notifications, or a periodic sweep in the consumer.)
 
 **One account on two phones** (decided with the user). Only one phone's position is shown for a person, so the marker
@@ -171,7 +173,7 @@ only when signed in. The future background switch goes under it.
 - Setting: `Share my location` / `Your team sees where you are while you have a shared mission open.`
 - Age under a stale teammate: `<N> s ago`, `<N> min ago`, `<N> h ago`.
 - The privacy policy must say positions are shared with mission members while a mission is open and aren't stored
-  beyond 15 minutes. That's part of the already-pending Privacy update.
+  beyond 24 hours. That's part of the already-pending Privacy update.
 
 ## Constraints
 

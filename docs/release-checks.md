@@ -227,7 +227,7 @@ Missions.
 | Teammate appears and moves | With both phones on the shared mission's map, B's marker appears on A within seconds and follows B as B moves. It's fuchsia with a facing arrow and B's callsign. | Hand |
 | Heading arrow | The arrow turns as B turns. | Hand |
 | Closing the app dims | B closes the app. On A the marker dims after 60 s and shows the age: "<N> s ago", then "<N> min ago", then "<N> h ago". | Hand |
-| Gone after 15 min | With B still closed, B's marker disappears from A after 15 min. | Hand |
+| Gone after 24 h | With B still closed, B's marker stays on A, dimmed, with its age in hours ("3 h ago"), and disappears 24 h after B's last update. (The 24 h cut-off itself is covered by the server tests; a hand check only needs the marker still there after an hour or more.) | Hand |
 | Standing still doesn't dim | B stays still with the map open. B's marker stays fresh on A and doesn't dim. | Hand |
 | Share off hides you | B turns off Settings → Location → Team → Share my location, with B's map open, then again with B's map closed. B vanishes from A at once both times. | E2E + API |
 | Share off while offline | With B in airplane mode, turn Share my location off, then turn airplane mode off. B vanishes from A once B is back online. | Hand |
