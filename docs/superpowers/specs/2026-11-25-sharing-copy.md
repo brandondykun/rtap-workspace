@@ -86,6 +86,7 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 | `Members can add people` / `Invite people and approve requests to join.` | Team, under Invite someone: the owner's switch (others don't see it) |
 | `OWNER` / `YOU` | Tags beside a member's callsign |
 | `This mission hasn't uploaded yet, so it can't be shared. Stay connected; sharing starts once it has uploaded.` | Team on a mission not uploaded yet |
+| `This mission isn't shared. Subscribe to share it with your team.` | Team on a mission not shared yet, on an account whose subscription has ended (its file still syncs, but nothing uploads; added 2026-11-28) |
 | `You're no longer in this mission, so there's no team to show. Go back to Missions; a notice there says what happened.` | Team on a departing mission |
 | `Invite by ID` + Cancel / **Send invite** | Invite by ID form sheet (Enter ID on Team) |
 | `Ask them for it — it's on their Account screen, under Public ID.` | Under the field; a refusal takes its place |
