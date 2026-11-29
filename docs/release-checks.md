@@ -220,6 +220,24 @@ Missions.
 | Saving only a rank keeps the number | As "<callsign> 2", change only the rank. You stay numbered, and the card keeps its "… is already taken…" note. | E2E + API |
 | About explains it | About → Callsign and rank reads correctly. | E2E |
 
+## Live locations
+
+| Check | Expected | Automate |
+|---|---|---|
+| Teammate appears and moves | With both phones on the shared mission's map, B's marker appears on A within seconds and follows B as B moves. It's fuchsia with a facing arrow and B's callsign. | Hand |
+| Heading arrow | The arrow turns as B turns. | Hand |
+| Closing the app dims | B closes the app. On A the marker dims after 60 s and shows the age: "<N> s ago", then "<N> min ago", then "<N> h ago". | Hand |
+| Gone after 15 min | With B still closed, B's marker disappears from A after 15 min. | Hand |
+| Standing still doesn't dim | B stays still with the map open. B's marker stays fresh on A and doesn't dim. | Hand |
+| Share off hides you | B turns off Settings → Location → Team → Share my location, with B's map open, then again with B's map closed. B vanishes from A at once both times. | E2E + API |
+| Share off while offline | With B in airplane mode, turn Share my location off, then turn airplane mode off. B vanishes from A once B is back online. | Hand |
+| Switch hidden | With live locations off on the server, Settings → Location → Team has no Share my location switch. | E2E + API |
+| One marker for one account | B and B2 are on the same account and both have the map open. A sees one marker for B, not two. | Hand |
+| Hand over | B's phone stops (closes the map, signs out, or is silent for 60 s). About 60 s after it stops, B2's position shows as the marker on A. There's never a gap or a second marker. | Hand |
+| Removed, left or lapsed | When B is removed from the mission, leaves it, or its subscription lapses, B's marker vanishes from A's map. | E2E + API |
+| Manual position | B switches its position to Manual: B's marker disappears for A. Switching back to GPS brings it back. | Hand |
+| Two teammates close together | With B and C close together, both labels are readable on satellite and on a light basemap, in light and dark themes. | Hand |
+
 ## Screens and Android
 
 | Check | Expected | Automate |
