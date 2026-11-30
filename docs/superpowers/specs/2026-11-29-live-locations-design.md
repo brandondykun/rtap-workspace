@@ -160,7 +160,8 @@ person is). Builder's call whether GPS averaging changes anything (it shouldn't)
 - your own position icon at 80% size without the arrow in the disc: the blue disc with its white ring, and your
   translucent blue view cone behind it, turned the way they face when there is a heading (chosen by the user,
   2026-11-29, after trying a fuchsia dot and then the dismounted infantry symbol); and their callsign as a label in the readout outline style (1 px outline, no dark backing);
-- older than 60 s: dimmed, with its age under the callsign ("4 min ago");
+- older than 60 s: dimmed, with its age under the callsign ("4 min ago"), and no cone (their heading is old news, and
+  it would show through the dimmed disc);
 - removed on `gone`, or when the connection closes for good.
 
 Teammates follow the map's symbol and label size settings. They're drawn above map items but below the crosshair and
