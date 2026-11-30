@@ -16,8 +16,9 @@ locked (background) comes later; this design leaves room for it without building
   by default.
 - Each teammate shows on the map with their callsign and, when their phone reports one, an arrow for the way they're
   facing.
-- A position that stops updating (signal lost, app closed) stays where it was, dimmed, with its age; it disappears
-  after a while.
+- A position that stops updating (app closed or in the background, map closed, connection lost) stays where it was,
+  dimmed, with its age; it disappears after a while. While a teammate has the map open it never dims, even standing
+  still or without GPS (decided with the user, 2026-11-29): dimmed means "not on the map", not "not moving".
 - A **Share my location** switch turns sharing off. Off means you vanish from teammates' maps at once and the server
   forgets your last position.
 - The server accepts positions both over a live connection (now) and over a plain HTTPS request (for background, later).
@@ -148,7 +149,8 @@ flows take over. `token_invalid` refreshes the token once and retries.
 
 **Sending.** With **Share my location** on and a GPS position (not a manual one, not an OP), the app sends its position
 from the existing location watch: at most every 2 s, when it has moved 5 m or more or turned 10° or more, and at least
-every 15 s while still. Heading comes from the existing compass heading (true degrees), or null. Turning the switch off
+every 15 s while still, resending the last GPS fix however old it is (a still phone's GPS reports nothing new), so
+the server sees the map is open. Heading comes from the existing compass heading (true degrees), or null. Turning the switch off
 sends `stop` when connected, and also calls `DELETE /api/v1/live/position/`. Offline, the phone remembers it still has
 to, and calls it once back online (before sending anything else). Turning it on sends the current position at once. A manual position is never shared (it isn't where the
 person is). Builder's call whether GPS averaging changes anything (it shouldn't).
