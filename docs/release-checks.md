@@ -16,8 +16,9 @@ Platforms: both iPhone and Android unless a check says otherwise.
 
 ## Before you start
 
-- Two phones, ideally one iPhone and one Android, with two subscribed accounts that have different callsigns (A, the
-  owner, and B). Some sections need a third account (C) or B signed in on a second phone (B2).
+- Two phones, ideally one iPhone and one Android, with two accounts that have different callsigns: A, the host, with a
+  subscription (a free grant from the admin is fine), and B, with none (members join free). Some sections need a third
+  account (C) or B signed in on a second phone (B2).
 - The API is deployed with its migrations run, and PowerSync has been restarted after any change to its rules.
 - Each phone runs the build you're releasing. Look for a change you know is new.
 - Sign in, Accounts, Map and Quick plot need only one phone. Run them in portrait and landscape.
@@ -47,7 +48,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Password rules | Short, numbers-only and common passwords are refused with "At least 8 characters.", "Can't be only numbers.", "Too common."; one like the email with "Too close to your email." | E2E |
 | Email already used | "That email already has an account." | E2E + API |
 | Confirm email | The six-digit code autofills or pastes and verifies. A wrong code: "That code didn't work." Resend counts down 60 s. Change fixes the address and sends a new code. Later, Account shows CONFIRMED (or "Not confirmed yet." with Confirm). | E2E + API |
-| Account screen | Callsign, Email, Public ID (Copy shows Copied), Name and rank, Subscription ("No subscription", or Team with its end date), Change password, Sign out, DELETE ACCOUNT, and the My code button. Landscape shows two columns. Offline it shows the last copy. | E2E + API |
+| Account screen | Callsign, Email, Public ID (Copy shows Copied), Name and rank, Subscription ("No subscription", or the tier and players, e.g. "Platoon · 30 players", with when it ends), Change password, Sign out, DELETE ACCOUNT, and the My code button. Landscape shows two columns. Offline it shows the last copy. | E2E + API |
 | Edit callsign | Edit → Save. Over 16 characters or other symbols shows the rule; it can't be emptied while signed in. Edited offline, it's sent once back online. | E2E + API |
 | Callsign from the account | Signing in to an account with a different callsign shows "Callsign set to X from your account". | E2E + API |
 | First-launch callsign sheet | Opens once from Missions; Not now closes it and it doesn't come back. | E2E |
@@ -125,7 +126,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | The right ⋯ actions | On A, each member's ⋯ shows Remove and Force remove. On B, your own row's ⋯ shows only Leave mission. The owner's own row has no ⋯. | E2E + API |
 | Pull to refresh (Android, approvers) | As the owner, or a member while Members can add people is on, pulling down reloads requests and pending invites. A member without the switch has none. iPhone has none; it updates every 15 s. | E2E + API |
 | Untouched Team keeps taking taps (iPhone) | Open Team, touch nothing for 40 s, then tap. Everything still responds. | E2E |
-| Not shared, subscription ended | On an account whose subscription has ended, a mission that isn't shared shows a card with a lock: "This mission isn't shared. Subscribe to share it with your team." | E2E + API |
+| Personal mission | On A, a mission never started shows a Sharing card: "Only on this phone. Start it to share it with your team." and Start mission. No QR button. | E2E |
 
 ## Inviting someone
 
@@ -178,17 +179,28 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Leave on one phone | B leaves keeping a copy. B2 shows no notice. If B2 had the map open, it switches to the copy with no popup (without a copy: back to Missions). One copy, not two. | Hand |
 | Queued edits on the other phone | B2 in airplane mode edits the mission; B leaves keeping a copy; B2 back online. B2's edits land in its copy. | Hand |
 
-## Lapsed subscription
+## Starting and ending a mission (host pays)
 
-End a subscription in Django admin (B's subscription → end date in the past), then reopen the app or pull to refresh on
-Missions.
+Run on A (the host, subscribed) and B (no subscription). Dev builds: Team's wrench on the Sharing card has Make idle and
+Fill seats; Missions' wrench steps the test subscription through the tiers and adds a test Op Pass.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Locked on Missions | The shared mission's card is dimmed, says "Locked: your subscription has ended", and ends in a lock. Tapping it shows "<name> is locked. Your subscription has ended, so this shared mission no longer updates. Make a copy to keep using what this phone has, from its last sync." Cancel closes it. Swipe still offers Leave. B's own missions open and edit as usual. | E2E + API |
-| Make a copy | From the popup, Make a copy creates "<name> (copy)" and opens it; B can edit it. | E2E + API |
-| Ends while the map is open | With the shared map open, end the subscription and bring the app to the front. The map goes back to Missions and shows the locked popup. | E2E + API |
-| Edits made while lapsed | B in airplane mode; end the subscription; edit the shared mission; airplane mode off. The edits go into "<name> (copy)", with a sync problem message saying why. | Hand |
+| Personal missions stay on the phone | Sign A in with a few missions on the phone. Nothing uploads: B (or the admin) sees none of them. Each mission's Activity says "This mission stays on this device. Start it to share it with your team." | E2E + API |
+| Start shares and starts | On A, Team → Start mission. It reads "Starting…", then "Running · 1 / 9 players", and the QR button appears. Only that mission reaches the server. | E2E + API |
+| A free member joins | B scans A's code (or accepts an invite) with no subscription, and joins. Live locations and edits work both ways. | Hand |
+| Invites to a stopped mission wait | A ends the mission, invites C. C's Accept says "That mission isn't running right now, so you couldn't join. Ask its host to start it, then tap Accept again." and the invite stays. A starts it; C's Accept works. | E2E + API |
+| Seats | On Squad (9), fill seats to 9 with the dev wrench: a tenth person's Accept says the mission is full (9 of 9 players). Fill to 10 and End then Start: "This mission has more players than your plan allows… It has 10 players and your plan allows 9." | E2E + API |
+| One running mission | Start a second mission while one runs: ""<first>" is already running, and you can run one mission at a time. End it, then tap Start again." | E2E + API |
+| No plan | On an account with no subscription and no Op Pass, Start says "Starting a mission needs a subscription or an Op Pass, and this account has neither…" and nothing uploads. | E2E + API |
+| Op Pass | With only a test Op Pass, Start uses it: Account then lists it used on that mission, running out 72 h after the first start. A second mission can't start with it. | E2E + API |
+| End | A: End mission asks "End this mission?", then the card reads "Ended. Start it again to pick up where you left off." B's map turns view only (add tools greyed) with a toast saying it isn't running any more; B's live location stops. | Hand |
+| Start again picks up | A starts it again: the same members, map and history; B can edit again and live locations come back. | Hand |
+| Idle end | Dev wrench → Make idle: the card reads "Ended after 24 hours unused…", B's map turns view only on its next check (within a minute). | E2E + API |
+| Paused on Missions | While A's mission isn't running, B's card is dimmed and says "Not running: view only". A tap asks: Open (the map, view only), Make a copy, or Cancel. | E2E + API |
+| Edits made while stopped | B in airplane mode; A ends the mission; B edits it; airplane mode off. The edits go into "<name> (copy)" on B's phone only, and a sync problem says "Changed while the mission wasn't running." | Hand |
+| Lapse | End A's subscription in the admin while the mission runs. Within a minute B's map turns view only and live locations stop; A's card reads "Stopped: your subscription or Op Pass no longer covers it…". | Hand |
+| Background | Put A in the background for a minute, edit nothing; bring it back. Sync reconnects and anything queued uploads. | Hand |
 
 ## Activity
 
@@ -235,7 +247,7 @@ Missions.
 | Switch hidden | With live locations off on the server, Settings → Location → Team has no Share my location switch. The switch is also hidden when signed out. | E2E + API |
 | One marker for one account | B and B2 are on the same account and both have the map open. A sees one marker for B, not two. | Hand |
 | Hand over | B's phone switches Share my location off, closes the map or signs out: B2's marker shows on A at once. If B's phone just goes silent, B2 takes over 60 s after it stops. There's never a gap or a second marker. | Hand |
-| Removed, left or lapsed | When B is removed from the mission, leaves it, its subscription lapses or the mission is deleted, B's marker vanishes from A's map. | E2E + API |
+| Removed, left or stopped | When B is removed from the mission, leaves it, the mission stops (ended, idle, or A's plan lapsed) or is deleted, B's marker vanishes from A's map. | E2E + API |
 | Share my location on by default | A fresh sign-in shows the Share my location switch already on in Settings → Location → Team. B's marker appears for teammates without touching it. | E2E + API |
 | Manual position | B switches its position to Manual: B's marker disappears for A. Switching back to GPS brings it back. | Hand |
 | Two teammates close together | With B and C close together, both labels are readable on satellite and on a light basemap, in light and dark themes. | Hand |
