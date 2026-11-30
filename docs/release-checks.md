@@ -252,6 +252,22 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Manual position | B switches its position to Manual: B's marker disappears for A. Switching back to GPS brings it back. | Hand |
 | Two teammates close together | With B and C close together, both labels are readable on satellite and on a light basemap, in light and dark themes. | Hand |
 
+## Purchases
+
+Development builds buy through RevenueCat's Test Store (`docs/store-purchases-setup.md`, stage 1); store builds through App Store sandbox (TestFlight) and Play license testers (stage 2).
+
+| Check | Expected | Automate |
+|---|---|---|
+| Plans shows the store's prices | Account → Plans: four tiers with players, Monthly / Annual switch the prices, three Op Passes, Restore purchases, the renewal terms with Terms and Privacy links. | E2E |
+| Buy a plan | Subscribe to Squad: the store's sheet, then Plans closes with "Squad is active". Account shows Squad · 9 players. Start on a personal mission works. | Hand |
+| Switch tier | With Squad, Switch to Platoon: Account shows Platoon · 30 players; on Android only one subscription remains in Google Play. | Hand |
+| Buy an Op Pass | Buy a Squad Op Pass: "Op Pass added"; Plans shows 1 unused Op Pass; starting a mission uses it (72 h). | Hand |
+| Cancel a purchase | Cancel in the store's sheet: nothing changes, no message. | Hand |
+| Renewal reaches the server | Test Store / sandbox monthly renews within minutes: the running mission keeps running past the first period's end, without opening Plans. | Hand |
+| Restore | On a second account on the same store account, Restore purchases moves the plan there (the first account loses it). With nothing bought: "Nothing to restore". | Hand |
+| No plan on Team | A host with no plan or pass sees See plans under Start; it opens Plans. | E2E |
+| Refund ends access | Refund an Op Pass or plan (sandbox / Play test card): its mission stops and Account no longer shows it. | Hand |
+
 ## Screens and Android
 
 | Check | Expected | Automate |
