@@ -157,10 +157,9 @@ person is). Builder's call whether GPS averaging changes anything (it shouldn't)
 
 **Showing teammates.** A new map layer draws each teammate in the connection's snapshot and updates:
 
-- the friendly dismounted infantry symbol (MIL-STD-2525D `10032700001101010000`: hexagon frame with the infantry
-  cross, friendly blue), drawn smaller than unit symbols and always upright, with your own icon's translucent blue view
-  cone (shorter, 22 pt) behind it, turned the way they face when there is a heading (chosen by the user, 2026-11-29,
-  replacing the first fuchsia dot); and their callsign as a label in the readout outline style (1 px outline, no dark backing);
+- your own position icon at 80% size without the arrow in the disc: the blue disc with its white ring, and your
+  translucent blue view cone behind it, turned the way they face when there is a heading (chosen by the user,
+  2026-11-29, after trying a fuchsia dot and then the dismounted infantry symbol); and their callsign as a label in the readout outline style (1 px outline, no dark backing);
 - older than 60 s: dimmed, with its age under the callsign ("4 min ago");
 - removed on `gone`, or when the connection closes for good.
 
