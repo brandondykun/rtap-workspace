@@ -227,9 +227,9 @@ Missions.
 | Teammate appears and moves | With both phones on the shared mission's map, B's marker appears on A within seconds and follows B as B moves. It looks like your own position icon, a little smaller and with no arrow in the disc: a blue disc with a white ring, a translucent blue facing cone behind it, and B's callsign. | Hand |
 | Heading cone | The cone turns around B's disc as B turns, pointing the way B faces, also when A rotates the map. With no heading there's no cone. | Hand |
 | Still, never dims | Both phones on the map, set down still (or indoors without GPS) for 5 min or more, while you pan around. Neither marker dims on the other phone. | Hand |
+| Labels hide zoomed out | Zoom A out past the level where point labels disappear: B's callsign disappears with them, and B's disc and cone stay. Zoom back in: the callsign returns. | E2E + API |
 | Closing the app dims | B closes the app. On A the marker dims after 60 s, its cone disappears, and it shows the age: "<N> s ago", then "<N> min ago", then "<N> h ago". | Hand |
 | Gone after 24 h | With B still closed, B's marker stays on A, dimmed, with its age in hours ("3 h ago"), and disappears 24 h after B's last update. (The 24 h cut-off itself is covered by the server tests; a hand check only needs the marker still there after an hour or more.) | Hand |
-| Standing still doesn't dim | B stays still with the map open. B's marker stays fresh on A and doesn't dim. | Hand |
 | Share off hides you | B turns off Settings → Location → Team → Share my location, with B's map open, then again with B's map closed. B vanishes from A at once both times. | E2E + API |
 | Share off while offline | With B in airplane mode, turn Share my location off, then turn airplane mode off. B vanishes from A once B is back online. | Hand |
 | Switch hidden | With live locations off on the server, Settings → Location → Team has no Share my location switch. The switch is also hidden when signed out. | E2E + API |
