@@ -196,10 +196,10 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Op Pass | With only a test Op Pass, Start uses it: Account then lists it used on that mission, running out 72 h after the first start. A second mission can't start with it. | E2E + API |
 | End | A: End mission asks "End this mission?", then the card reads "Ended. Start it again to pick up where you left off." B's map turns view only (add tools greyed) with a toast saying it isn't running any more; B's live location stops. | Hand |
 | Start again picks up | A starts it again: the same members, map and history; B can edit again and live locations come back. | Hand |
-| Idle end | Dev wrench → Make idle: the card reads "Ended after 24 hours unused…", B's map turns view only on its next check (within a minute). | E2E + API |
+| Idle end | Dev wrench → Make idle: the card reads "Ended after 24 hours unused…", B's map turns view only on its next check (within 15 s). A member's Missions card locks or unlocks within 15 s of the host's End or Start, without leaving the screen. | E2E + API |
 | Paused on Missions | While A's mission isn't running, B's card is dimmed and says "Not running: view only". A tap asks: Open (the map, view only), Make a copy, or Cancel. | E2E + API |
 | Edits made while stopped | B in airplane mode; A ends the mission; B edits it; airplane mode off. The edits go into "<name> (copy)" on B's phone only, and a sync problem says "Changed while the mission wasn't running." | Hand |
-| Lapse | End A's subscription in the admin while the mission runs. Within a minute B's map turns view only and live locations stop; A's card reads "Stopped: your subscription or Op Pass no longer covers it…". | Hand |
+| Lapse | End A's subscription in the admin while the mission runs. Within 15 s B's map turns view only, and live locations stop within a minute; A's card reads "Stopped: your subscription or Op Pass no longer covers it…". | Hand |
 | Background | Put A in the background for a minute, edit nothing; bring it back. Sync reconnects and anything queued uploads. | Hand |
 
 ## Activity
