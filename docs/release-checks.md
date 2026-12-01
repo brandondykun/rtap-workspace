@@ -266,6 +266,7 @@ Development builds buy through RevenueCat's Test Store (`docs/store-purchases-se
 | Renewal reaches the server | Test Store / sandbox monthly renews within minutes: the running mission keeps running past the first period's end, without opening Plans. | Hand |
 | Restore | On a second account on the same store account, Restore purchases moves the plan there (the first account loses it). With nothing bought: "Nothing to restore". | Hand |
 | No plan on Team | A host with no plan or pass sees See plans under Start; it opens Plans. | E2E |
+| Run tag on Missions | Every card shows NOT STARTED, RUNNING (green), ENDED or STOPPED. Start a mission on Team, go back: its card says RUNNING; End it: ENDED. On a member's phone the tag follows the host's Start/End through sync, without a refresh. | Hand |
 | Refund ends access | Refund an Op Pass or plan (sandbox / Play test card): its mission stops and Account no longer shows it. | Hand |
 
 ## Screens and Android
