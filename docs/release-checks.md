@@ -263,6 +263,7 @@ Development builds buy through RevenueCat's Test Store (`docs/store-purchases-se
 | CURRENT follows the period | With Squad monthly, Plans opens on Monthly with Squad CURRENT; on Annual, Squad isn't CURRENT and the button says Switch. With Squad annual, it opens on Annual. | E2E |
 | Switch tier | With Squad, Switch to Platoon: Account shows Platoon · 30 players; on Android only one subscription remains in Google Play. | Hand |
 | Buy an Op Pass | Op Pass → Squad → Buy: "Op Pass added"; Plans' Op Pass card shows 1 unused Op Pass; starting a mission uses it (72 h). | Hand |
+| Op Passes on Account | After buying a pass, Account has an Op Passes row: "Squad Op Pass, Not used yet. Bought …". Once a mission starts with it: "In use on <mission>. Expires …" (72 h on). Used-up passes drop off; no row without passes. | Hand |
 | Cancel a purchase | Cancel in the store's sheet: nothing changes, no message. | Hand |
 | Renewal reaches the server | Test Store / sandbox monthly renews within minutes: the running mission keeps running past the first period's end, without opening Plans. | Hand |
 | Restore | On a second account on the same store account, Restore purchases moves the plan there (the first account loses it). With nothing bought: "Nothing to restore". Either toast shows on Plans. | Hand |
