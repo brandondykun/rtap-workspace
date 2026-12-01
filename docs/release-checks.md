@@ -259,12 +259,13 @@ Development builds buy through RevenueCat's Test Store (`docs/store-purchases-se
 | Check | Expected | Automate |
 |---|---|---|
 | Plans shows the store's prices | Account → Plans: the plan pill (FREE PLAN or the plan in use); Subscription lists four tiers with players and prices, Monthly / Annual switch them and the terms under the button; Op Pass lists three passes with the 72-hour card and "One-time purchase". Picking a tier changes the button ("Subscribe · Platoon $9.99/mo"). Restore purchases, Terms and Privacy under it. Portrait and landscape, iPhone and Android. | E2E |
-| Buy a plan | Pick Squad and press Subscribe: the store's sheet, then Plans closes with "Squad is active". Account shows Squad · 9 players. Start on a personal mission works. | Hand |
+| Buy a plan | Pick Squad and press Subscribe: the store's sheet, then "Squad is active" shows on Plans, which stays open with the pill on SQUAD PLAN and Squad marked CURRENT. Account shows Squad Monthly · 9 players. Start on a personal mission works. | Hand |
+| CURRENT follows the period | With Squad monthly, Plans opens on Monthly with Squad CURRENT; on Annual, Squad isn't CURRENT and the button says Switch. With Squad annual, it opens on Annual. | E2E |
 | Switch tier | With Squad, Switch to Platoon: Account shows Platoon · 30 players; on Android only one subscription remains in Google Play. | Hand |
 | Buy an Op Pass | Op Pass → Squad → Buy: "Op Pass added"; Plans' Op Pass card shows 1 unused Op Pass; starting a mission uses it (72 h). | Hand |
 | Cancel a purchase | Cancel in the store's sheet: nothing changes, no message. | Hand |
 | Renewal reaches the server | Test Store / sandbox monthly renews within minutes: the running mission keeps running past the first period's end, without opening Plans. | Hand |
-| Restore | On a second account on the same store account, Restore purchases moves the plan there (the first account loses it). With nothing bought: "Nothing to restore". | Hand |
+| Restore | On a second account on the same store account, Restore purchases moves the plan there (the first account loses it). With nothing bought: "Nothing to restore". Either toast shows on Plans. | Hand |
 | No plan on Team | A host with no plan or pass sees See plans under Start; it opens Plans. | E2E |
 | Run tag on Missions | Every card shows NOT STARTED, RUNNING (green), ENDED or STOPPED. Start a mission on Team, go back: its card says RUNNING; End it: ENDED. On a member's phone the tag follows the host's Start/End through sync, without a refresh. | Hand |
 | Refund ends access | Refund an Op Pass or plan (sandbox / Play test card): its mission stops and Account no longer shows it. | Hand |
