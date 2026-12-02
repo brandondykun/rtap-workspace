@@ -145,6 +145,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Check | Expected | Automate |
 |---|---|---|
 | Mission code draws | A: Team → QR button. The code draws, not a blank square, with the code to type under it (like K7MQ-4XRT: 8 letters and numbers, never 0, O, 1, I, L or U). | E2E |
+| Tall sheets scroll | In landscape (iPhone and Android), a shared mission's ⋯ sheet, the Missions menu (☰) and Start with… scroll under their title, so the last row (Delete, Leave) can be reached; the title and ✕ stay put. | Hand |
 | Code on the ⋯ sheet | A shared mission's ⋯ sheet (host or member, running or stopped) shows MISSION CODE with the code and Copy / Share, above its rows; a mission only on this device has none. | Hand |
 | Copy and Share | Copy puts K7MQ-4XRT on the clipboard and says "Mission code copied". Share opens the share sheet with "Join "<mission>" in RTAP: on Missions, tap Join a mission, then Enter code, and type K7MQ-4XRT." | Hand |
 | Mission code works offline | With A in airplane mode, the mission code sheet still shows the code. | Hand |
