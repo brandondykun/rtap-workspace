@@ -7,11 +7,11 @@ Use these and only these, everywhere (tags, buttons, lines, toasts, Help). A tes
 | State | Tag | Line after the tag | Host's button | Busy |
 | --- | --- | --- | --- | --- |
 | Never shared | NOT STARTED | when it was last opened | Start sharing | Starting… |
-| Sharing now | LIVE (green) | "Live for 1 h 12 m", "Live · 2 / 9 players" | End sharing (red; asks "End sharing?") | Ending… |
+| Sharing now | LIVE (green) | "Live for 1 h 12 m"; Team: the LIVE tag, then "2/9 members" | End sharing (red; asks "End sharing?") | Ending… |
 | Someone ended it | ENDED | "By you · 2 h ago" / "By its host · 2 h ago" | Start sharing | |
 | It stopped by itself (unused 24 h, plan or Op Pass ran out) | STOPPED (red) | "By itself · 2 h ago", or the reason when known ("Op Pass ran out · 2 h ago") | Start sharing | |
 
-"Stop" is only ever for stopping by itself; what a host does is "End". "Running" is a code word only, never shown.
+"Stop" is only ever for stopping by itself; what a host does is "End". "Running" is a code word only, never shown. People in a mission are always "members", never "players" ("2/9 members"). Every red button uses `danger-strong`.
 
 Every user-facing sharing string, and where it shows. Almost all of them live in
 `map/src/features/sharing/messages.ts`. Strings marked **exact** are fixed by global-constraints.md and were not
