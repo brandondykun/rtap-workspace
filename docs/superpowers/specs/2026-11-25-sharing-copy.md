@@ -200,6 +200,29 @@ A departure from before this account's file was first checked on the phone gets 
 | ~~`You left this mission`~~ | ~~`You left <name> on another phone. <next>`~~ | Not shown since 2026-11-28: left on the account's other phone, the map goes quietly to the copy (waiting up to 15 s for it to sync), else to Missions |
 | `Mission no longer available` | `<Name> is no longer on this phone. <next>` | Reason not known |
 
+## Personal missions and Sync to cloud (added 2026-12-02)
+
+Strings live in `map/src/features/sharing/messages.ts` (and `notices.ts`, `problem-messages.ts`); the Missions group is **Personal** (was "On this device").
+
+| String | Where |
+| --- | --- |
+| `Personal` (heading, pill, filter) · `Just for you, not shared yet. Start one to bring your team in.` | The group of missions only you are in. A mission that has been shared moves to Hosting for good |
+| `SYNCED` / `ON DEVICE` | Tag on a Personal card: on the server, only yours, on all your devices / only on this device |
+| `Sync to cloud` · `Use it on your other devices` · `Uploading…` | ⋯ sheet row of a device-only mission. Needs a subscription (an Op Pass alone isn't enough); counts toward the 100-mission cap |
+| `<mission> is syncing to your other devices.` | Toast once it has started |
+| `Sign in to sync` · `You need to sign in to sync <mission> to your other devices. No account yet? You can create one, free, from Sign in. Syncing then needs a subscription.` · `Sign in` | Sync to cloud while signed out |
+| `Keep on this device only` · `Stop syncing it` | ⋯ sheet row of a synced personal mission |
+| `Keep on this device only?` · `<mission> stops syncing. Each of your devices keeps its own copy, and changes on one no longer reach the others.` · `Keep on device` | Its confirm (no grace, no notice on the device that tapped it) |
+| `Delete <mission><counts> from all your devices? This can't be undone.` | Delete on a synced personal mission |
+| `Nothing pays for syncing it now. It stays synced until <date>, then each of your devices keeps its own copy.` | Warning in the ⋯ sheet, synced personal mission with nothing paying |
+| `Nothing pays for this mission now. It stays in the cloud until <date>, then each device, yours and your team's, keeps its own copy.` | Same warning, a hosted mission |
+| `Not saved to the cloud: your subscription ended. Your change is kept on this device. See plans to sync again.` | Sync problem: the owner's edit set aside (`not_covered`) |
+| `<name> is no longer in the cloud: your subscription ended. Each of your devices kept its own copy. See plans to sync again.` | Notice on every device of the owner after the removal |
+| `<name> is no longer shared by its host. Your copy is kept on this device.` | Notice for a member after the removal |
+| `<name> is no longer synced. This device kept its own copy.` | Notice on the owner's other devices after Keep on this device only |
+
+Dev menu (dev builds): `Remove unpaid missions now` runs the removal for the signed-in account at once.
+
 ## Lapsed subscription
 
 | String | Where |

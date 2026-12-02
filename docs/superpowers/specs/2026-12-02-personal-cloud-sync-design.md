@@ -114,3 +114,7 @@ JOINED · 1
 - 30 days for both the grace and the copy window.
 - Keep on this device only has no grace.
 - A frozen-mission warning with its removal date.
+
+## Update (2026-12-02, after Task 4)
+
+- Abandoned Starts (uploaded for sharing but never started) now show as **SYNCED** in Personal, not in Hosting. This supersedes the builder-check call under Server ("stay in Hosting, as today"): every uploaded mission starts `sync_only`, and Start sharing clears it, so grouping follows that mark.
