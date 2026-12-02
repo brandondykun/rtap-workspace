@@ -148,7 +148,8 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Copy and Share | Copy puts K7MQ-4XRT on the clipboard and says "Mission code copied". Share opens the share sheet with "Join "<mission>" in RTAP: on Missions, tap Join a mission, then Enter code, and type K7MQ-4XRT." | Hand |
 | Mission code works offline | With A in airplane mode, the mission code sheet still shows the code. | Hand |
 | Request to join | C: Missions → scan A's mission code. The request shows under JOINED on C as a dashed card, Waiting for approval with Cancel (with no missions yet, the list shows instead of the empty screen), and on A's Team with C's name and rank. | Hand |
-| Type the code | C: Join a mission → Enter code → type A's code in lower case, with or without the dash → Request to join. The sheet and scanner close, "Request sent to <mission>" shows, and the request is under JOINED. A wrong-shaped code says what one looks like; a reset one says to ask the host for the current code. | Hand |
+| Join sheet | Signed in, Join a mission (empty screen, the Joined card, or + Join) opens a sheet with Scan QR code and Enter code, not the camera; each opens in the sheet's place. Signed out it says joining needs an account. | Hand |
+| Type the code | C: Join a mission → Enter code (from the sheet, or the scanner's Enter code) → type A's code in lower case, with or without the dash → Request to join. It closes (with the scanner, from there), "Request sent to <mission>" shows, and the request is under JOINED. A wrong-shaped code says what one looks like; a reset one says to ask the host for the current code. | Hand |
 | Cancel asks first | On C, Cancel on the request asks "Cancel request?" with Keep waiting / Cancel request. | E2E + API |
 | Approve | When A approves, the mission appears on C and the request disappears by itself, without pulling to refresh. | E2E + API |
 | Decline | C's request shows as declined, and Dismiss removes it. | E2E + API |
