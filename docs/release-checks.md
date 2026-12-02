@@ -122,7 +122,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Opens as a modal with ✕ | Map menu → Team. iPhone: slides up as a card. Android: full screen. ✕ closes it, and the map menu has closed by the time you return. | E2E |
 | Opens without a delay | Tapping Team or Settings in the map menu starts the slide straight away. | Hand |
 | Owner controls | On A: the QR button, Invite someone (Scan their code / Enter ID), the Members can add people switch, requests, pending invites, then members. | E2E + API |
-| Member view | On B: the member list and the QR button, none of the owner controls. B's mission code says "Anyone who scans this asks to join. RAVEN approves requests." | E2E + API |
+| Member view | On B: the member list and the QR button, none of the owner controls. B's mission code says "Anyone who scans or types this code asks to join. RAVEN approves requests." | E2E + API |
 | The right ⋯ actions | On A, each member's ⋯ shows Remove and Force remove. On B, your own row's ⋯ shows only Leave mission. The owner's own row has no ⋯. | E2E + API |
 | Pull to refresh (Android, approvers) | As the owner, or a member while Members can add people is on, pulling down reloads requests and pending invites. A member without the switch has none. iPhone has none; it updates every 15 s. | E2E + API |
 | Untouched Team keeps taking taps (iPhone) | Open Team, touch nothing for 40 s, then tap. Everything still responds. | E2E |
@@ -144,13 +144,15 @@ Platforms: both iPhone and Android unless a check says otherwise.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Mission code draws | A: Team → QR button. The code draws, not a blank square. | E2E |
+| Mission code draws | A: Team → QR button. The code draws, not a blank square, with the code to type under it (like K7MQ-4XRT: 8 letters and numbers, never 0, O, 1, I, L or U). | E2E |
+| Copy and Share | Copy puts K7MQ-4XRT on the clipboard and says "Mission code copied". Share opens the share sheet with "Join "<mission>" in RTAP: on Missions, tap Join a mission, then Enter code, and type K7MQ-4XRT." | Hand |
 | Mission code works offline | With A in airplane mode, the mission code sheet still shows the code. | Hand |
-| Request to join | C: Missions → scan A's mission code. The request shows under MY REQUESTS on C, and on A's Team with C's name and rank. | Hand |
+| Request to join | C: Missions → scan A's mission code. The request shows under JOINED on C as a dashed card, Waiting for approval with Cancel (with no missions yet, the list shows instead of the empty screen), and on A's Team with C's name and rank. | Hand |
+| Type the code | C: Join a mission → Enter code → type A's code in lower case, with or without the dash → Request to join. The sheet and scanner close, "Request sent to <mission>" shows, and the request is under JOINED. A wrong-shaped code says what one looks like; a reset one says to ask the host for the current code. | Hand |
 | Cancel asks first | On C, Cancel on the request asks "Cancel request?" with Keep waiting / Cancel request. | E2E + API |
 | Approve | When A approves, the mission appears on C and the request disappears by itself, without pulling to refresh. | E2E + API |
 | Decline | C's request shows as declined, and Dismiss removes it. | E2E + API |
-| Reset code | A: mission code → Reset → confirm. The new code shows straight away; an open mission code on B switches by itself; scanning the old code says it doesn't work any more. | Hand |
+| Reset code | A: mission code → Reset → confirm. The new code shows straight away; an open mission code on B switches by itself; scanning or typing the old code says it doesn't work. A request sent before the reset still waits on A's Team, and A can approve it. | Hand |
 
 ## Members can add people
 
