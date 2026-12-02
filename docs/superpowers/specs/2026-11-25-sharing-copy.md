@@ -214,12 +214,13 @@ Strings live in `map/src/features/sharing/messages.ts` (and `notices.ts`, `probl
 | `Keep on this device only` · `Stop syncing it` | ⋯ sheet row of a synced personal mission |
 | `Keep on this device only?` · `<mission> stops syncing. Each of your devices keeps its own copy, and changes on one no longer reach the others.` · `Keep on device` | Its confirm (no grace, no notice on the device that tapped it) |
 | `Delete <mission><counts> from all your devices? This can't be undone.` | Delete on a synced personal mission |
-| `Nothing pays for syncing it now. It stays synced until <date>, then each of your devices keeps its own copy.` | Warning in the ⋯ sheet, synced personal mission with nothing paying |
+| `Nothing pays for syncing it now. It stays synced until <date>, then each of your devices keeps its own copy.` | Warning in the ⋯ sheet, synced personal mission with nothing paying (hidden while a subscription holds) |
 | `Nothing pays for this mission now. It stays in the cloud until <date>, then each device, yours and your team's, keeps its own copy.` | Same warning, a hosted mission |
-| `Not saved to the cloud: your subscription ended. Your change is kept on this device. See plans to sync again.` | Sync problem: the owner's edit set aside (`not_covered`) |
-| `<name> is no longer in the cloud: your subscription ended. Each of your devices kept its own copy. See plans to sync again.` | Notice on every device of the owner after the removal |
+| `Not saved to the cloud: nothing pays for <name> now.` · `Your changes are in <name> (copy), on this device only. See plans to sync again.` | Sync problem: the owner's edit set aside (`not_covered`); the edits are kept in `<name> (copy)`, one per lapse |
+| `<name> is no longer in the cloud: nothing pays for it any more. Each of your devices kept its own copy. See plans to sync again.` | Notice on every device of the owner after the removal |
 | `<name> is no longer shared by its host. Your copy is kept on this device.` | Notice for a member after the removal |
 | `<name> is no longer synced. This device kept its own copy.` | Notice on the owner's other devices after Keep on this device only |
+| `<name> was shared with your team, so it stays in the cloud as a hosted mission. Nothing changed on this device.` (no name: `It was shared with your team, …`) | Keep on this device only refused (`mission_shared`): the mission was shared or started. Server's own detail: `This mission has been shared, so it stays in the cloud.` |
 
 Dev menu (dev builds): `Remove unpaid missions now` runs the removal for the signed-in account at once.
 
