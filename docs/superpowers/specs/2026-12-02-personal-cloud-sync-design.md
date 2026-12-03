@@ -40,7 +40,7 @@ Today a mission that was never shared lives only on the device it was made on. A
 
 ## Approaches
 
-- **A. Reuse the server's mission and the departure copy (chosen).** A synced personal mission is an ordinary server `Mission` with only its owner as member, never started, marked personal. Sync to cloud is the first half of Start sharing (copy to synced tables, upload) without `/start/`. On lapse the server makes the owner's member row `departing` with a new reason; every device of the account copies it locally (same copy id on each, from the departure token) and acknowledges, exactly as a member who leaves with "Keep a copy". Reuses uploads, the stream, the cap, Delete and copy-on-departure.
+- **A. Reuse the server's mission and the departure copy (chosen).** A synced personal mission is an ordinary server `Mission` with only its owner as member, never started, marked personal. Sync to cloud is the first half of Start sharing (copy to synced tables, upload) without `/start/`. On lapse the server makes the owner's member row `departing` with a new reason; every device of the account copies it locally (each device gives its copy its own random ids, recorded on that device so later updates land in the same copy) and acknowledges, exactly as a member who leaves with "Keep a copy". Reuses uploads, the stream, the cap, Delete and copy-on-departure.
 - **B. Filter lapsed missions out of the sync stream.** Dropped: when the stream stops sending a mission, PowerSync deletes it from every device, and the app has no reliable signal to copy it first.
 - **C. Separate storage and stream for personal missions.** Dropped: duplicates the whole sync and copy path for no user-visible gain.
 

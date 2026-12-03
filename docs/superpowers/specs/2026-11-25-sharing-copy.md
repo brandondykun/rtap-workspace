@@ -214,8 +214,8 @@ Strings live in `map/src/features/sharing/messages.ts` (and `notices.ts`, `probl
 | `Keep on this device only` · `Stop syncing it` | ⋯ sheet row of a synced personal mission |
 | `Keep on this device only?` · `<mission> stops syncing. Each of your devices keeps its own copy, and changes on one no longer reach the others.` · `Keep on device` | Its confirm (no grace, no notice on the device that tapped it) |
 | `Delete <mission><counts> from all your devices? This can't be undone.` | Delete on a synced personal mission |
-| `Nothing pays for syncing it now. It stays synced until <date>, then each of your devices keeps its own copy.` | Warning in the ⋯ sheet, synced personal mission with nothing paying (hidden while a subscription holds) |
-| `Nothing pays for this mission now. It stays in the cloud until <date>, then each device, yours and your team's, keeps its own copy.` | Same warning, a hosted mission |
+| `Your subscription ended, so changes here no longer sync. On <date>, <mission> leaves the cloud and each of your devices keeps its own copy. Subscribe again before then to keep syncing.` | Warning in the ⋯ sheet, synced personal mission with nothing paying (hidden while a subscription holds) |
+| `Your plan or Op Pass for <mission> ended, so changes no longer reach your team. On <date>, it leaves the cloud and each device keeps its own copy. Renew before then to keep everything, team included.` | Same warning, a hosted mission |
 | `Not saved to the cloud: nothing pays for <name> now.` · `Your changes are in <name> (copy), on this device only. See plans to sync again.` | Sync problem: the owner's edit set aside (`not_covered`); the edits are kept in `<name> (copy)`, one per lapse |
 | `<name> is no longer in the cloud: nothing pays for it any more. Each of your devices kept its own copy. See plans to sync again.` | Notice on every device of the owner after the removal |
 | `<name> is no longer shared by its host. Your copy is kept on this device.` | Notice for a member after the removal |
