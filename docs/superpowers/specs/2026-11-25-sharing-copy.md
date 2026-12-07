@@ -109,7 +109,7 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 | `Reset the code? The old code stops working.` (**exact**) | Reset code confirm |
 | `They're no longer in this mission. There's nothing else to do.` | Toast when Force remove finds them already gone (the confirm closes) |
 | `This mission is in another account's missions on this phone, so it stays on this device. Sign in to that account to sync and share it.` | Team (and Activity) on another account's missions while signed in and subscribed |
-| `Remove <callsign> and delete <name> from their phone?` (**exact**) | Force remove confirm |
+| `Force remove?` · points: `<callsign> leaves <name> at once.` / `<name> is deleted from their device, with no copy kept.` / red `This can't be undone.` · `Cancel` / `Force remove` | Force remove confirm: a sheet over Team |
 
 ## Scanner
 
@@ -208,16 +208,18 @@ Strings live in `map/src/features/sharing/messages.ts` (and `notices.ts`, `probl
 | --- | --- |
 | `Personal` (heading, pill, filter) · `Just for you, not shared yet. Start one to bring your team in.` | The group of missions only you are in. A mission that has been shared moves to Hosting for good |
 | `SYNCED` / `ON DEVICE` | Tag on a Personal card: on the server, only yours, on all your devices / only on this device |
-| `Sync to cloud` · `Use it on your other devices` · `Uploading…` | ⋯ sheet row of a device-only mission. Needs a subscription (an Op Pass alone isn't enough); counts toward the 100-mission cap |
-| `<mission> is syncing to your other devices.` | Toast once it has started |
-| `Sign in to sync` · `You need to sign in to sync <mission> to your other devices. No account yet? You can create one, free, from Sign in. Syncing then needs a subscription.` · `Sign in` | Sync to cloud while signed out |
+| `Sync to cloud` · `Back it up and use it on other devices` · `Uploading…` | ⋯ sheet row of a device-only mission. Needs a subscription (an Op Pass alone isn't enough); counts toward the 100-mission cap |
+| `<mission> is syncing to the cloud.` | Toast once it has started |
+| `Sharing needs a plan or pass` · points: `A subscription shares any of your missions.` / `An Op Pass shares one mission for 72 hours.` / ✓ `<mission> starts sharing as soon as you have one.` · `Not now` / `See plans →` | Start sharing with no subscription or Op Pass: the ⋯ sheet turns into this step; from Team or Missions, a sheet of its own |
+| `Sync needs a subscription` · points: ✓ `Still works on this device, with nothing lost while it isn't syncing.` / `Syncing backs it up and keeps it the same on any device you sign in on.` / `An Op Pass covers sharing, not syncing.` · `Not now` / `See plans →` | Sync to cloud signed in with no subscription: the ⋯ sheet turns into this step |
+| `Sign in to sync` · points: `Syncing <mission> to the cloud needs an account.` / `No account yet? Create one, free, from Sign in.` / `Syncing then needs a subscription.` · `Not now` / `Sign in →` | Sync to cloud signed out (`Sign in to share` is the same for Start sharing: `…with your team needs an account.` / … / `Sharing then needs a plan or an Op Pass.`) |
 | `Keep on this device only` · `Stop syncing it` | ⋯ sheet row of a synced personal mission |
-| `Keep on this device only?` · `<mission> stops syncing. Each of your devices keeps its own copy, and changes on one no longer reach the others.` · `Keep on device` | Its confirm (no grace, no notice on the device that tapped it) |
-| `Delete <mission><counts> from all your devices? This can't be undone.` | Delete on a synced personal mission |
-| `Your subscription ended, so changes here no longer sync. On <date>, <mission> leaves the cloud and each of your devices keeps its own copy. Subscribe again before then to keep syncing.` | Warning in the ⋯ sheet, synced personal mission with nothing paying (hidden while a subscription holds) |
+| `Keep on this device only?` · points: `Stops syncing. It stays on this device.` / `If you're signed in on other devices, each keeps its own copy, and changes no longer reach each other.` · `Cancel` / `Keep on device` | ⋯ sheet of a synced personal mission |
+| `Delete <mission>?` · points: synced: `Deleted from this device and the cloud, and from any other device you're signed in on.`; hosted: `Deleted from the cloud. Everyone on your team keeps their own copy.` / red `This can't be undone.` · `Cancel` / `Delete` | Delete in the ⋯ sheet |
+| `Your subscription ended, so changes here no longer sync. On <date>, <mission> leaves the cloud and this device keeps its own copy, as does any other device you're signed in on. Subscribe again before then to keep syncing.` | Warning in the ⋯ sheet, synced personal mission with nothing paying (hidden while a subscription holds) |
 | `Your plan or Op Pass for <mission> ended, so changes no longer reach your team. On <date>, it leaves the cloud and each device keeps its own copy. Renew before then to keep everything, team included.` | Same warning, a hosted mission |
-| `Not saved to the cloud: nothing pays for <name> now.` · `Your changes are in <name> (copy), on this device only. See plans to sync again.` | Sync problem: the owner's edit set aside (`not_covered`); the edits are kept in `<name> (copy)`, one per lapse |
-| `<name> is no longer in the cloud: nothing pays for it any more. Each of your devices kept its own copy. See plans to sync again.` | Notice on every device of the owner after the removal |
+| `<name> wasn't saved to the cloud: you're not subscribed.` · `Your changes are in <name> (copy), on this device only. See plans to sync again.` | Sync problem: the owner's edit set aside (`not_covered`); the edits are kept in `<name> (copy)`, one per lapse |
+| `<name> is no longer in the cloud because you're not subscribed. This device kept its own copy, as does any other device you're signed in on. See plans to sync again.` | Notice on every device of the owner after the removal |
 | `<name> is no longer shared by its host. Your copy is kept on this device.` | Notice for a member after the removal |
 | `<name> is no longer synced. This device kept its own copy.` | Notice on the owner's other devices after Keep on this device only |
 | `<name> was shared with your team, so it stays in the cloud as a hosted mission. Nothing changed on this device.` (no name: `It was shared with your team, …`) | Keep on this device only refused (`mission_shared`): the mission was shared or started. Server's own detail: `This mission has been shared, so it stays in the cloud.` |
@@ -291,3 +293,8 @@ About, section **Callsign and rank** (`Your defaults, and a different callsign o
 | Age label, under a minute | `<N> s ago` |
 | Age label, under an hour | `<N> min ago` |
 | Age label, an hour or more | `<N> h ago` |
+
+
+## Confirm sheets
+
+Short sheets list what a choice does as points, not a paragraph; Team's End sharing, Leave and Force remove are sheets too (no centred dialogs). Sheet titles are sentence case, large and bold. A ✕ shows only where no button closes the sheet (the ⋯ rows, the menu, the mission code, Join a mission, and forms whose Cancel the keyboard can cover). Points: each an icon in a small tile and a line with its key words bold (`SheetPoints`). Green tile with a check: what's kept or still works. Red tile and red line: what can't be undone. Offers (sign in, plans) dismiss with `Not now`; confirms with `Cancel`. The choice's button is wider than Cancel, with an icon for what it does (Keep on device: device; Delete: bin; End sharing: stop; Keep a copy: copy) or an arrow when it opens a screen. End sharing: `Your team can look but not change anything.` / `Live locations turn off for everyone.` / ✓ `Everything is kept. Start sharing again to pick up where you left off.` Leave: `You won't see your team's changes any more.` / `Keep a copy to have it on this device, yours to change.` / `Without a copy, it goes from this device.` Join a mission (signed out): `Joining a mission needs an account.` / `No account yet? Create one, free, from Sign in.` / ✓ `Joining is free. The mission's host pays for sharing.`
