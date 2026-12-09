@@ -110,7 +110,8 @@ TestFlight build of the production variant.
    notification settings > Apply in App Store Connect**. This sets Apple's Production and
    Sandbox URLs to RevenueCat's, so refunds reach RevenueCat.
 6. **Copy the App Store public key** (`appl_...`) from **Project settings > API keys**. It goes
-   in the EAS **preview** and **production** environments as `EXPO_PUBLIC_REVENUECAT_IOS_KEY`.
+   in the EAS **production** environment as `EXPO_PUBLIC_REVENUECAT_IOS_KEY` (not preview: preview builds are
+   a different app with no products, see `deploy.md` step 6).
    I'll wire it up.
 7. **Sandbox testers:** go to **Users and Access > Sandbox > +**. Use an email that has never
    been an Apple Account. On the iPhone, with Developer Mode on, sign in under **Settings >
@@ -153,7 +154,7 @@ TestFlight build of the production variant.
      notifications**. Paste the topic, set the content to *Subscriptions, voided purchases, and
      all one-time products*, then **Send test notification**.
 7. **Import and attach products** in RevenueCat, as for the App Store. Copy the Play public key
-   (`goog_...`) for `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
+   (`goog_...`) for `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`, in the EAS **production** environment.
 8. **License testers** (Play Console settings, **License testing**): add your Google accounts.
    Their purchases are free test purchases, and monthly plans renew every 5 minutes.
 

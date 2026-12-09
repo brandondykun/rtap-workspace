@@ -112,16 +112,12 @@ curl https://<app host>/powersync/probes/liveness   # 200
 
 ### 5. RevenueCat webhooks
 
-One webhook per server (Integrations > Webhooks > Add new configuration), each with its own server's
-`REVENUECAT_WEBHOOK_AUTH`:
+Production only (Integrations > Webhooks > Add new configuration): `https://<production host>/api/v1/subscriptions/revenuecat/`,
+environment production and sandbox (App Review and TestFlight buy in sandbox), with production's
+`REVENUECAT_WEBHOOK_AUTH`. See `store-purchases-setup.md` (Stage 3) for the test event.
 
-- **Production:** `https://<production host>/api/v1/subscriptions/revenuecat/`, environment production and sandbox
-  (App Review buys in sandbox).
-- **Staging:** `https://<staging host>/api/v1/subscriptions/revenuecat/`, environment sandbox only.
-
-Each server only mirrors accounts it has, so events for the other server's users are kept and ignored. While
-staging is off its webhook fails and RevenueCat retries for a while; the app's refresh after a purchase covers it.
-See `store-purchases-setup.md` (Stage 3) for the test event.
+Staging needs no webhook: nothing buys against it (see step 6), so its `REVENUECAT_API_KEY` and
+`REVENUECAT_WEBHOOK_AUTH` can stay empty.
 
 ### 6. The app's builds (EAS environment variables)
 
@@ -133,9 +129,17 @@ eas env:create --environment preview --name EXPO_PUBLIC_API_URL --value https://
 eas env:create --environment production --name EXPO_PUBLIC_API_URL --value https://<production host> --visibility plaintext
 ```
 
-For store purchases in preview builds, also set `EXPO_PUBLIC_REVENUECAT_IOS_KEY` and
-`EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` in `preview` (RevenueCat's public app keys; the Test Store key only works in
-development builds). Without them the Plans screen can't buy.
+**Purchases.** Store products belong to the production app (`com.eratas.rtap`); preview builds are a different app
+(`com.eratas.rtap.preview`) with no products, so they can't buy and the preview environment gets no RevenueCat key
+(Plans says purchases aren't available). On staging, give accounts a plan in the admin instead. Real purchases are
+tested in sandbox on a TestFlight / Play internal-testing build of the production app, against production. Set
+RevenueCat's public app keys (`appl_…`, `goog_…`, from Project settings > API keys once the store apps are added) in
+`production`:
+
+```bash
+eas env:create --environment production --name EXPO_PUBLIC_REVENUECAT_IOS_KEY --value appl_… --visibility plaintext
+eas env:create --environment production --name EXPO_PUBLIC_REVENUECAT_ANDROID_KEY --value goog_… --visibility plaintext
+```
 
 Leave `EXPO_PUBLIC_LIVE_URL` unset in both: live locations are served on the API's own host (`/ws`). A preview
 build or update made after this talks to staging; while staging is off it behaves as if the server is down.
