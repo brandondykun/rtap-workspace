@@ -289,12 +289,40 @@ About, section **Callsign and rank** (`Your defaults, and a different callsign o
 
 | Entry | Text |
 | --- | --- |
-| Settings, Location: switch label | `Share my location` |
-| Settings, Location: switch hint | `Your team sees where you are while you have a shared mission open.` |
+| Settings, Location: switch label | (gone 2026-12-09: the switch moved to each mission's Team screen, see Background location sharing below) |
+| Settings, Location, Team: line | `Location sharing is set for each mission, on its Team screen.` |
 | Age label, under a minute | `<N> s ago` |
 | Age label, under an hour | `<N> min ago` |
 | Age label, an hour or more | `<N> h ago` |
 
+
+## Background location sharing (added 2026-12-09)
+
+Rows marked **NEW WORDING** were the controller's own and have not been reviewed by the owner yet.
+
+| Entry | Text |
+| --- | --- |
+| Team, Your location row: label | `Your location` |
+| Your location status: shared in the background (Always allowed) | `Shared, also in the background` |
+| Your location status: shared with the map open only (While Using) | `Shared while the map is open. Allow Always in Settings to share in the background.` |
+| Your location status: switch off | `Not shared` |
+| Your location status: no location permission, **NEW WORDING** | `Not shared. Allow location for RTAP in Settings to share it.` |
+| Your location row: button that opens the system settings | `Open Settings` |
+| Explanation sheet, over the map, once, before the system asks for Always: title | `Share in the background` |
+| Explanation sheet: message | `Keep sharing your location when RTAP is in the background, so your team can still see you with your device in your pocket.` |
+| Explanation sheet: buttons | `Continue` / `Not now` |
+| Android notification: title (while sharing from the background) | `Sharing your location` |
+| Android notification: body, **NEW WORDING** (on Android 12 and later it also shows while the map is open) | `With <Mission>. Open RTAP to stop.` |
+| Team, owner only, once the mission has been started: button | `Stop everyone's location sharing` |
+| Owner's confirm sheet: title | `Stop everyone's location sharing?` |
+| Owner's confirm sheet: point | `Everyone's location sharing in <Mission> will turn off. They can turn it back on themselves.` |
+| Owner's confirm sheet: button | `Stop sharing` |
+| Toast after the owner stops it, **NEW WORDING** | `Everyone's location sharing is off.` |
+| Member's notice after the owner's stop (shown once, on next open) | `The mission owner stopped location sharing for everyone.` |
+| Member's notice: detail | `To share yours again, turn on Your location on this mission's Team screen.` |
+| Settings, Location, Team: line | `Location sharing is set for each mission, on its Team screen.` |
+| About, contents row | `Team locations` / `Who can see you, background sharing and the markers` |
+| About, section | Who sees you, The markers, Sharing in the background, Stopping it, The owner's stop (see `about-help.ts`, `LOCATIONS_HELP`). |
 
 ## Confirm sheets
 
