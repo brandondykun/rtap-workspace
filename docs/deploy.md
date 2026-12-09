@@ -91,8 +91,9 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO powersync_ro
 
 Then set `PS_DATA_SOURCE_URI` on the powersync component to
 `postgresql://powersync_role:<password>@<host>:25060/defaultdb` (host and database as in the cluster's connection
-details) and redeploy. If DigitalOcean refuses `REPLICATION` for a new role, use the `doadmin` connection URI instead
-(it has replication rights), and note it here.
+details) and redeploy. Run the SQL connected to `defaultdb` (not `powersync_storage`; `\c defaultdb` switches), and
+make the password hex (`openssl rand -hex 24`) so it needs no escaping in the URI. DigitalOcean allowed `REPLICATION`
+for the new role on staging (PostgreSQL 18, 2026-12-09).
 
 ### 4. Check it
 
