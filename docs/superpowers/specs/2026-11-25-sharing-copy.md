@@ -268,7 +268,8 @@ strings; `<CALLSIGN>`, `<ACCOUNT>`, `<SHOWN>`, `<OLD>`, `<NEW>` and `<mission>` 
 | `Set for this mission. Tap Edit to change it.` | Team, Mission rank and callsign: set by you |
 | `<ACCOUNT> is already taken in <mission>, so you're <SHOWN> there. Change it on its Team screen.` | Missions notice: numbered |
 | `<ACCOUNT> is already taken in <mission>, so you're still <SHOWN> there. Change it on its Team screen.` | Missions notice: kept |
-| `Your default. You can set a different callsign and rank in each mission on its Team screen.` | Account Callsign card, Name and rank sheet |
+| `Your default. You can set a different callsign and rank in each mission on its Team screen.` | Name and rank sheet |
+| `Your default callsign and rank. Each mission can have its own, set on its Team screen. Teammates add you with your public ID or QR code.` | Account, under Profile |
 | `<OLD> is now <NEW> here: the callsign <OLD> was already taken` | Activity: another member was numbered automatically (actor `<OLD>`) |
 | `You are now <NEW> here: the callsign <OLD> was already taken` | Activity: the phone's own numbered row |
 

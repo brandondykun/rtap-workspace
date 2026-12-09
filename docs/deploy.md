@@ -67,7 +67,7 @@ wal_level` was checked on: use its name in `app.yaml`).
    |---|---|---|
    | `DJANGO_SECRET_KEY` | web, live, migrate, purge job | `python3 -c "import secrets; print(secrets.token_urlsafe(50))"` |
    | `JWT_PRIVATE_KEY` | web, live, migrate, purge job | `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048` (paste the whole PEM) |
-   | `EMAIL_HOST_PASSWORD` | web | the mail account's app password (also set `EMAIL_HOST_USER`, `DEFAULT_FROM_EMAIL`) |
+   | `EMAIL_HOST_PASSWORD` | web | a Resend API key (`re_...`, sending access; one per app). Also check `DEFAULT_FROM_EMAIL` is on the domain verified in Resend |
    | `REVENUECAT_API_KEY` | web | RevenueCat secret key (`sk_...`) |
    | `REVENUECAT_WEBHOOK_AUTH` | web | `Bearer <openssl rand -hex 32>` (see step 5) |
    | `PS_DATA_SOURCE_URI` | powersync | the replication user's URI (step 3 below) |
@@ -102,9 +102,13 @@ curl https://<app host>/powersync/probes/liveness   # 200
 ```
 
 - In the console, create an admin user: the app > Console tab > web > `python manage.py createsuperuser`.
-- Sign in from a preview build (step 6), turn on a test subscription in the dev menu, sync a mission, and check it
-  arrives on a second device. If sync never finishes its first pass, App Platform may be buffering the stream:
+- Sign in from a preview build (step 6), give the account a subscription in the admin (Subscriptions > Add: a tier
+  and a length; preview builds have no dev menu, which is development builds only), sync a mission, and check it
+  arrives on a second device. A development build pointed at staging (`EXPO_PUBLIC_API_URL` in `map/.env`) has the
+  dev menu's test subscriptions too, since staging has `SUBSCRIPTION_TEST_GRANTS` on.
+- If sync never finishes its first pass, App Platform may be buffering the stream:
   note it here and we'll look at the connection method.
+- Check email: the app's Console tab > web > `python manage.py send_test_email <your address>`.
 
 ### 5. RevenueCat webhooks
 
@@ -128,6 +132,10 @@ The `preview` build profile uses the EAS `preview` environment; `production` use
 eas env:create --environment preview --name EXPO_PUBLIC_API_URL --value https://<staging host> --visibility plaintext
 eas env:create --environment production --name EXPO_PUBLIC_API_URL --value https://<production host> --visibility plaintext
 ```
+
+For store purchases in preview builds, also set `EXPO_PUBLIC_REVENUECAT_IOS_KEY` and
+`EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` in `preview` (RevenueCat's public app keys; the Test Store key only works in
+development builds). Without them the Plans screen can't buy.
 
 Leave `EXPO_PUBLIC_LIVE_URL` unset in both: live locations are served on the API's own host (`/ws`). A preview
 build or update made after this talks to staging; while staging is off it behaves as if the server is down.
