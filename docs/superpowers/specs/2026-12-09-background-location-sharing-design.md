@@ -106,7 +106,7 @@ the mission owner a one-press way to turn everyone's sharing off after an operat
 - Each position carries a source: `live` (from the open map) or `background`. Added to the position message in the
   socket protocol and the HTTPS endpoint, stored with the position (`live/store.py` `Position`), and included in
   `snapshot` and `position` broadcasts; generated types follow. Absent from an older app = `live`.
-- **Markers (approved mockup):** live = today's solid disc; background = the same disc with a **hollow centre**.
+- **Markers (approved mockup):** live = today's solid disc; background = the same disc with a **dark centre dot** (as in the mockup).
   Today's direction cone is kept on both (compass on live, course on background; no cone when there's none).
   Stale (over 60 s) keeps today's dimming and age line, and stays hollow if the last position was from the
   background. Needs a `teammate-hollow` image next to `teammate` in `scripts/build-map-images.ts`.
