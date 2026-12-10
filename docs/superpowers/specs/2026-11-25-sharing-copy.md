@@ -302,11 +302,11 @@ About, section **Callsign and rank** (`Your defaults, and a different callsign o
 | --- | --- |
 | Toolbar button label (shown on shared missions only) | `TEAM` |
 | Toolbar help line, **NEW WORDING** | `See who is on the team and whether each can be seen, as their map markers show. Tap one to center the map on them.` |
-| Member row status: map open | `Map open` |
-| Member row status: from the background | `Background` |
-| Member row status: last seen | the age, e.g. `3 min ago` (same labels as Live locations above) |
-| Member row status: no position | `Not sharing` |
-| Your row: sharing / not sharing | `Sharing` / `Not sharing` |
+| Member row status: map open, **NEW WORDING** | `Active · map open` |
+| Member row status: from the background, **NEW WORDING** | `Active · in the background` |
+| Member row status: last seen, **NEW WORDING** | `Last seen <N> min ago` under an hour, then `Last seen <H> hr <M> min ago` (`Last seen <H> hr ago` on the hour). The map's label under the marker stays short (`3 min ago`). |
+| Member row status: no position, **NEW WORDING** | `Not sharing their location` |
+| Your row: sharing / not sharing, **NEW WORDING** | `Active · sharing your location` / `Not sharing your location` |
 | Your row's title, **NEW WORDING** | your callsign then `(you)`, e.g. `VIPER 1 (you)` |
 | Mission not running, line at the top, **NEW WORDING** | `Locations show while the mission is running.` |
 | Search field placeholder | `Search members` |
