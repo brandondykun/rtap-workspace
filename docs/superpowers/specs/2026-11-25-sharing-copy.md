@@ -309,7 +309,10 @@ Rows marked **NEW WORDING** were the controller's own and have not been reviewed
 | Your location status: no location permission, **NEW WORDING** | `Not shared. Allow location for RTAP in Settings to share it.` |
 | Your location row: button that opens the system settings | `Open Settings` |
 | Explanation sheet, over the map, once, before the system asks for Always: title | `Share in the background` |
-| Explanation sheet: message | `Keep sharing your location when RTAP is in the background, so your team can still see you with your device in your pocket.` |
+| Explanation sheet: message | `RTAP keeps sharing your location with your team when the app isn't in use, so they can still see you when your screen is locked.` (changed 2026-12-09: no "pocket") |
+| Explanation sheet: second point, iOS | `Next, choose Change to Always Allow.` (matches the system prompt's button) |
+| Explanation sheet: second point, Android | `On the next screen, choose Allow all the time.` (Continue opens the app's Location permission page, which has that option) |
+| iOS Always purpose string (system prompt) | `RTAP shares your location with your mission's team even when the app isn't in use, so they can still see you when your screen is locked.` |
 | Explanation sheet: buttons | `Continue` / `Not now` |
 | Android notification: title (while sharing from the background) | `Sharing your location` |
 | Android notification: body, **NEW WORDING** (on Android 12 and later it also shows while the map is open; replaces "Open RTAP to stop.", untrue while the map is open) | `With <Mission>. Turn it off on the mission's Team screen.` |
