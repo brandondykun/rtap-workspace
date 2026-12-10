@@ -90,6 +90,15 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Units of measure | Coordinates (MGRS · Lat/Lon), Angles (Degrees · Mils), Altitude (Meters · Feet) change every readout and form. | E2E |
 | Map settings | Basemap, symbol size, label size, terrain height, terrain in 2D, north reference, manual declination and panel background each take effect. | Hand |
 | Location off | Deny location: the banner "Location is off, so your position and range are hidden…" with Settings and Dismiss; dismissed, it stays gone. Settings shows "Location is off…" with Open Settings. Turning it on in system settings and coming back shows your position. | Hand |
+| Team menu on shared missions only | The toolbar shows TEAM on a shared mission and not on a personal one. | Hand |
+| Team menu statuses | Menu rows match the map markers: Map open (solid), Background (dark centre), the age ("3 min ago") when dimmed, Not sharing when there is no marker; the same icons as the markers. | Hand |
+| Team menu tap centers | Tapping a member with a position centers the map on them, keeping the zoom; the menu stays open. | Hand |
+| Team menu untappable rows | Not sharing members and the You row do nothing when tapped. | Hand |
+| Team menu search | The search button (Open search / Close search) opens a field that filters by callsign, rank or name; with no match it reads "No members match "<search>"." | Hand |
+| Team menu, mission not running | Ended or not started mission: the menu shows "Locations show while the mission is running." and every member reads Not sharing. | Hand |
+| Team menu, Manage team | Manage team opens the Team screen. | Hand |
+| Team menu closes when sharing stops | With the menu open, stop sharing the mission (or have the host do it): the menu closes and TEAM goes. | Hand |
+| Team menu layouts | Portrait shows a sheet and landscape a drawer; both scroll with a long member list. | Hand |
 | Manual position | Use my position from manual: type a grid, or Choose on map / Adjust on map. The ME row uses it. | E2E |
 | Allow Once (iPhone) | After an Allow Once grant expires, choosing GPS asks again. | Hand |
 | Activity dots | Amber while changes wait to upload, red when one needs fixing, blue for unseen changes from others. | E2E + API |

@@ -296,6 +296,23 @@ About, section **Callsign and rank** (`Your defaults, and a different callsign o
 | Age label, an hour or more | `<N> h ago` |
 
 
+## Team menu (added 2026-12-10)
+
+| Entry | Text |
+| --- | --- |
+| Toolbar button label (shown on shared missions only) | `TEAM` |
+| Toolbar help line, **NEW WORDING** | `See who is on the team and whether each can be seen, as their map markers show. Tap one to center the map on them.` |
+| Member row status: map open | `Map open` |
+| Member row status: from the background | `Background` |
+| Member row status: last seen | the age, e.g. `3 min ago` (same labels as Live locations above) |
+| Member row status: no position | `Not sharing` |
+| Your row: sharing / not sharing | `Sharing` / `Not sharing` |
+| Mission not running, line at the top, **NEW WORDING** | `Locations show while the mission is running.` |
+| Search field placeholder | `Search members` |
+| Search, nobody matches, **NEW WORDING** | `No members match "<search>".` |
+| Button that opens the Team screen | `Manage team` |
+| Search button, accessibility label (closed / open) | `Open search` / `Close search` |
+
 ## Background location sharing (added 2026-12-09)
 
 Rows marked **NEW WORDING** were the controller's own and have not been reviewed by the owner yet.
