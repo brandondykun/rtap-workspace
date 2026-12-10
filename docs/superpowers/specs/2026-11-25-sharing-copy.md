@@ -312,7 +312,7 @@ Rows marked **NEW WORDING** were the controller's own and have not been reviewed
 | Explanation sheet: message | `Keep sharing your location when RTAP is in the background, so your team can still see you with your device in your pocket.` |
 | Explanation sheet: buttons | `Continue` / `Not now` |
 | Android notification: title (while sharing from the background) | `Sharing your location` |
-| Android notification: body, **NEW WORDING** (on Android 12 and later it also shows while the map is open) | `With <Mission>. Open RTAP to stop.` |
+| Android notification: body, **NEW WORDING** (on Android 12 and later it also shows while the map is open; replaces "Open RTAP to stop.", untrue while the map is open) | `With <Mission>. Turn it off on the mission's Team screen.` |
 | Team, owner only, once the mission has been started: button | `Stop everyone's location sharing` |
 | Owner's confirm sheet: title | `Stop everyone's location sharing?` |
 | Owner's confirm sheet: point | `Everyone's location sharing in <Mission> will turn off. They can turn it back on themselves.` |
