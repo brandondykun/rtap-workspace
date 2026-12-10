@@ -94,7 +94,8 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Team menu statuses | Menu rows match the map markers: Map open (solid), Background (dark centre), the age ("3 min ago") when dimmed, Not sharing when there is no marker; the same icons as the markers. | Hand |
 | Team menu tap centers | Tapping a member with a position centers the map on them, keeping the zoom; the menu stays open. | Hand |
 | Team menu untappable rows | Not sharing members and the You row do nothing when tapped. | Hand |
-| Team menu search | The search button (Open search / Close search) opens a field that filters by callsign, rank or name; with no match it reads "No members match "<search>"." | Hand |
+| Team menu search | The search button (Open search / Close search) opens a field that filters everyone by callsign, rank or name; your own row ("… (you)") stays only while it matches too; with no match it reads "No members match "<search>"." | Hand |
+| Team menu, your row | Your row is first, titled with your callsign and "(you)", with your own blue arrow marker. | Hand |
 | Team menu, mission not running | Ended or not started mission: the menu shows "Locations show while the mission is running." and every member reads Not sharing. | Hand |
 | Team menu, Manage team | Manage team opens the Team screen. | Hand |
 | Team menu closes when sharing stops | With the menu open, stop sharing the mission (or have the host do it): the menu closes and TEAM goes. | Hand |

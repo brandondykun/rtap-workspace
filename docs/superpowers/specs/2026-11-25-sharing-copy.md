@@ -307,6 +307,7 @@ About, section **Callsign and rank** (`Your defaults, and a different callsign o
 | Member row status: last seen | the age, e.g. `3 min ago` (same labels as Live locations above) |
 | Member row status: no position | `Not sharing` |
 | Your row: sharing / not sharing | `Sharing` / `Not sharing` |
+| Your row's title, **NEW WORDING** | your callsign then `(you)`, e.g. `VIPER 1 (you)` |
 | Mission not running, line at the top, **NEW WORDING** | `Locations show while the mission is running.` |
 | Search field placeholder | `Search members` |
 | Search, nobody matches, **NEW WORDING** | `No members match "<search>".` |
