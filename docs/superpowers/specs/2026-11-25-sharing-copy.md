@@ -302,12 +302,14 @@ About, section **Callsign and rank** (`Your defaults, and a different callsign o
 | --- | --- |
 | Toolbar button label (shown on shared missions only) | `TEAM` |
 | Toolbar help line, **NEW WORDING** | `See who is on the team and whether each can be seen, as their map markers show. Tap one to center the map on them.` |
-| Member row status: map open, **NEW WORDING** | `Active · map open` |
-| Member row status: from the background, **NEW WORDING** | `Active · in the background` |
+| Member row status: map open, **NEW WORDING** | `Active · map open` (`Active` in green, after a green dot; the rest muted) |
+| Member row status: from the background, **NEW WORDING** | `Active · in the background` (after a green ring) |
 | Member row status: last seen, **NEW WORDING** | `Last seen <N> min ago` under an hour, then `Last seen <H> hr <M> min ago` (`Last seen <H> hr ago` on the hour). The map's label under the marker stays short (`3 min ago`). |
 | Member row status: no position, **NEW WORDING** | `Not sharing their location` |
 | Your row: sharing / not sharing, **NEW WORDING** | `Active · sharing your location` / `Not sharing your location` |
-| Your row's title, **NEW WORDING** | your callsign then `(you)`, e.g. `VIPER 1 (you)` |
+| Your card's title, **NEW WORDING** | your callsign with a `YOU` pill; screen readers hear your callsign then `(you)`, e.g. `VIPER 1 (you)` |
+| Header title and count, **NEW WORDING** | `TEAM 5` (everyone, you included); screen readers hear `Team, 5 members` (`1 member`) |
+| Header button (screen-reader name) | `Manage team` |
 | Mission not running, line at the top, **NEW WORDING** | `Locations show while the mission is running.` |
 | Search field placeholder | `Search members` |
 | Search, nobody matches, **NEW WORDING** | `No members match "<search>".` |

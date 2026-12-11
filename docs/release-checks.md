@@ -95,9 +95,11 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Team menu tap centers | Tapping a member with a position centers the map on them, keeping the zoom; the menu stays open. | Hand |
 | Team menu untappable rows | Not sharing members and the You row do nothing when tapped. | Hand |
 | Team menu search | The search button (Open search / Close search) opens a field that filters everyone by callsign, rank or name; your own row ("… (you)") stays only while it matches too; with no match it reads "No members match "<search>"." | Hand |
-| Team menu, your row | Your row is first, titled with your callsign and "(you)", with your own blue arrow marker. | Hand |
+| Team menu, your card | Your card is first, on a darker rounded card: your blue arrow marker, your callsign and a YOU pill. VoiceOver/TalkBack read "<callsign> (you)" and your status. | Hand |
+| Team menu header | The header reads TEAM and the member count (you included, muted), which stays the same while searching; Search and Manage team sit side by side on the right. | Hand |
+| Team menu status marks | Each status line starts with a mark: green dot + green Active (map open), green ring (background), grey dot or ring (last seen), location-off icon (not sharing). | Hand |
 | Team menu, mission not running | Ended or not started mission: the menu shows "Locations show while the mission is running." and every member reads Not sharing. | Hand |
-| Team menu, Manage team | Manage team opens the Team screen. | Hand |
+| Team menu, Manage team | The Manage team button in the header opens the Team screen. | Hand |
 | Team menu closes when sharing stops | With the menu open, stop sharing the mission (or have the host do it): the menu closes and TEAM goes. | Hand |
 | Team menu layouts | Portrait shows a sheet and landscape a drawer; both scroll with a long member list. | Hand |
 | Manual position | Use my position from manual: type a grid, or Choose on map / Adjust on map. The ME row uses it. | E2E |
