@@ -91,13 +91,13 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Map settings | Basemap, symbol size, label size, terrain height, terrain in 2D, north reference, manual declination and panel background each take effect. | Hand |
 | Location off | Deny location: the banner "Location is off, so your position and range are hidden…" with Settings and Dismiss; dismissed, it stays gone. Settings shows "Location is off…" with Open Settings. Turning it on in system settings and coming back shows your position. | Hand |
 | Team menu on shared missions only | The toolbar shows TEAM on a shared mission and not on a personal one. | Hand |
-| Team menu statuses | Menu rows match the map markers, in fuller words: Active · map open (solid), Active · in the background (dark centre), Last seen 3 min ago / 1 hr 20 min ago when dimmed (the map label says "3 min ago"), Not sharing their location when there is no marker; the same icons as the markers. Your row: Active · sharing your location / Not sharing your location. | Hand |
+| Team menu statuses | Menu rows match the map markers, in fuller words: Active · map open (solid), Active · in the background (dark centre), Last seen 3 min ago · had the map open / Last seen 1 hr 20 min ago · was in the background when dimmed (the map label says "3 min ago"), Not sharing their location when there is no marker; the same icons as the markers. Your row: Active · sharing your location / Not sharing your location. | Hand |
 | Team menu tap centers | Tapping a member with a position centers the map on them, keeping the zoom; the menu stays open. | Hand |
 | Team menu untappable rows | Not sharing members and the You row do nothing when tapped. | Hand |
 | Team menu search | The search button (Open search / Close search) opens a field that filters everyone by callsign, rank or name; your own row ("… (you)") stays only while it matches too; with no match it reads "No members match "<search>"." | Hand |
 | Team menu, your card | Your card is first, on a darker rounded card: your blue arrow marker, your callsign and a YOU pill. VoiceOver/TalkBack read "<callsign> (you)" and your status. | Hand |
 | Team menu header | The header reads TEAM and the member count (you included, muted), which stays the same while searching; Search and Manage team sit side by side on the right. | Hand |
-| Team menu status marks | Each status line starts with a mark: green dot + green Active (map open), green ring (background), grey dot or ring (last seen), location-off icon (not sharing). | Hand |
+| Team menu status words | Status lines are words only, no icon beside them; Active is green on active rows. Use Developer menu → Team preview to see every state. | Hand |
 | Team menu, mission not running | Ended or not started mission: the menu shows "Locations show while the mission is running." and every member reads Not sharing. | Hand |
 | Team menu, Manage team | The Manage team button in the header opens the Team screen. | Hand |
 | Team menu closes when sharing stops | With the menu open, stop sharing the mission (or have the host do it): the menu closes and TEAM goes. | Hand |

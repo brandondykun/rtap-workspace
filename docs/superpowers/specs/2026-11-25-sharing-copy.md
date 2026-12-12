@@ -302,9 +302,9 @@ About, section **Callsign and rank** (`Your defaults, and a different callsign o
 | --- | --- |
 | Toolbar button label (shown on shared missions only) | `TEAM` |
 | Toolbar help line, **NEW WORDING** | `See who is on the team and whether each can be seen, as their map markers show. Tap one to center the map on them.` |
-| Member row status: map open, **NEW WORDING** | `Active · map open` (`Active` in green, after a green dot; the rest muted) |
-| Member row status: from the background, **NEW WORDING** | `Active · in the background` (after a green ring) |
-| Member row status: last seen, **NEW WORDING** | `Last seen <N> min ago` under an hour, then `Last seen <H> hr <M> min ago` (`Last seen <H> hr ago` on the hour). The map's label under the marker stays short (`3 min ago`). |
+| Member row status: map open, **NEW WORDING** | `Active · map open` (`Active` in green, the rest muted) |
+| Member row status: from the background, **NEW WORDING** | `Active · in the background` |
+| Member row status: last seen, **NEW WORDING** | `Last seen <N> min ago` under an hour, then `Last seen <H> hr <M> min ago` (`Last seen <H> hr ago` on the hour), then where the last update came from: ` · had the map open` or ` · was in the background`. The map's label under the marker stays short (`3 min ago`). |
 | Member row status: no position, **NEW WORDING** | `Not sharing their location` |
 | Your row: sharing / not sharing, **NEW WORDING** | `Active · sharing your location` / `Not sharing your location` |
 | Your card's title, **NEW WORDING** | your callsign with a `YOU` pill; screen readers hear your callsign then `(you)`, e.g. `VIPER 1 (you)` |
