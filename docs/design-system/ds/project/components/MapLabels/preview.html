@@ -1,0 +1,33 @@
+<!-- @dsCard group="Map" height=197 subtitle="Chips for names, drafts, ranges, measures and line ends" -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt stage rt-map" style="padding:20px;gap:18px">
+<div class="rowx" style="gap:28px">
+<div><div class="cap">name (points, units, polygons)</div><span class="rt-chip">OBJ HAMMER</span></div>
+<div><div class="cap">draft · adding / editing</div><span class="rt-chip rt-chip--accent rt-chip--wide">RLY BRAVO · NEW</span></div>
+<div><div class="cap">line end · square, rotates</div><span class="rt-chip rt-chip--square rt-chip--wide" style="display:inline-block;transform:rotate(-12deg)">PL RED</span></div>
+</div>
+<div class="rowx" style="gap:28px">
+<div><div class="cap">range to the draft · all amber</div><span class="rt-chip rt-chip--wide rt-v-distance">1.15 km · 103°</span></div>
+<div><div class="cap">segment length</div><span class="rt-chip rt-chip--wide rt-v-distance">850 m</span></div>
+<div><div class="cap">measure · 13 pt, split colors</div><span class="rt-chip rt-chip--wide rt-chip--measure"><span class="rt-v-distance">1.29 km</span> · <span class="rt-v-bearing">039° GRID</span></span></div>
+</div>
+<div><div class="cap">teammate · no chip, halo only</div><span class="rt-maplabel">VIPER 6</span></div>
+</div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>

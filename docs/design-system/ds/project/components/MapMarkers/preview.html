@@ -1,0 +1,34 @@
+<!-- @dsCard group="Map" height=435 subtitle="Your location, teammates, draft ring, reticle, vertices" -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt stage rt-map" style="padding:20px;gap:18px">
+<div class="cap">your location</div>
+<div class="rowx" style="gap:14px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/469a29daedb3c6b98af4b248361e95d1" alt="" width="64.0" height="64.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">heading</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/c66af6ec1b41a310845a8744dd950c74" alt="" width="64.0" height="64.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">no heading</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/b6a9242740dc02fdacf2666e6fc8f8b5" alt="" width="64.0" height="64.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">set by hand</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/eb0003ea40157cb62179d9fb02ae960e" alt="" width="64.0" height="64.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">average mode</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/6fddf3879f379b2fd20bd58fa5262041" alt="" width="64.0" height="64.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">average, no heading</span></div>
+</div>
+<div class="cap">teammates (50% when stale)</div>
+<div class="rowx" style="gap:14px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/8110779b094153837e8818f55d110989" alt="" width="52.0" height="52.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">heading cone</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/4de02c0f682d2b28810b9f13f4b18989" alt="" width="52.0" height="52.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">live</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/e4849c00a6988e5e921aba41741ca6be" alt="" width="52.0" height="52.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">background</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><div style="opacity:.5"><img src="/_blob/4de02c0f682d2b28810b9f13f4b18989" alt="" width="52.0" height="52.0" style="display:block"></div><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">stale</span></div>
+</div>
+<div class="cap">drafting and plotting</div>
+<div class="rowx" style="gap:14px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/32579044dbd0fe1eee4a50bc732f24c0" alt="" width="72.0" height="72.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">draft ring</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/7868fe51713aa15a5770a59b27f5dfc8" alt="" width="56.0" height="56.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">quick plot point</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/dcc7a773ac1eb8b4798fd37b78e97bfd" alt="" width="22.0" height="22.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">vertex / measure dot</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/6f23c9f0999b36a9ab1e0ce6be464812" alt="" width="24.0" height="24.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">line end arrow</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:120px"><img src="/_blob/4477027c3d6a73ca7aa8f2f4f657f36a" alt="" width="14.0" height="14.0" style="display:block"><span style="font-family:var(--font-mono);font-size:10px;color:var(--text);text-align:center;white-space:nowrap">FLOT arc</span></div>
+</div>
+</div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>

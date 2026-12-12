@@ -1,0 +1,24 @@
+<!-- @dsCard group="Actions" height=238 -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt stage">
+<div><div class="cap">cancel + amber action</div><div class="rt-actions"><button class="rt-btn">Cancel</button><button class="rt-btn rt-btn--primary">Create</button></div></div>
+<div><div class="cap">destructive · one button: before, then after the first tap</div><div class="rt-actions rt-actions--stack"><button class="rt-btn rt-btn--danger-outline"><svg class="rt-icon " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z"/></svg>Delete mission</button><button class="rt-btn rt-btn--armed"><svg class="rt-icon " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z"/></svg>Tap again to delete</button></div></div>
+</div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>

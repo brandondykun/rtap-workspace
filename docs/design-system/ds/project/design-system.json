@@ -1,0 +1,441 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-12T00:00:00Z"
+ },
+ "title": "RTAP",
+ "namespace": "RTAP",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Backdrop",
+  "MapSymbols",
+  "MapMarkers",
+  "Icons"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "logo-mark.png",
+    "icon.png"
+   ],
+   "files": {
+    "logo-mark.png": {
+     "name": "logo-mark.png",
+     "blob": "f59b1e57173beb95ca5789fe573ee799",
+     "size": 21235,
+     "type": "image/png"
+    },
+    "icon.png": {
+     "name": "icon.png",
+     "blob": "636f5a89bd3728c00dc551af7e64d83a",
+     "size": 20630,
+     "type": "image/png"
+    }
+   }
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "s",
+   "order": [],
+   "files": {}
+  },
+  "Backdrop": {
+   "name": "Backdrop",
+   "tile": "l",
+   "order": [
+    "topo-page-portrait.svg",
+    "topo-page-landscape.svg",
+    "topo-welcome-portrait.svg",
+    "topo-welcome-landscape.svg",
+    "topo-page-missions-column.svg",
+    "topo-page-missions-rail.svg"
+   ],
+   "files": {
+    "topo-page-portrait.svg": {
+     "name": "topo-page-portrait.svg",
+     "blob": "728c646decb11556acf1337e7f102901",
+     "size": 13368,
+     "type": "image/svg+xml"
+    },
+    "topo-page-landscape.svg": {
+     "name": "topo-page-landscape.svg",
+     "blob": "7ea2de9dbd62ce08772a4213f7f531f3",
+     "size": 13907,
+     "type": "image/svg+xml"
+    },
+    "topo-welcome-portrait.svg": {
+     "name": "topo-welcome-portrait.svg",
+     "blob": "3680da3c45a4180884ec581faad61355",
+     "size": 13368,
+     "type": "image/svg+xml"
+    },
+    "topo-welcome-landscape.svg": {
+     "name": "topo-welcome-landscape.svg",
+     "blob": "33a6386755a13b81f0c18bfc4c575b90",
+     "size": 13907,
+     "type": "image/svg+xml"
+    },
+    "topo-page-missions-column.svg": {
+     "name": "topo-page-missions-column.svg",
+     "blob": "25864ae190b98c2f9cb352a5958f0dce",
+     "size": 6680,
+     "type": "image/svg+xml"
+    },
+    "topo-page-missions-rail.svg": {
+     "name": "topo-page-missions-rail.svg",
+     "blob": "2d2889df78e50a28eba26424b1faf6f9",
+     "size": 3883,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "MapSymbols": {
+   "name": "MapSymbols",
+   "tile": "s",
+   "order": [
+    "unit-friendly-armor.svg",
+    "unit-friendly-infantry.svg",
+    "unit-friendly-recon.svg",
+    "unit-friendly-unspecified.svg",
+    "unit-friendly-mortar.svg",
+    "unit-hostile-armor.svg",
+    "unit-hostile-infantry.svg",
+    "unit-hostile-recon.svg",
+    "unit-hostile-unspecified.svg",
+    "unit-neutral-armor.svg",
+    "unit-neutral-infantry.svg",
+    "unit-neutral-recon.svg",
+    "unit-neutral-unspecified.svg",
+    "unit-unknown-armor.svg",
+    "unit-unknown-infantry.svg",
+    "unit-unknown-recon.svg",
+    "unit-unknown-unspecified.svg",
+    "point-ccp.svg",
+    "point-cop.svg",
+    "point-cp.svg",
+    "point-crd.svg",
+    "point-dp.svg",
+    "point-fo.svg",
+    "point-lu.svg",
+    "point-lz.svg",
+    "point-op.svg",
+    "point-rly.svg",
+    "point-rp.svg",
+    "point-sp.svg",
+    "point-trp.svg",
+    "point-wp.svg"
+   ],
+   "files": {
+    "unit-friendly-armor.svg": {
+     "name": "unit-friendly-armor.svg",
+     "blob": "7a8ad6174ae107da6abffb85b632db3d",
+     "size": 616,
+     "type": "image/svg+xml"
+    },
+    "unit-friendly-infantry.svg": {
+     "name": "unit-friendly-infantry.svg",
+     "blob": "9b7d982fe4a822b1fa54521d5dbcf75b",
+     "size": 587,
+     "type": "image/svg+xml"
+    },
+    "unit-friendly-recon.svg": {
+     "name": "unit-friendly-recon.svg",
+     "blob": "39aad40cd9bd9304db9f8f51b21c2ded",
+     "size": 570,
+     "type": "image/svg+xml"
+    },
+    "unit-friendly-unspecified.svg": {
+     "name": "unit-friendly-unspecified.svg",
+     "blob": "00eaedc896afed3027ea46968ab47af8",
+     "size": 493,
+     "type": "image/svg+xml"
+    },
+    "unit-hostile-armor.svg": {
+     "name": "unit-hostile-armor.svg",
+     "blob": "6fd960c2d5f4e686c4e990c38b6f647c",
+     "size": 628,
+     "type": "image/svg+xml"
+    },
+    "unit-hostile-infantry.svg": {
+     "name": "unit-hostile-infantry.svg",
+     "blob": "7d65f57da65f5a401b5760655022ca14",
+     "size": 596,
+     "type": "image/svg+xml"
+    },
+    "unit-hostile-recon.svg": {
+     "name": "unit-hostile-recon.svg",
+     "blob": "89a78d80350044a8908436c134db5413",
+     "size": 582,
+     "type": "image/svg+xml"
+    },
+    "unit-hostile-unspecified.svg": {
+     "name": "unit-hostile-unspecified.svg",
+     "blob": "9b198cca4df0c2c7565d745cc74c4408",
+     "size": 505,
+     "type": "image/svg+xml"
+    },
+    "unit-neutral-armor.svg": {
+     "name": "unit-neutral-armor.svg",
+     "blob": "fd234f6b37c3ba017cfcde00bdf919fa",
+     "size": 616,
+     "type": "image/svg+xml"
+    },
+    "unit-neutral-infantry.svg": {
+     "name": "unit-neutral-infantry.svg",
+     "blob": "d2774c644a2e45a8cab5767a9ad31201",
+     "size": 584,
+     "type": "image/svg+xml"
+    },
+    "unit-neutral-recon.svg": {
+     "name": "unit-neutral-recon.svg",
+     "blob": "ac825081c21b391a71216fd4bf565db3",
+     "size": 570,
+     "type": "image/svg+xml"
+    },
+    "unit-neutral-unspecified.svg": {
+     "name": "unit-neutral-unspecified.svg",
+     "blob": "23df1d3ad1e206f45ea1727d37e2eabd",
+     "size": 493,
+     "type": "image/svg+xml"
+    },
+    "unit-unknown-armor.svg": {
+     "name": "unit-unknown-armor.svg",
+     "blob": "2b005498e58f69ed3b38be40ab7d9d7b",
+     "size": 695,
+     "type": "image/svg+xml"
+    },
+    "unit-unknown-infantry.svg": {
+     "name": "unit-unknown-infantry.svg",
+     "blob": "52a330058065b47c7a093682fe9486ed",
+     "size": 663,
+     "type": "image/svg+xml"
+    },
+    "unit-unknown-recon.svg": {
+     "name": "unit-unknown-recon.svg",
+     "blob": "a7d4ffa10bb270b3221ab88945762c8a",
+     "size": 649,
+     "type": "image/svg+xml"
+    },
+    "unit-unknown-unspecified.svg": {
+     "name": "unit-unknown-unspecified.svg",
+     "blob": "c906ad274f28f32edf8fc6dbfa02599a",
+     "size": 572,
+     "type": "image/svg+xml"
+    },
+    "point-ccp.svg": {
+     "name": "point-ccp.svg",
+     "blob": "392da9f750cd86f038294c83dc9d7451",
+     "size": 914,
+     "type": "image/svg+xml"
+    },
+    "point-cop.svg": {
+     "name": "point-cop.svg",
+     "blob": "b09a7956d8c1f20e278d19ea12576ebb",
+     "size": 1543,
+     "type": "image/svg+xml"
+    },
+    "point-cp.svg": {
+     "name": "point-cp.svg",
+     "blob": "34b7ed9bf2c3a87975157a6ac66c12bb",
+     "size": 914,
+     "type": "image/svg+xml"
+    },
+    "point-crd.svg": {
+     "name": "point-crd.svg",
+     "blob": "eaf9c5f4ae295a4cae02b1cf7bc359d2",
+     "size": 737,
+     "type": "image/svg+xml"
+    },
+    "point-dp.svg": {
+     "name": "point-dp.svg",
+     "blob": "6ac7cd28b9986463feb45b5d39813017",
+     "size": 759,
+     "type": "image/svg+xml"
+    },
+    "point-fo.svg": {
+     "name": "point-fo.svg",
+     "blob": "5e3aaadb5dfb0aff19dc53dfe9466514",
+     "size": 918,
+     "type": "image/svg+xml"
+    },
+    "point-lu.svg": {
+     "name": "point-lu.svg",
+     "blob": "2559295674062d981e4362a9a8b26b42",
+     "size": 912,
+     "type": "image/svg+xml"
+    },
+    "point-lz.svg": {
+     "name": "point-lz.svg",
+     "blob": "0d8564e63e0c1346ddb82a98e02f05d1",
+     "size": 625,
+     "type": "image/svg+xml"
+    },
+    "point-op.svg": {
+     "name": "point-op.svg",
+     "blob": "cfb9560a9be40ed6411eb768f08e5ef1",
+     "size": 507,
+     "type": "image/svg+xml"
+    },
+    "point-rly.svg": {
+     "name": "point-rly.svg",
+     "blob": "c3001f9b1908da96bd9b117f5c3abb6c",
+     "size": 914,
+     "type": "image/svg+xml"
+    },
+    "point-rp.svg": {
+     "name": "point-rp.svg",
+     "blob": "f08a2fb2bb923656f0443846f3db9b96",
+     "size": 912,
+     "type": "image/svg+xml"
+    },
+    "point-sp.svg": {
+     "name": "point-sp.svg",
+     "blob": "7d632cdb35c4f3056b6e12bc69114cdf",
+     "size": 912,
+     "type": "image/svg+xml"
+    },
+    "point-trp.svg": {
+     "name": "point-trp.svg",
+     "blob": "9c048b59d187804d09cf15bf172c8b6f",
+     "size": 511,
+     "type": "image/svg+xml"
+    },
+    "point-wp.svg": {
+     "name": "point-wp.svg",
+     "blob": "8691cacad697220ebe93c11688bca515",
+     "size": 510,
+     "type": "image/svg+xml"
+    },
+    "unit-friendly-mortar.svg": {
+     "name": "unit-friendly-mortar.svg",
+     "blob": "b9161bdb414435d07ff65c367c9e3324",
+     "size": 615,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "MapMarkers": {
+   "name": "MapMarkers",
+   "tile": "s",
+   "order": [
+    "draft-ring@3x.png",
+    "line-arrow@3x.png",
+    "line-flot-arc@3x.png",
+    "line-vertex@3x.png",
+    "self-arrow@3x.png",
+    "self-averaged-no-heading@3x.png",
+    "self-averaged@3x.png",
+    "self-manual@3x.png",
+    "self-no-heading@3x.png",
+    "self@3x.png",
+    "teammate-heading@3x.png",
+    "teammate-hollow@3x.png",
+    "teammate@3x.png",
+    "temp-reticle@3x.png"
+   ],
+   "files": {
+    "draft-ring@3x.png": {
+     "name": "draft-ring@3x.png",
+     "blob": "32579044dbd0fe1eee4a50bc732f24c0",
+     "size": 5613,
+     "type": "image/png"
+    },
+    "line-arrow@3x.png": {
+     "name": "line-arrow@3x.png",
+     "blob": "6f23c9f0999b36a9ab1e0ce6be464812",
+     "size": 933,
+     "type": "image/png"
+    },
+    "line-flot-arc@3x.png": {
+     "name": "line-flot-arc@3x.png",
+     "blob": "4477027c3d6a73ca7aa8f2f4f657f36a",
+     "size": 1111,
+     "type": "image/png"
+    },
+    "line-vertex@3x.png": {
+     "name": "line-vertex@3x.png",
+     "blob": "dcc7a773ac1eb8b4798fd37b78e97bfd",
+     "size": 1848,
+     "type": "image/png"
+    },
+    "self-arrow@3x.png": {
+     "name": "self-arrow@3x.png",
+     "blob": "77759e588ce24350b766ce7c28834246",
+     "size": 3233,
+     "type": "image/png"
+    },
+    "self-averaged-no-heading@3x.png": {
+     "name": "self-averaged-no-heading@3x.png",
+     "blob": "6fddf3879f379b2fd20bd58fa5262041",
+     "size": 2993,
+     "type": "image/png"
+    },
+    "self-averaged@3x.png": {
+     "name": "self-averaged@3x.png",
+     "blob": "eb0003ea40157cb62179d9fb02ae960e",
+     "size": 4325,
+     "type": "image/png"
+    },
+    "self-manual@3x.png": {
+     "name": "self-manual@3x.png",
+     "blob": "b6a9242740dc02fdacf2666e6fc8f8b5",
+     "size": 3483,
+     "type": "image/png"
+    },
+    "self-no-heading@3x.png": {
+     "name": "self-no-heading@3x.png",
+     "blob": "c66af6ec1b41a310845a8744dd950c74",
+     "size": 2862,
+     "type": "image/png"
+    },
+    "self@3x.png": {
+     "name": "self@3x.png",
+     "blob": "469a29daedb3c6b98af4b248361e95d1",
+     "size": 4066,
+     "type": "image/png"
+    },
+    "teammate-heading@3x.png": {
+     "name": "teammate-heading@3x.png",
+     "blob": "8110779b094153837e8818f55d110989",
+     "size": 1459,
+     "type": "image/png"
+    },
+    "teammate-hollow@3x.png": {
+     "name": "teammate-hollow@3x.png",
+     "blob": "e4849c00a6988e5e921aba41741ca6be",
+     "size": 2523,
+     "type": "image/png"
+    },
+    "teammate@3x.png": {
+     "name": "teammate@3x.png",
+     "blob": "4de02c0f682d2b28810b9f13f4b18989",
+     "size": 2111,
+     "type": "image/png"
+    },
+    "temp-reticle@3x.png": {
+     "name": "temp-reticle@3x.png",
+     "blob": "7868fe51713aa15a5770a59b27f5dfc8",
+     "size": 9613,
+     "type": "image/png"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Brandon Dykun",
+  "at": "2026-12-12T16:43:39Z",
+  "via": "Claude Code \u00b7 map@7ca7676",
+  "note": "Added Buttons and TagsBadges overviews, and Avatar, CardRows, ItemView, MemberRow, PlanOption and PageForm components"
+ }
+}

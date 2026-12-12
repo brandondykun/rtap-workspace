@@ -1,0 +1,30 @@
+<!-- @dsCard group="Screens" height=722 subtitle="Account's labelled rows, notes and actions"  width=420 -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt stage" style="background:var(--surface-sunken);width:390px;gap:32px"><div class="rt-cardsection"><span class="rt-cardsection__title">Profile</span><div class="rt-cardlist">
+<div class="rt-cardrow"><span class="rt-avatar rt-avatar--landscape rt-avatar--on-surface" aria-label="Squad subscription">V2<span class="rt-avatar__badge"><svg class="rt-icon " width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg></span></span><div class="rt-cardrow__text"><span class="rt-cardrow__label">Callsign</span><span class="rt-cardrow__value rt-cardrow__value--callsign">VIPER 2</span></div><button class="rt-squarebtn" aria-label="Edit callsign"><svg class="rt-icon " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.06,9L15,9.94L5.92,19H5V18.08L14.06,9M17.66,3C17.41,3 17.15,3.1 16.96,3.29L15.13,5.12L18.88,8.87L20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18.17,3.09 17.92,3 17.66,3M14.06,6.19L3,17.25V21H6.75L17.81,9.94L14.06,6.19Z"/></svg></button></div>
+<div class="rt-cardrow"><div class="rt-cardrow__text"><span class="rt-cardrow__label">Name and rank</span><span class="rt-cardrow__value">SGT John Smith</span></div><button class="rt-squarebtn" aria-label="Edit name and rank"><svg class="rt-icon " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.06,9L15,9.94L5.92,19H5V18.08L14.06,9M17.66,3C17.41,3 17.15,3.1 16.96,3.29L15.13,5.12L18.88,8.87L20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18.17,3.09 17.92,3 17.66,3M14.06,6.19L3,17.25V21H6.75L17.81,9.94L14.06,6.19Z"/></svg></button></div>
+<div class="rt-cardrow"><div class="rt-cardrow__text"><span class="rt-cardrow__label">Public ID</span><span class="rt-cardrow__value rt-cardrow__value--mono">K7RM-4QX2</span></div><button class="rt-squarebtn" aria-label="Copy public ID"><svg class="rt-icon " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/></svg></button></div>
+<div class="rt-cardnote"><svg class="rt-icon " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"/></svg><span>Your default callsign and rank. Each mission can have its own, set on its Team screen. Teammates add you with your public ID or QR code.</span></div>
+</div></div><div class="rt-cardsection"><span class="rt-cardsection__title">Sign-in &amp; plan</span><div class="rt-cardlist">
+<div class="rt-cardrow"><span class="rt-cardrow__lead"><svg class="rt-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6M20 6L12 11L4 6H20M20 18H4V8L12 13L20 8V18Z"/></svg></span><div class="rt-cardrow__text"><span class="rt-cardrow__label">Email</span><span class="rt-cardrow__value">viper2@example.com</span></div><span class="rt-badge rt-badge--success"><svg class="rt-icon " width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/></svg>Confirmed</span></div>
+<div class="rt-cardrow"><span class="rt-cardrow__lead rt-cardrow__lead--accent"><svg class="rt-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg></span><div class="rt-cardrow__text"><span class="rt-cardrow__label">Plan</span><span class="rt-cardrow__value">Squad Monthly · 9 members</span><span class="rt-cardrow__detail">Active until 7 Jan 2027, 14:05</span></div><span class="rt-cardrow__link">See plans<svg class="rt-icon " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/></svg></span></div>
+<div class="rt-cardrow"><span class="rt-cardrow__lead"><svg class="rt-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,17C10.89,17 10,16.1 10,15C10,13.89 10.89,13 12,13A2,2 0 0,1 14,15A2,2 0 0,1 12,17M18,20V10H6V20H18M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6C4.89,22 4,21.1 4,20V10C4,8.89 4.89,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z"/></svg></span><div class="rt-cardrow__text"><span class="rt-cardrow__value rt-cardrow__value--action">Change password</span></div><span class="rt-cardrow__chevron"><svg class="rt-icon " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/></svg></span></div>
+</div></div></div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>

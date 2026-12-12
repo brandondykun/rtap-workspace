@@ -1,0 +1,27 @@
+<!-- @dsCard group="Forms" height=488 -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt stage">
+<div class="rt-field"><span class="rt-field__label">Name</span><div class="rt-input"><input placeholder="Mission name" value=""></div></div>
+<div class="rt-field"><span class="rt-field__label">Focused</span><div class="rt-input rt-input--focus"><input value="OBJ HAMMER"></div></div>
+<div class="rt-field"><span class="rt-field__label">Grid (mono, invalid)</span><div class="rt-input rt-input--mono rt-input--invalid"><input value="18S UJ 2381"></div><span class="rt-field__error">Enter 10 digits: 5 easting, 5 northing.</span></div>
+<div class="rt-field"><span class="rt-field__label">Search (icon, clearable)</span><div class="rt-input"><span class="rt-input__lead"><svg class="rt-icon " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/></svg></span><input value="viper"><span class="rt-input__trail"><svg class="rt-icon " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2C17.53,2 22,6.47 22,12C22,17.53 17.53,22 12,22C6.47,22 2,17.53 2,12C2,6.47 6.47,2 12,2M15.59,7L12,10.59L8.41,7L7,8.41L10.59,12L7,15.59L8.41,17L12,13.41L15.59,17L17,15.59L13.41,12L17,8.41L15.59,7Z"/></svg></span></div></div>
+<div class="rt-field"><span class="rt-field__label">Account (large, trailing)</span><div class="rt-input rt-input--large"><input value="••••••••••"><span class="rt-input__trail"><svg class="rt-icon " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M12,4.5C17,4.5 21.27,7.61 23,12C21.27,16.39 17,19.5 12,19.5C7,19.5 2.73,16.39 1,12C2.73,7.61 7,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C15.76,17.5 19.17,15.36 20.82,12C19.17,8.64 15.76,6.5 12,6.5C8.24,6.5 4.83,8.64 3.18,12Z"/></svg></span></div></div>
+</div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>

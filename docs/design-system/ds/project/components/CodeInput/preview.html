@@ -1,0 +1,25 @@
+<!-- @dsCard group="Forms" height=332 -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt stage">
+<div><div class="cap">email code · 6 digits</div><div class="rt-field__label" style="font-family:var(--font-mono);font-weight:700;letter-spacing:2px;margin-bottom:8px">CODE</div><div class="rt-code"><div class="rt-code__row"><div class="rt-code__box">4</div><div class="rt-code__box">8</div><div class="rt-code__box">2</div><div class="rt-code__box">1</div><div class="rt-code__box rt-code__box--active"><span class="rt-code__caret"></span></div><div class="rt-code__box"></div></div></div></div>
+<div><div class="cap">mission code · 8 letters in groups of 4</div><div class="rt-code rt-code--many"><div class="rt-code__row"><div class="rt-code__box">K</div><div class="rt-code__box">7</div><div class="rt-code__box">M</div><div class="rt-code__box">Q</div><span class="rt-code__dash"></span><div class="rt-code__box">4</div><div class="rt-code__box">X</div><div class="rt-code__box">R</div><div class="rt-code__box">T</div></div></div></div>
+<div><div class="cap">error</div><div class="rt-code rt-code--many rt-code--error"><div class="rt-code__row"><div class="rt-code__box">K</div><div class="rt-code__box">7</div><div class="rt-code__box">M</div><div class="rt-code__box">Q</div><span class="rt-code__dash"></span><div class="rt-code__box">4</div><div class="rt-code__box">X</div><div class="rt-code__box">R</div><div class="rt-code__box">B</div></div><div class="rt-code__error">Invalid code. Double check the code and try again.</div></div></div>
+</div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>

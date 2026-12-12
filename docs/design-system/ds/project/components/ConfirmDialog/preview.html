@@ -1,0 +1,27 @@
+<!-- @dsCard group="Feedback" height=300 -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt rt-scrim rt-map" style="height:300px;position:relative">
+<div style="position:absolute;inset:0;background:var(--surface-chrome)"></div>
+<div class="rt-dialog" role="dialog" style="position:relative">
+<h2 class="rt-dialog__title">Reset code</h2>
+<p class="rt-dialog__message">Reset the code? The old code stops working.</p>
+<div class="rt-actions"><button class="rt-btn rt-btn--plain-surface">Cancel</button><button class="rt-btn rt-btn--danger">Reset</button></div>
+</div></div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>

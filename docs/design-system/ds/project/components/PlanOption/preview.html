@@ -1,0 +1,24 @@
+<!-- @dsCard group="Screens" height=420 subtitle="A tier on Plans: radio, size, price"  width=420 -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt stage" style="background:var(--surface-sunken);width:390px;gap:12px">
+<div class="cap">plans · picked · current plan · not on offer</div>
+<button class="rt-plan rt-plan--picked"><span class="rt-plan__radio"></span><span class="rt-plan__text"><span class="rt-plan__name">SQUAD</span><span class="rt-plan__seats"><svg class="rt-icon " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.07 10.41A5 5 0 0 0 13.07 4.59A3.39 3.39 0 0 1 15 4A3.5 3.5 0 0 1 15 11A3.39 3.39 0 0 1 13.07 10.41M5.5 7.5A3.5 3.5 0 1 1 9 11A3.5 3.5 0 0 1 5.5 7.5M7.5 7.5A1.5 1.5 0 1 0 9 6A1.5 1.5 0 0 0 7.5 7.5M16 17V19H2V17S2 13 9 13 16 17 16 17M14 17C13.86 16.22 12.67 15 9 15S4.07 16.31 4 17M15.95 13A5.32 5.32 0 0 1 18 17V19H22V17S22 13.37 15.94 13Z"/></svg><span>Up to <b>9</b> members</span></span></span><span class="rt-plan__price">$4.99<span class="rt-plan__per"> /mo</span></span></button><button class="rt-plan"><span class="rt-plan__radio"></span><span class="rt-plan__text"><span class="rt-plan__name">PLATOON<span class="rt-microtag">CURRENT</span></span><span class="rt-plan__seats"><svg class="rt-icon " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.07 10.41A5 5 0 0 0 13.07 4.59A3.39 3.39 0 0 1 15 4A3.5 3.5 0 0 1 15 11A3.39 3.39 0 0 1 13.07 10.41M5.5 7.5A3.5 3.5 0 1 1 9 11A3.5 3.5 0 0 1 5.5 7.5M7.5 7.5A1.5 1.5 0 1 0 9 6A1.5 1.5 0 0 0 7.5 7.5M16 17V19H2V17S2 13 9 13 16 17 16 17M14 17C13.86 16.22 12.67 15 9 15S4.07 16.31 4 17M15.95 13A5.32 5.32 0 0 1 18 17V19H22V17S22 13.37 15.94 13Z"/></svg><span>Up to <b>30</b> members</span></span></span><span class="rt-plan__price">$9.99<span class="rt-plan__per"> /mo</span></span></button><button class="rt-plan"><span class="rt-plan__radio"></span><span class="rt-plan__text"><span class="rt-plan__name">COMPANY</span><span class="rt-plan__seats"><svg class="rt-icon " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.07 10.41A5 5 0 0 0 13.07 4.59A3.39 3.39 0 0 1 15 4A3.5 3.5 0 0 1 15 11A3.39 3.39 0 0 1 13.07 10.41M5.5 7.5A3.5 3.5 0 1 1 9 11A3.5 3.5 0 0 1 5.5 7.5M7.5 7.5A1.5 1.5 0 1 0 9 6A1.5 1.5 0 0 0 7.5 7.5M16 17V19H2V17S2 13 9 13 16 17 16 17M14 17C13.86 16.22 12.67 15 9 15S4.07 16.31 4 17M15.95 13A5.32 5.32 0 0 1 18 17V19H22V17S22 13.37 15.94 13Z"/></svg><span>Up to <b>120</b> members</span></span></span><span class="rt-plan__price"><span class="rt-plan__per"> /mo</span></span></button><button class="rt-plan rt-plan--off"><span class="rt-plan__radio"></span><span class="rt-plan__text"><span class="rt-plan__name">BATTALION</span><span class="rt-plan__seats"><svg class="rt-icon " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.07 10.41A5 5 0 0 0 13.07 4.59A3.39 3.39 0 0 1 15 4A3.5 3.5 0 0 1 15 11A3.39 3.39 0 0 1 13.07 10.41M5.5 7.5A3.5 3.5 0 1 1 9 11A3.5 3.5 0 0 1 5.5 7.5M7.5 7.5A1.5 1.5 0 1 0 9 6A1.5 1.5 0 0 0 7.5 7.5M16 17V19H2V17S2 13 9 13 16 17 16 17M14 17C13.86 16.22 12.67 15 9 15S4.07 16.31 4 17M15.95 13A5.32 5.32 0 0 1 18 17V19H22V17S22 13.37 15.94 13Z"/></svg><span>Up to <b>300</b> members</span></span></span><span class="rt-plan__none">Not on offer</span></button>
+</div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>

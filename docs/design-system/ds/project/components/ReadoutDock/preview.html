@@ -1,0 +1,38 @@
+<!-- @dsCard group="Map" height=390 -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt stage rt-map" style="padding:16px 8px">
+<div class="cap">portrait</div>
+<div class="rt-dock">
+<div class="rt-dock__row"><div class="rt-lead"><svg class="rt-crosshair rt-crosshair--outline" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect class="arm" x="6" y="0" width="1" height="5.16"/><rect class="arm" x="6" y="8.84" width="1" height="5.16"/><rect class="arm" x="0" y="6" width="5.16" height="1"/><rect class="arm" x="8.84" y="6" width="5.16" height="1"/><circle class="dot" cx="6.5" cy="6.5" r="1"/></svg><span class="rt-tag rt-outline rt-v-grid">CTR</span></div><div class="rt-dock__grid rt-outline rt-v-grid">18S UJ 24000 06250</div>
+<div class="rt-dock__details rt-outline"><div><span class="rt-v-distance">653 m</span></div><div><span class="rt-v-bearing">298° MN</span></div></div></div>
+<div class="rt-dock__divider"></div>
+<div class="rt-dock__row"><div class="rt-lead"><svg class="rt-icon rt-outline rt-v-friendly" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"/></svg><span class="rt-tag rt-outline rt-v-friendly">ME</span></div><div class="rt-dock__grid rt-outline rt-v-friendly">18S UJ 23812 05625</div>
+<div class="rt-dock__details rt-outline"><div><span class="rt-v-altitude">ALT 104 m</span></div><div><span class="rt-v-accuracy">±3 m</span></div></div></div>
+</div>
+<div class="cap">average mode</div>
+<div class="rt-dock rt-dock--average">
+<div class="rt-avg-status"><span style="width:8px;height:8px;border-radius:999px;background:var(--averaged);flex:none"></span><span style="font-size:14px;line-height:20px;color:var(--text);white-space:nowrap"><span style="font-family:var(--font-mono);font-weight:700;font-size:12px;letter-spacing:0.25px;color:var(--averaged)">AVERAGE MODE</span> · hold still</span><span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--text-muted)"><svg class="rt-icon " width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M2,5.27L3.28,4L20,20.72L18.73,22L15.65,18.92C14.5,19.3 13.28,19.5 12,19.5C7,19.5 2.73,16.39 1,12C1.69,10.24 2.79,8.69 4.19,7.46L2,5.27M12,9A3,3 0 0,1 15,12C15,12.35 14.94,12.69 14.83,13L11,9.17C11.31,9.06 11.65,9 12,9M12,4.5C17,4.5 21.27,7.61 23,12C22.18,14.08 20.79,15.88 19,17.19L17.58,15.76C18.94,14.82 20.06,13.54 20.82,12C19.17,8.64 15.76,6.5 12,6.5C10.91,6.5 9.84,6.68 8.84,7L7.3,5.47C8.74,4.85 10.33,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C12.69,17.5 13.37,17.43 14,17.29L11.72,15C10.29,14.85 9.15,13.71 9,12.28L5.6,8.87C4.61,9.72 3.78,10.78 3.18,12Z"/></svg><span style="font-family:var(--font-mono);font-size:12px">0:42 · 42 fixes</span></span></div>
+<div class="rt-dock__row"><div class="rt-lead"><svg class="rt-icon rt-outline rt-v-averaged" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M3.05,13H1V11H3.05C3.5,6.83 6.83,3.5 11,3.05V1H13V3.05C17.17,3.5 20.5,6.83 20.95,11H23V13H20.95C20.5,17.17 17.17,20.5 13,20.95V23H11V20.95C6.83,20.5 3.5,17.17 3.05,13M12,5A7,7 0 0,0 5,12A7,7 0 0,0 12,19A7,7 0 0,0 19,12A7,7 0 0,0 12,5Z"/></svg><span class="rt-tag rt-outline rt-v-averaged">AVG</span></div><div class="rt-dock__grid rt-outline rt-v-friendly">18S UJ 23812 05625</div>
+<div class="rt-dock__details rt-outline"><div><span class="rt-v-altitude">ALT 104 m</span></div><div><span class="rt-v-accuracy">±1 m</span></div></div></div>
+</div>
+<div class="cap">landscape (inline)</div>
+<div class="rt-dock rt-dock--inline"><div class="rt-dock__row"><div class="rt-lead"><svg class="rt-crosshair rt-crosshair--outline" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect class="arm" x="6" y="0" width="1" height="5.16"/><rect class="arm" x="6" y="8.84" width="1" height="5.16"/><rect class="arm" x="0" y="6" width="5.16" height="1"/><rect class="arm" x="8.84" y="6" width="5.16" height="1"/><circle class="dot" cx="6.5" cy="6.5" r="1"/></svg><span class="rt-tag rt-outline rt-v-grid">CTR</span></div><div class="rt-dock__grid rt-outline">18S UJ 24000 06250</div><div class="rt-dock__details rt-outline"><span class="rt-v-distance">653 m</span><span class="rt-v-bearing">298° MN</span></div></div></div>
+</div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>

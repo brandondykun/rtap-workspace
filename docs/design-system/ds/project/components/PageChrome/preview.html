@@ -1,0 +1,44 @@
+<!-- @dsCard group="Screens" height=896  width=860 -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt stage" style="flex-direction:row;align-items:flex-start;gap:24px">
+<div><div class="cap">sign in · portrait</div><div class="rt rt-page" style="width:390px;height:844px;border-radius:28px;flex:none;display:flex;flex-direction:column;padding:71px 16px 58px;box-sizing:border-box">
+<img class="rt-page__art" src="/_blob/728c646decb11556acf1337e7f102901" alt="" width="390" height="844">
+<div class="rt-page__top"><button class="rt-page__back" aria-label="Back"><svg class="rt-icon " width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z"/></svg></button><span class="rt-page__brand">RTAP</span></div>
+<div style="position:relative;flex:1;display:flex;flex-direction:column">
+<div class="rt-eyebrow" style="margin-top:48px">◆ WELCOME BACK</div>
+<h1 class="rt-page__title">Sign in</h1>
+<p style="margin:12px 0 0;font-family:var(--font-mono);color:var(--text-muted);font-size:16px;line-height:24px">Pick up where your team left off.</p>
+<div style="margin-top:36px;display:flex;flex-direction:column;gap:20px">
+<div class="rt-authfield"><div class="rt-authfield__labels"><span class="rt-authfield__label">Email</span></div><div class="rt-input rt-input--large rt-input--mono"><input aria-label="Email" value="viper2@example.com"></div></div>
+<div class="rt-authfield"><div class="rt-authfield__labels"><span class="rt-authfield__label">Password</span><span class="rt-authfield__action">Forgot?</span></div><div class="rt-input rt-input--large rt-input--mono"><input aria-label="Password" type="password" value="password1"><span class="rt-input__trail" style="color:var(--text-muted)"><svg class="rt-icon " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M12,4.5C17,4.5 21.27,7.61 23,12C21.27,16.39 17,19.5 12,19.5C7,19.5 2.73,16.39 1,12C2.73,7.61 7,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C15.76,17.5 19.17,15.36 20.82,12C19.17,8.64 15.76,6.5 12,6.5C8.24,6.5 4.83,8.64 3.18,12Z"/></svg></span></div></div>
+<button class="rt-authbtn">Sign in<svg class="rt-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"/></svg></button>
+<div class="rt-or">OR</div>
+<button class="rt-authbtn rt-authbtn--secondary">Continue without an account</button>
+</div>
+<div style="flex:1;min-height:32px"></div>
+<div style="text-align:center;font-family:var(--font-mono);font-size:16px;line-height:24px;color:var(--text-muted)">New to RTAP? <b style="color:var(--accent)">Create account</b></div>
+</div></div></div>
+<div style="display:flex;flex-direction:column;gap:16px;width:390px">
+<div><div class="cap">top bar · a page reached from inside the app, with an action</div><div class="rt rt-page" style="padding:12px 16px;border-radius:16px"><div class="rt-page__top"><button class="rt-page__back" aria-label="Back"><svg class="rt-icon " width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z"/></svg></button><span class="rt-page__brand">ACCOUNT</span><button class="rt-page__action" aria-label="Show my code"><svg class="rt-icon " width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,11H5V13H3V11M11,5H13V9H11V5M9,11H13V15H11V13H9V11M15,11H17V13H19V11H21V13H19V15H21V19H19V21H17V19H13V21H11V17H15V15H17V13H15V11M19,19V15H17V19H19M15,3H21V9H15V3M17,5V7H19V5H17M3,3H9V9H3V3M5,5V7H7V5H5M3,15H9V21H3V15M5,17V19H7V17H5Z"/></svg></button></div></div></div>
+<div><div class="cap">top bar · a page shown as a modal (Plans)</div><div class="rt rt-page" style="padding:12px 16px;border-radius:16px"><div class="rt-page__top"><button class="rt-page__back" aria-label="Close"><svg class="rt-icon " width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg></button><span class="rt-page__brand">PLANS</span></div></div></div>
+<div><div class="cap">page buttons</div><div style="display:flex;flex-direction:column;gap:12px"><button class="rt-authbtn">Get started<svg class="rt-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"/></svg></button><button class="rt-authbtn rt-authbtn--secondary">Continue without an account</button></div></div>
+<div><div class="cap">eyebrow · warning</div><div class="rt-eyebrow rt-eyebrow--warning">◆ DELETE ACCOUNT</div></div>
+</div></div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>

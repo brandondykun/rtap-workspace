@@ -1,0 +1,8 @@
+# Local renders and build scratch (rebuilt by tools/build-ds.sh and tools/shoot.sh)
+render/
+shots*/
+chrome-prof/
+canvas/
+fit.json
+screens2.json
+__pycache__/

@@ -1,0 +1,28 @@
+<!-- @dsCard group="Screens" height=512 subtitle="Labelled page fields and the page buttons"  width=420 -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt stage" style="background:var(--surface-sunken);width:390px;gap:20px">
+<div class="rt-authfield"><div class="rt-authfield__labels"><span class="rt-authfield__label">Email</span></div><div class="rt-input rt-input--large rt-input--mono"><input aria-label="Email" value="viper2@example.com"></div></div>
+<div class="rt-authfield"><div class="rt-authfield__labels"><span class="rt-authfield__label">Password</span><span class="rt-authfield__action">Forgot?</span></div><div class="rt-input rt-input--large rt-input--mono rt-input--invalid"><input aria-label="Password" type="password" value="password"><span class="rt-input__trail"><svg class="rt-icon " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M12,4.5C17,4.5 21.27,7.61 23,12C21.27,16.39 17,19.5 12,19.5C7,19.5 2.73,16.39 1,12C2.73,7.61 7,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C15.76,17.5 19.17,15.36 20.82,12C19.17,8.64 15.76,6.5 12,6.5C8.24,6.5 4.83,8.64 3.18,12Z"/></svg></span></div><span class="rt-code__error">Wrong email or password. Check them and try again.</span></div>
+<button class="rt-authbtn">Sign in<svg class="rt-icon " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"/></svg></button>
+<div class="rt-or">OR</div>
+<button class="rt-authbtn rt-authbtn--secondary">Continue without an account</button>
+<button class="rt-authbtn rt-authbtn--danger"><svg class="rt-icon " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z"/></svg>Delete account</button>
+</div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>
