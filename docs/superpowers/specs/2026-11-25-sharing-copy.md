@@ -257,15 +257,18 @@ strings; `<CALLSIGN>`, `<ACCOUNT>`, `<SHOWN>`, `<OLD>`, `<NEW>` and `<mission>` 
 
 | String | Where |
 | --- | --- |
-| `Callsign and rank` | Title of the sheet |
-| `Mission rank and callsign` + your callsign and rank + **Edit** (label `Edit your callsign and rank in this mission`) | Team, a card above Members (not in a menu); Edit opens the sheet |
+| `Callsign, rank and role` (changed 2026-12-13, **NEW WORDING**) | Title of the sheet |
+| `Mission callsign, rank and role` + your callsign and rank + **Edit** (label `Edit your callsign, rank and role in this mission`) (changed 2026-12-13, **NEW WORDING**) | Team, a card above Members (not in a menu); Edit opens the sheet |
+| `Role` (a list of the dismounted individual roles, each with its symbol; starts at `Unspecified`) (added 2026-12-13, **NEW WORDING**) | Sheet, below Rank |
+| `Leader` (a switch) (added 2026-12-13, **NEW WORDING**) | Sheet, below Role |
+| `How your team sees you` beside the symbol (added 2026-12-13, **NEW WORDING**) | Sheet, the preview below Leader |
 | `Set a different callsign and rank for <mission>. This will not affect your account callsign and rank. Leave empty to use <CALLSIGN> · <RANK>.` | Sheet note (no ` · <RANK>` when the account has no rank) |
 | `Optional` | Inside the empty Rank field of the sheet (screen readers: hint `Optional`) |
 | `The callsign <CALLSIGN> is already taken in this mission. Callsigns within a mission must be unique. Choose another.` (changed 2026-11-29) | Sheet: the callsign is taken |
-| `Set a different callsign and rank for this mission.` | Team, Mission rank and callsign: nothing set |
-| `<ACCOUNT> is already taken in this mission, so you're <SHOWN> here. Tap Edit to change it.` | Team, Mission rank and callsign: numbered |
-| `<ACCOUNT> is already taken in this mission, so you're still <SHOWN> here. Tap Edit to change it.` | Team, Mission rank and callsign: kept |
-| `Set for this mission. Tap Edit to change it.` | Team, Mission rank and callsign: set by you |
+| `Set a different callsign and rank for this mission.` | Team, Mission callsign, rank and role: nothing set |
+| `<ACCOUNT> is already taken in this mission, so you're <SHOWN> here. Tap Edit to change it.` | Team, Mission callsign, rank and role: numbered |
+| `<ACCOUNT> is already taken in this mission, so you're still <SHOWN> here. Tap Edit to change it.` | Team, Mission callsign, rank and role: kept |
+| `Set for this mission. Tap Edit to change it.` | Team, Mission callsign, rank and role: set by you |
 | `<ACCOUNT> is already taken in <mission>, so you're <SHOWN> there. Change it on its Team screen.` | Missions notice: numbered |
 | `<ACCOUNT> is already taken in <mission>, so you're still <SHOWN> there. Change it on its Team screen.` | Missions notice: kept |
 | `Your default. You can set a different callsign and rank in each mission on its Team screen.` | Name and rank sheet |
@@ -276,12 +279,12 @@ strings; `<CALLSIGN>`, `<ACCOUNT>`, `<SHOWN>`, `<OLD>`, `<NEW>` and `<mission>` 
 A `kept` change logs nothing in Activity (the shown callsign doesn't change); the Missions notice and the Team note
 explain it.
 
-About, section **Callsign and rank** (`Your defaults, and a different callsign or rank in each mission`):
+About, section **Callsign, rank and role** (`Your defaults, and a different callsign, rank or role in each mission`) (renamed 2026-12-13, **NEW WORDING**):
 
 | Entry | Text |
 | --- | --- |
 | `Your defaults` | `Your account callsign and rank are used in every mission, and in invites and requests to join.` |
-| `Per mission` | `A mission can have its own: tap Edit under Mission rank and callsign on its Team screen. Only that mission's team sees them. Leave them empty to use your defaults.` |
+| `Per mission` (changed 2026-12-13, **NEW WORDING**) | `A mission can have its own: tap Edit under Mission callsign, rank and role on its Team screen. Only that mission's team sees them, and your role sets the symbol they see you as. Leave callsign and rank empty to use your defaults.` |
 | `Unique in a mission` | `No two members of a mission share a callsign. If yours is taken when you join, you get a number (HAWK 2) and a notice saying so. Change it any time.` |
 | `In Activity` | `Activity shows each person by the callsign they had in that mission at the time, and notes when it changes.` |
 
