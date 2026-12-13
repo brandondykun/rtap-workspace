@@ -299,6 +299,9 @@
 .rt .rt-select__opt { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: var(--space-3); font-size: 16px; line-height: 24px; text-align: left; }
 .rt-select__opt > span { display: flex; align-items: center; gap: var(--space-2); }
 .rt-select__opt .rt-icon:last-child { color: var(--accent); }
+.rt-select__opt--selected { background: var(--accent-selected); }
+.rt-select__opt--selected > span { color: var(--accent); font-weight: 600; }
+.rt .rt-select--open { border-color: var(--accent); }
 .rt-select__empty { padding: var(--space-3); color: var(--text-muted); }
 
 /* MenuVertexRow: numbered vertices of a line or shape. */
