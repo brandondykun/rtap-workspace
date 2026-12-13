@@ -350,6 +350,7 @@ Rows marked **NEW WORDING** were the controller's own and have not been reviewed
 | Settings, Location, Team: line | `Location sharing is set for each mission, on its Team screen.` |
 | About, contents row | `Team locations` / `Who can see you, background sharing and the markers` |
 | About, section | Who sees you, The markers, Sharing in the background, Stopping it, The owner's stop (see `about-help.ts`, `LOCATIONS_HELP`). |
+| About, The markers (changed 2026-12-13), **NEW WORDING** | `Each teammate shows as the symbol for their role, with the leader mark if they lead. The cone shows the direction they face, or the direction they are moving when they share from the background (no cone when they are still); the Team menu says which. A marker with no update for over a minute is dimmed, shows its age and has no cone.` |
 
 ## Confirm sheets
 
