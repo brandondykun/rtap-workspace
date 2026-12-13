@@ -49,9 +49,9 @@ Jest (`map/`).
 3. **Saving only the callsign must not reset the role**, and saving only the role must not touch the callsign or log a
    callsign change. Tests are in Tasks 1 and 6.
 4. **Stale teammates:** symbol dimmed, cone hidden, age under the callsign. This must hold with the new icon. The test is
-   in Task 5.
-5. **Leader with role Unspecified:** the symbol has the leader mark, and the row reads "Leader". Tests are in Tasks 3
-   and 6.
+   in Task 4.
+5. **Leader with role Unspecified:** the symbol has the leader mark, and the row reads "Leader". Tests are in Tasks 2
+   and 5.
 
 ---
 
