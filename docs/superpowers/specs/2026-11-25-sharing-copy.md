@@ -257,13 +257,14 @@ strings; `<CALLSIGN>`, `<ACCOUNT>`, `<SHOWN>`, `<OLD>`, `<NEW>` and `<mission>` 
 
 | String | Where |
 | --- | --- |
-| `Callsign, rank and role` (changed 2026-12-13, **NEW WORDING**) | Title of the screen (a page over Team since 2026-12-13, was a sheet); `TEAM` in its top bar, the mission's name under the title, ✕ closes it |
-| `Callsign and rank`, `Role` (added 2026-12-13, **NEW WORDING**) | The screen's two group titles |
+| `Callsign, rank and role` (changed 2026-12-13, **NEW WORDING**) | Title of the screen (a page over Team since 2026-12-13, was a sheet); `TEAM` in its top bar, `For <mission>` under the title, ✕ closes it |
+| `Callsign & rank`, `Role` (added 2026-12-13, **NEW WORDING**) | The screen's two section titles; the fields are labelled `CALLSIGN` and `RANK` |
+| `Only changes how you appear in <mission>. Your account callsign and rank stay the same.` (2026-12-13, from the design, **NEW WORDING**) | Screen, the note under the fields (replaces the old sheet note) |
 | `Loading your callsign, rank and role` (changed 2026-12-13) | Screen, while it loads (screen readers) |
 | `Mission callsign, rank and role` + your callsign and rank + **Edit** (label `Edit your callsign, rank and role in this mission`) (changed 2026-12-13, **NEW WORDING**) | Team, a card above Members (not in a menu); Edit opens the sheet |
 | `Role` (a list of the dismounted individual roles, each with its symbol; starts at `Unspecified`) (added 2026-12-13, **NEW WORDING**) | Screen, Role group |
-| `Leader` (a switch) (added 2026-12-13, **NEW WORDING**) | Screen, Role group, below Role |
-| `How your team sees you` beside the symbol, over `<CALLSIGN> · <Role>` as the Team menu shows it (added 2026-12-13, **NEW WORDING**) | Screen, the preview card at the top |
+| `Team leader` / `Shows you as leader to your team` (a switch) (added 2026-12-13, **NEW WORDING**) | Screen, Role card, below Role |
+| `HOW YOUR TEAM SEES YOU` beside the symbol, over `<RANK> <CALLSIGN>` and a `LEAD` tag with the leader mark, then `In <mission> only` (added 2026-12-13, **NEW WORDING**) | Screen, the preview card at the top |
 | `Set a different callsign and rank for <mission>. This will not affect your account callsign and rank. Leave empty to use <CALLSIGN> · <RANK>.` | Sheet note (no ` · <RANK>` when the account has no rank) |
 | `Optional` | Inside the empty Rank field of the sheet (screen readers: hint `Optional`) |
 | `The callsign <CALLSIGN> is already taken in this mission. Callsigns within a mission must be unique. Choose another.` (changed 2026-11-29) | Sheet: the callsign is taken |
