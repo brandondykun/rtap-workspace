@@ -302,6 +302,7 @@ About, section **Callsign and rank** (`Your defaults, and a different callsign o
 | --- | --- |
 | Toolbar button label (shown on shared missions only) | `TEAM` |
 | Toolbar help line, **NEW WORDING** | `See who is on the team and whether each can be seen, as their map markers show. Tap one to center the map on them.` |
+| Member row title with their role (added 2026-12-13), **NEW WORDING** | `<CALLSIGN> · <Role>`, e.g. `HAWK · Medic`; with the leader mark `HAWK · Medic, leader`; leader with no role `HAWK · Leader`; no role, no leader: the callsign alone. Screen readers hear `HAWK, Medic, leader`. A role the app doesn't know reads as none. |
 | Member row status: map open, **NEW WORDING** | `Active · map open` (`Active` in green, the rest muted) |
 | Member row status: from the background, **NEW WORDING** | `Active · in the background` |
 | Member row status: last seen, **NEW WORDING** | `Last seen <N> min ago` under an hour, then `Last seen <H> hr <M> min ago` (`Last seen <H> hr ago` on the hour), then where the last update came from: ` · had the map open` or ` · was in the background`. The map's label under the marker stays short (`3 min ago`). |
