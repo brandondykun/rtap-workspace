@@ -76,12 +76,12 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | New and corrected line types | Line type lists FEBA, LD/LC, Final coordination line (FCL), Probable line of deployment (PLD, dashed), Battle handover line (BHL), Release line (RL), Delay line (DLY), Bridgehead line (BL), Main supply route (MSR), Alternate supply route (ASR). Restrictive fire line is solid. A new route is named ROUTE-1, reads "ROUTE …" and has no arrowhead; an older route named RTE-1 still reads RTE-1. A new axis is named AXIS-1; renamed DAVID it reads DAVID, still with its arrow. | Hand |
 | Line/polygon point tap haptic | While adding or editing a line or polygon, tapping one of its points on the map gives a light tap (the same as selecting a unit), on select and on unselect. Locked shapes give none. | Hand (device) |
 | Opened line keeps its labels | Tap a saved line, then Edit it: its name chips stay past both ends, turned along the line, as before it was opened. None covers the last point, and the last point can still be tapped. Turn the map: the chips stay upright. | Hand (device) |
-| Teammate role symbol on the map | Two devices in a running shared mission, both sharing location. On device A set a role (Medic) on Team → Edit under Mission callsign, rank and role. Device B shows A as a blue dismounted Medic symbol, centred on A's position, with A's callsign below it clear of the frame. Your own marker on each device is unchanged. | Hand (2 devices) |
+| Teammate role symbol on the map | Two devices in a running shared mission, both sharing location. On device A set a role (Medic) on Team → Edit in the You card. Device B shows A as a blue dismounted Medic symbol, centred on A's position, with A's callsign below it clear of the frame. Your own marker on each device is unchanged. | Hand (2 devices) |
 | Teammate facing cone | Device A turns around: on device B the see-through cone under A's symbol turns with A and shows past the frame on its side. Note whether the cone is too long or too short. | Hand (2 devices) |
 | Leader mark | Device A turns Team leader on: device B shows the leader mark above A's symbol, and the callsign and cone still sit right. Try Leader with role Unspecified too. | Hand (2 devices) |
 | Stale teammate dimmed | Device A stops sharing or loses signal for over a minute: on device B its symbol dims, the cone goes, and the age shows under the callsign. | Hand (2 devices) |
 | Team menu role row | On device B, Team menu: A's row shows A's symbol and `A · Medic, leader`; with no role, the callsign alone. VoiceOver/TalkBack reads `A, Medic, leader`. The background state still shows in the row's words. Rows line up. | Hand (device) |
-| Callsign, rank and role screen | From Team, Edit under Mission callsign, rank and role opens a full page (✕ closes it). No keyboard on open. Type in Callsign, then tap blank space or drag the page: the keyboard goes. Open Role: roles A to Z (Unspecified first), the chosen one on an amber fill with a check, every role can be scrolled to and searched, and picking one closes the list. Compare with the design (Team-identity frames on the RTAP App canvas). Save goes back to Team. Portrait and landscape, both platforms. | Hand (device) |
+| Callsign, rank and role screen | From Team, Edit in the You card opens a full page (✕ closes it). No keyboard on open. Type in Callsign, then tap blank space or drag the page: the keyboard goes. Open Role: roles A to Z (Unspecified first), the chosen one on an amber fill with a check, every role can be scrolled to and searched, and picking one closes the list. Compare with the design (Team-identity frames on the RTAP App canvas). Save goes back to Team. Portrait and landscape, both platforms. | Hand (device) |
 | Role preview matches | The preview at the top of A's Callsign, rank and role screen (How your team sees you) matches the symbol device B draws for A, for a few roles with and without Leader. | Hand (2 devices) |
 | Dropdown choices | In Add unit, tap Unit type, then Echelon (and Point, Line, Polygon type): the choices slide in from the right over the form, inside the panel, under a header with Back, the field's name and (for long lists) a search button. The sheet stays the same height and the map above doesn't change; in landscape the slide stays inside the drawer. The search button opens a search box with the keyboard up, which narrows the list; pressing it again closes and clears it. Picking one, Back, or Android's back button returns to the form where you left it. | Hand |
 | Long press | Adds an enemy unit (with Long press to add unit on). While adding or editing a unit, it moves that unit. While drawing, it adds a point. Never in OP or while measuring. | Hand |
@@ -147,9 +147,12 @@ Platforms: both iPhone and Android unless a check says otherwise.
 |---|---|---|
 | Opens as a modal with ✕ | Map menu → Team. iPhone: slides up as a card. Android: full screen. ✕ closes it, and the map menu has closed by the time you return. | E2E |
 | Opens without a delay | Tapping Team or Settings in the map menu starts the slide straight away. | Hand |
-| Owner controls | On A: the QR button, Invite someone (Scan their code / Enter ID), the Members can add people switch, requests, pending invites, then members. | E2E + API |
-| Member view | On B: the member list and the QR button, none of the owner controls. B's mission code says "Anyone who scans or types this code asks to join. RAVEN approves requests." | E2E + API |
-| The right ⋯ actions | On A, each member's ⋯ shows Remove and Force remove. On B, your own row's ⋯ shows only Leave mission. The owner's own row has no ⋯. | E2E + API |
+| Owner layout | On A, top to bottom: the mission's name, the status line (run tag, OWNER, 2/9 members), the sharing control, requests, You, Mission settings (Members can add people; Stop everyone's location sharing and Learn more once started), then Teammates with + Invite and pending invites at its top. Compare with the Team screen (redesign) frames A–O on the RTAP App canvas. | Hand |
+| Member view | On B: the status line with "Hosted by RAVEN", You with Leave mission at the bottom, Teammates with RAVEN (OWNER), the QR button; no Mission settings, + Invite or ⋯. B's mission code says "Anyone who scans or types this code asks to join. RAVEN approves requests." | E2E + API |
+| The right ⋯ actions | On A, each teammate's ⋯ shows Remove and Force remove. Members have no ⋯. | E2E + API |
+| Every sharing state | With the dev wrench and End / Start, check the host's panel: Not started (plain card, Start), Live (End sharing, green Live caption; amber card with Use an Op Pass / See plans when full; Op Pass card), Ended (By you · …), Stopped (By itself · …), plan ran out (red card, See plans and Start), too many members (red card, See plans, no Start, count red). B sees each state's member line in a plain card. | Hand |
+| You card | Role symbol as the team sees you; second line follows rank, role and leader (Add rank and role with neither opens Edit); a numbered or kept callsign shows its note. Your location lines: shared / map open / no permission (Open Settings) / Not shared, and while not running "Turned on · shared once sharing starts" or "paused while sharing is ended / stopped". | Hand |
+| Landscape | Rotate: the same single scrolling column, nothing side by side. | Hand |
 | Pull to refresh (Android, approvers) | As the owner, or a member while Members can add people is on, pulling down reloads requests and pending invites. A member without the switch has none. iPhone has none; it updates every 15 s. | E2E + API |
 | Untouched Team keeps taking taps (iPhone) | Open Team, touch nothing for 40 s, then tap. Everything still responds. | E2E |
 | Personal mission | On A, a mission never started shows a Sharing card: "Only on this phone. Start it to share it with your team." and Start mission. No QR button. | E2E |
@@ -158,8 +161,8 @@ Platforms: both iPhone and Android unless a check says otherwise.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Invite by scanning their code | B: Account → My code. A: Team → Invite someone → Scan their code, scan B's screen. B gets an invite. | Hand |
-| Invite by typing their ID | A: Team → Enter ID, type B's public ID (on B's Account). B gets an invite. | E2E + API |
+| Invite by scanning their code | B: Account → My code. A: Team → + Invite → Scan their code, scan B's screen. B gets an invite. | Hand |
+| Invite by typing their ID | A: Team → + Invite → Enter ID, type B's public ID (on B's Account). B gets an invite. | E2E + API |
 | Invite card and badge | B's Missions shows "Invited by RAVEN" with rank, name and member count. Back to missions in the map menu shows a badge with the count. | E2E + API |
 | Accept | The mission appears on B and starts syncing. | E2E + API |
 | Decline | The card goes from B, and the pending invite from A's Team. | E2E + API |
@@ -188,14 +191,14 @@ Platforms: both iPhone and Android unless a check says otherwise.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Switch on | B sees Invite someone, can invite, and can see and approve requests. B's mission code says requests show on Team for B to approve. | E2E + API |
+| Switch on | B sees + Invite, can invite, and can see and approve requests. B's mission code says requests show on Team for B to approve. | E2E + API |
 | Switch off | B's controls disappear. An invite B sent earlier still works. | E2E + API |
 
 ## Leaving, removing, deleting
 
 | Check | Expected | Automate |
 |---|---|---|
-| Leave, keeping a copy | B: Team → ⋯ on your row → Leave mission → Keep a copy. B keeps a local copy, A's Team no longer lists B, A's Activity shows "HAWK left the mission". | E2E + API |
+| Leave, keeping a copy | B: Team → Leave mission (bottom of the You card) → Keep a copy. B keeps a local copy, A's Team no longer lists B, A's Activity shows "HAWK left the mission". | E2E + API |
 | Leave without a copy | The mission goes from B entirely. | E2E + API |
 | Leave while offline | With Wi-Fi and data off: "Couldn't reach the server, so leaving … was unsuccessful. Make sure you're online, then try again." Nothing changes. | Hand |
 | Owner removes a member | B's mission becomes a local copy, with "You were removed from … Your copy is kept on this phone." A's Activity shows "RAVEN removed HAWK". | E2E + API |
@@ -213,7 +216,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 
 ## Starting and ending a mission (host pays)
 
-Run on A (the host, subscribed) and B (no subscription). Dev builds: Team's wrench on the Sharing card has Make idle and
+Run on A (the host, subscribed) and B (no subscription). Dev builds: Team's wrench on the status line has Make idle and
 Fill seats; Missions' wrench steps the test subscription through the tiers and adds a test Op Pass.
 
 | Check | Expected | Automate |
@@ -285,7 +288,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Keepalive while still | B locked and standing still for 5 min or more: B's marker on A doesn't dim or show an age. | Hand |
 | Denied and While Using | Location denied: Your location says "Not shared. Allow location for RTAP in Settings to share it." with Open Settings, and no prompt repeats on later opens. With only While Using: "Shared while the map is open. Allow Always in Settings to share in the background."; the marker shows while the map is open and the app doesn't ask again. The one-time "Share in the background" sheet shows once before the system's Always prompt; Not now doesn't ask again. | Hand |
 | Android 12 and later start | With the map open and Always allowed, background sharing starts with the map open: the notification appears while the map is open. | Hand |
-| Owner stop, locked device | A taps Stop everyone's location sharing (confirm; toast "Everyone's location sharing is off."), only shown once the mission has been started. B's locked device stops sharing (notification or indicator goes) and B's marker vanishes on A. | Hand |
+| Owner stop, locked device | A taps Stop everyone's location sharing in Mission settings (confirm; toast "Everyone's location sharing is off."), only shown once the mission has been started; Learn more under it opens the short explanation sheet. B's locked device stops sharing (notification or indicator goes) and B's marker vanishes on A. | Hand |
 | Owner stop, offline device | B in airplane mode when A stops everyone, then back online: Your location is off on B. On next open, B sees once "The mission owner stopped location sharing for everyone." with "To share yours again, turn on Your location on this mission's Team screen." Not shown again. B turns it on and it stays on. | Hand |
 | Owner stop, notice after unlock | B shares from the background with the device locked when A stops everyone. B's sharing stops (notification or indicator goes) and no toast flashes by unseen. B unlocks and opens RTAP: the notice "The mission owner stopped location sharing for everyone." / "To share yours again, turn on Your location on this mission's Team screen." shows once, and not again on the next open. Also with RTAP swiped away before unlocking: shown once on the next open. | Hand |
 | Joined after an owner stop | A stops everyone, then C joins the mission. C's Your location stays on, C sees no notice, and C's marker appears on A (C's positions are accepted). | E2E + API |

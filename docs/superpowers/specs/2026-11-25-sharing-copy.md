@@ -88,7 +88,7 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 
 | String | Where |
 | --- | --- |
-| `Couldn't load join requests and invites. <reason>` + **Try again** button | Under the Team header when requests or invites fail |
+| `Couldn't load join requests and invites. <reason>` + **Try again** button | A red card under the sharing control (the problems slot) when requests or invites fail (moved 2026-12-13) |
 | `The mission code hasn't reached this phone yet. Connect to the internet; it shows here once it arrives.` | Mission code sheet, with a crossed-out QR icon, while the synced code hasn't arrived (no Try again: it shows on its own) |
 | `Mission code not on this phone yet` | Screen reader label of the crossed-out code box |
 | `Show mission code` | Screen reader label of the QR button at the right of Team's top bar, which opens the mission code sheet |
@@ -96,8 +96,17 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 | `Code shared with the wrong people? Reset it — the old one stops working.` + **Reset code** | Mission code sheet, owner only |
 | `Anyone who scans this asks to join. RAVEN approves requests.` | Mission code sheet, a member while Members can add people is off (the owner's callsign) |
 | `Anyone who scans this asks to join. Requests show on Team, where you can approve them.` | Mission code sheet, a member while Members can add people is on |
-| `Members can add people` / `Invite people and approve requests to join.` | Team, under Invite someone: the owner's switch (others don't see it) |
-| `OWNER` / `YOU` | Tags beside a member's callsign |
+| `Members can add people` / `Invite people and approve requests to join.` | Team, Mission settings: the owner's switch (others don't see it) |
+| `OWNER` | Tag beside the owner's callsign in Teammates (a member's view), and beside the run tag in the owner's status line. `YOU` is gone (2026-12-13): you're in the You card, not the list |
+| `You` / `Mission settings` / `Teammates · <n>` / `Requests · <n>` (2026-12-13, from the design) | Team's section titles; Teammates counts everyone but you |
+| `Hosted by <OWNER>` (2026-12-13, from the design) | Team, under a member's status line |
+| `Live` (green) + ` · your team sees updates as they happen` | Team, under the host's End sharing (no running time, decided 2026-12-13) |
+| `By you · <ago>` / `By itself · <ago>` / `Op Pass ran out · <ago>` | Team, under Start sharing on an ended / stopped mission (host) |
+| `+ Invite` → sheet `Invite someone` with `Scan their code` and `Enter ID` (2026-12-13, the app's existing words) | Team, Teammates title (approvers); the sheet replaces the Invite someone section |
+| `Pending invites · <n>` + **Cancel**, then `Updating pending invites…` | Team, muted rows at the top of Teammates (moved 2026-12-13) |
+| `Stop everyone's location sharing` + `Learn more` | Team, Mission settings (owner, once started, live locations on) |
+| Learn more sheet: title `Stop everyone's location sharing`, body `Turns Your location off for everyone in this mission, you included. Sharing doesn't end: your team still sees changes to the map. Members see a notice and can turn theirs back on.` (2026-12-13, **NEW WORDING**: rewritten so it makes sense to the owner on Team) | Sheet over Team |
+| `Leave mission` (red, logout icon) | Team, the bottom row of a member's You card (moved 2026-12-13 from the ⋯ on your own row) |
 | `This mission hasn't uploaded yet, so it can't be shared. Stay connected; sharing starts once it has uploaded.` | Team on a mission not uploaded yet |
 | `This mission isn't shared. Subscribe to share it with your team.` | Team on a mission not shared yet, on an account whose subscription has ended (its file still syncs, but nothing uploads; added 2026-11-28) |
 | `You're no longer in this mission, so there's no team to show. Go back to Missions; a notice there says what happened.` | Team on a departing mission |
@@ -252,7 +261,7 @@ person who left or was removed doesn't see their own row. Invites and join reque
 
 ## Callsign and rank per mission
 
-The account callsign and rank are the defaults; a mission can have its own (Team, the ⋯ on your own member row). Exact
+The account callsign and rank are the defaults; a mission can have its own (Team, Edit in the You card). Exact
 strings; `<CALLSIGN>`, `<ACCOUNT>`, `<SHOWN>`, `<OLD>`, `<NEW>` and `<mission>` are filled in.
 
 | String | Where |
@@ -261,17 +270,16 @@ strings; `<CALLSIGN>`, `<ACCOUNT>`, `<SHOWN>`, `<OLD>`, `<NEW>` and `<mission>` 
 | `Callsign & rank`, `Role` (added 2026-12-13, **NEW WORDING**) | The screen's two section titles; the fields are labelled `CALLSIGN` and `RANK` |
 | `Only changes how you appear in <mission>. Your account callsign and rank stay the same.` (2026-12-13, from the design, **NEW WORDING**) | Screen, the note under the fields (replaces the old sheet note) |
 | `Loading your callsign, rank and role` (changed 2026-12-13) | Screen, while it loads (screen readers) |
-| `Mission callsign, rank and role` + your callsign and rank + **Edit** (label `Edit your callsign, rank and role in this mission`) (changed 2026-12-13, **NEW WORDING**) | Team, a card above Members (not in a menu); Edit opens the sheet |
+| You card: your role symbol, your callsign, then `<RANK> · <role words>` (`SPC · Medic`, `SPC · No role`, `Medic`, `SPC · Medic, leader`, `SPC · Leader`), or amber `Add rank and role` (opens Edit) with neither; a pencil **Edit** (label `Edit your callsign, rank and role in this mission`) (changed 2026-12-13, from the design) | Team, the You card; Edit opens the screen |
 | `Role` (a list of the dismounted individual roles, each with its symbol; starts at `Unspecified`) (added 2026-12-13, **NEW WORDING**) | Screen, Role group |
 | `Team leader` / `Shows you as leader to your team` (a switch) (added 2026-12-13, **NEW WORDING**) | Screen, Role card, below Role |
 | `HOW YOUR TEAM SEES YOU` beside the symbol, over `<RANK> <CALLSIGN>` and a `LEAD` tag with the leader mark, then `In <mission> only` (added 2026-12-13, **NEW WORDING**) | Screen, the preview card at the top |
 | `Set a different callsign and rank for <mission>. This will not affect your account callsign and rank. Leave empty to use <CALLSIGN> · <RANK>.` | Sheet note (no ` · <RANK>` when the account has no rank) |
 | `Optional` | Inside the empty Rank field of the sheet (screen readers: hint `Optional`) |
 | `The callsign <CALLSIGN> is already taken in this mission. Callsigns within a mission must be unique. Choose another.` (changed 2026-11-29) | Sheet: the callsign is taken |
-| `Set a different callsign and rank for this mission.` | Team, Mission callsign, rank and role: nothing set |
-| `<ACCOUNT> is already taken in this mission, so you're <SHOWN> here. Tap Edit to change it.` | Team, Mission callsign, rank and role: numbered |
-| `<ACCOUNT> is already taken in this mission, so you're still <SHOWN> here. Tap Edit to change it.` | Team, Mission callsign, rank and role: kept |
-| `Set for this mission. Tap Edit to change it.` | Team, Mission callsign, rank and role: set by you |
+| `<ACCOUNT> is already taken in this mission, so you're <SHOWN> here. Tap Edit to change it.` | Team, You card, third line: numbered |
+| `<ACCOUNT> is already taken in this mission, so you're still <SHOWN> here. Tap Edit to change it.` | Team, You card, third line: kept |
+| (gone 2026-12-13) `Set a different callsign and rank for this mission.` / `Set for this mission. Tap Edit to change it.` | The You card shows only the numbered / kept note |
 | `<ACCOUNT> is already taken in <mission>, so you're <SHOWN> there. Change it on its Team screen.` | Missions notice: numbered |
 | `<ACCOUNT> is already taken in <mission>, so you're still <SHOWN> there. Change it on its Team screen.` | Missions notice: kept |
 | `Your default. You can set a different callsign and rank in each mission on its Team screen.` | Name and rank sheet |
@@ -287,7 +295,7 @@ About, section **Callsign, rank and role** (`Your defaults, and a different call
 | Entry | Text |
 | --- | --- |
 | `Your defaults` | `Your account callsign and rank are used in every mission, and in invites and requests to join.` |
-| `Per mission` (changed 2026-12-13, **NEW WORDING**) | `A mission can have its own: tap Edit under Mission callsign, rank and role on its Team screen. Only that mission's team sees them, and your role sets the symbol they see you as. Leave callsign and rank empty to use your defaults.` |
+| `Per mission` (changed 2026-12-13, **NEW WORDING**) | `A mission can have its own: tap Edit beside your callsign under You on its Team screen. Only that mission's team sees them, and your role sets the symbol they see you as. Leave callsign and rank empty to use your defaults.` |
 | `Unique in a mission` | `No two members of a mission share a callsign. If yours is taken when you join, you get a number (HAWK 2) and a notice saying so. Change it any time.` |
 | `In Activity` | `Activity shows each person by the callsign they had in that mission at the time, and notes when it changes.` |
 
@@ -335,6 +343,8 @@ Rows marked **NEW WORDING** were the controller's own and have not been reviewed
 | Your location status: switch off | `Not shared` |
 | Your location status: no location permission, **NEW WORDING** | `Not shared. Allow location for RTAP in Settings to share it.` |
 | Your location row: button that opens the system settings | `Open Settings` |
+| Your location status: on, mission not started yet (decided 2026-12-13) | `Turned on · shared once sharing starts` |
+| Your location status: on, sharing ended / stopped (2026-12-13, from the design) | `Turned on · paused while sharing is ended` / `Turned on · paused while sharing is stopped` |
 | Explanation sheet, over the map, once, before the system asks for Always: title | `Share in the background` |
 | Explanation sheet: message | `RTAP keeps sharing your location with your team when the app isn't in use, so they can still see you when your screen is locked.` (changed 2026-12-09: no "pocket") |
 | Explanation sheet: second point, iOS | `Next, choose Change to Always Allow. If Settings opens instead, tap Location, then Always.` (the system prompt's button; iOS shows that prompt once per install, so when it doesn't appear RTAP's page in Settings opens) |
