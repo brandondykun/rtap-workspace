@@ -116,7 +116,7 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 | `That isn't a public ID. Check it and type it again; it looks like ABCD-2345.` | Under the typed-ID field |
 | `Invite sent to <callsign or ID>` | Toast after an invite (typed or scanned), shown on Team |
 | `Updating pending invites…` + spinner | Under Pending invites while they're fetched again: back from the scanner, or after a typed invite |
-| `Reset the code? The old code stops working.` (**exact**) | Reset code confirm |
+| `Reset the code? The old code stops working.` (**exact**) | Reset code confirm: the mission code sheet's own step since 2026-12-13 (title `Reset code`, Cancel / red Reset), was a popup |
 | `They're no longer in this mission. There's nothing else to do.` | Toast when Force remove finds them already gone (the confirm closes) |
 | `This mission is in another account's missions on this phone, so it stays on this device. Sign in to that account to sync and share it.` | Team (and Activity) on another account's missions while signed in and subscribed |
 | `Force remove?` · points: `<callsign> leaves <name> at once.` / `<name> is deleted from their device, with no copy kept.` / red `This can't be undone.` · `Cancel` / `Force remove` | Force remove confirm: a sheet over Team |
@@ -168,7 +168,7 @@ Opened from the Edit button on the Name and rank row of Account's details card, 
 | `Invited by <callsign> · <n> member(s)` | Invite card |
 | `You joined <name>. It shows on your Missions list once it syncs.` | Toast after Accept (new) |
 | `Waiting for approval` / `Declined` (**exact**) | My requests card (buttons `Cancel` / `Dismiss`) |
-| `Cancel request?` · `You'll stop waiting to join <mission>. To ask again, scan its code.` (buttons `Keep waiting` / `Cancel request`) | Confirm after `Cancel` on a waiting request (`Dismiss` on a declined one doesn't ask). An approved request leaves the list on its own once the mission arrives. |
+| `Cancel request?` · `You'll stop waiting to join <mission>. To ask again, scan its code.` (buttons `Keep waiting` / `Cancel request`) | Confirm sheet since 2026-12-13 (was a popup), Keep waiting beside the red Cancel request, no ✕; after `Cancel` on a waiting request (`Dismiss` on a declined one doesn't ask). An approved request leaves the list on its own once the mission arrives. |
 
 ## Leave (Team: the ⋯ on your own member row; and a member's mission card)
 

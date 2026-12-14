@@ -92,7 +92,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Copy a coordinate (iPhone) | Long-press an item's coordinate copies it. | E2E |
 | Stray map tap | Tapping blank map clears the selection, but never loses text typed in Set manually or Quick plot. | Hand |
 | Layers | Units / Points / Lines / Polys tabs with counts (99+). Unit chips: All plus each affiliation; an empty one is dimmed. Search, Show all / Hide all, rings on and off, hide per row, tap a row to open it (Back returns to Layers). An empty tab: "No … yet". The Top button after scrolling. | E2E |
-| Overlays | Add overlay, rename, show/hide, delete ("Delete overlay?" … "Its items are not deleted…"). A duplicate name: "There is already an overlay named …". In an item: Add to / Take out of / Move to Base. | E2E |
+| Overlays | Add overlay, rename, show/hide, delete (a sheet, not a popup: "Delete overlay?" … "Its items are not deleted…", Cancel beside a red Delete, no ✕; compare with the "Delete overlay sheet" frame). A duplicate name: "There is already an overlay named …". In an item: Add to / Take out of / Move to Base. | E2E |
 | Labels and 3D | LABELS turns names on and off; 3D tilts the map. | E2E |
 | OP | OP → tap or CTR to place, drag to look around, the eye-height slider, Exit. The ME row shows the OP. On iPhone, a two-finger tap doesn't zoom out and snap back. | Hand |
 | Measure | Set start → Set end → tap a point to edit, Set at CTR, Stop measuring. Snaps to units and points. | Hand |
@@ -185,10 +185,10 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Join sheet | Signed in, Join a mission (empty screen, the Joined card, or + Join) opens a sheet with Scan QR code and Enter code, not the camera; each opens in the sheet's place. Signed out it says joining needs an account. | Hand |
 | Code boxes | Enter code and Invite by ID show eight boxes with a dash drawn between the fours (like the email code). Typing fills them left to right in capitals, the next box ringed amber; the dash is never typed. Pasting "k7mq-4xrt" or "K7MQ 4XRT" fills all eight. Backspace clears from the end. iPhone and Android, portrait and landscape: the boxes fit the sheet. | Hand |
 | Type the code | C: Join a mission → Enter code (from the sheet, or the scanner's Enter code) → type A's code in lower case, with or without the dash → Request to join. It closes (with the scanner, from there), "Request sent to <mission>" shows, and the request is under JOINED. A wrong-shaped, wrong or reset code says "Invalid code. Double check the code and try again." | Hand |
-| Cancel asks first | On C, Cancel on the request asks "Cancel request?" with Keep waiting / Cancel request. | E2E + API |
+| Cancel asks first | On C, Cancel on the request opens a sheet (not a popup), "Cancel request?", with Keep waiting beside a red Cancel request and no ✕. Offline, Cancel request says so in the sheet, which stays. | E2E + API |
 | Approve | When A approves, the mission appears on C and the request disappears by itself, without pulling to refresh. | E2E + API |
 | Decline | C's request shows as declined, and Dismiss removes it. | E2E + API |
-| Reset code | A: mission code → Reset → confirm. The new code shows straight away; an open mission code on B switches by itself; scanning or typing the old code says it doesn't work. A request sent before the reset still waits on A's Team, and A can approve it. | Hand |
+| Reset code | A: mission code → Reset code: the sheet turns into "Reset code" with Cancel beside a red Reset (no ✕, no popup); Cancel goes back to the code. Reset → The new code shows straight away; an open mission code on B switches by itself; scanning or typing the old code says it doesn't work. A request sent before the reset still waits on A's Team, and A can approve it. | Hand |
 
 ## Members can add people
 
