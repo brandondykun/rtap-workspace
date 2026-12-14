@@ -373,3 +373,13 @@ Rows marked **NEW WORDING** were the controller's own and have not been reviewed
 ## Confirm sheets
 
 Short sheets list what a choice does as points, not a paragraph; Team's End sharing, Leave and Force remove are sheets too (no centred dialogs). Sheet titles are sentence case, large and bold. A ✕ shows only where no button closes the sheet (the ⋯ rows, the menu, the mission code, Join a mission, and forms whose Cancel the keyboard can cover). Points: each an icon in a small tile and a line with its key words bold (`SheetPoints`). Green tile with a check: what's kept or still works. Red tile and red line: what can't be undone. Offers (sign in, plans) dismiss with `Not now`; confirms with `Cancel`. The choice's button is wider than Cancel, with an icon for what it does (Keep on device: device; Delete: bin; End sharing: stop; Keep a copy: copy) or an arrow when it opens a screen. End sharing: `Your team can look but not change anything.` / `Live locations turn off for everyone.` / ✓ `Everything is kept. Start sharing again to pick up where you left off.` Leave: `You won't see your team's changes any more.` / `Keep a copy to have it on this device, yours to change.` / `Without a copy, it goes from this device.` Join a mission (signed out): `Joining a mission needs an account.` / `No account yet? Create one, free, from Sign in.` / ✓ `Joining is free. The mission's host pays for sharing.`
+
+## Requests waiting (2026-12-14)
+
+| Text | Where |
+| --- | --- |
+| `<n> request` / `<n> requests` (shown uppercase) | Amber tag on a mission card while join requests wait for you to answer; opens Team |
+| `<n> request waiting` / `<n> requests waiting` | Read after Manage team (Team menu button, main menu row) and as the card tag's spoken label |
+| `TEAM, requests waiting` | Spoken for TEAM while its amber dot shows |
+| Team menu header: `TEAM` alone | The member count after the title was removed (owner, 2026-12-14) |
+
