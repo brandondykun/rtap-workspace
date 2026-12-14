@@ -237,7 +237,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Idle end | Dev wrench → Make idle: the card reads "Ended after 24 hours unused…", B's map turns view only at once (through sync). A member's Missions card locks or unlocks within a few seconds of the host's End or Start, without leaving the screen, and with B's phone making no requests for it. | E2E + API |
 | Paused on Missions | While A's mission isn't running, B's card is dimmed and says "Not running: view only". A tap asks: Open (the map, view only), Make a copy, or Cancel. | E2E + API |
 | Edits made while stopped | B in airplane mode; A ends the mission; B edits it; airplane mode off. The edits go into "<name> (copy)" on B's phone only, and a sync problem says "Changed while the mission wasn't running." | Hand |
-| Lapse | End A's subscription in the admin while the mission runs. Within a few seconds B's map turns view only (through sync), and live locations stop within a minute; A's card reads "Stopped: your subscription or Op Pass no longer covers it…". | Hand |
+| Lapse | End A's subscription in the admin while the mission runs. Within a few seconds B's map turns view only (through sync), and live locations stop within a minute; A's Team shows a red card: "Stopped: your subscription or Op Pass has ended. Renew or use another Op Pass, then start sharing again." with See plans only; B reads "Stopped: its host's subscription or Op Pass has ended…". Renew (or hold an unused Op Pass): Start sharing appears beside See plans, the same height. | Hand |
 | Background | Put A in the background for a minute, edit nothing; bring it back. Sync reconnects and anything queued uploads. | Hand |
 
 ## Activity
