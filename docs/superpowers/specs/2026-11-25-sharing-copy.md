@@ -207,7 +207,7 @@ A sheet over the map since 2026-12-14 (was a popup); no ✕ or Cancel, and closi
 | Title | Message | When |
 | --- | --- | --- |
 | `Removed from mission` | `You've been removed from <name>. <next>` | Removed or force removed |
-| `Mission deleted` | `<Name> has been deleted. <next>` | The owner deleted it |
+| `Mission deleted` | `<Name> was deleted by its host. A copy of this mission has been saved to your device. Open your copy to continue working.` (with a copy; without: `<Name> was deleted by its host. Go to Missions to open another mission.`) (**exact**, 2026-12-14) | The host deleted it |
 | ~~`You left this mission`~~ | ~~`You left <name> on another phone. <next>`~~ | Not shown since 2026-11-28: left on the account's other phone, the map goes quietly to the copy (waiting up to 15 s for it to sync), else to Missions |
 | `Mission no longer available` | `<Name> is no longer on this phone. <next>` | Reason not known |
 

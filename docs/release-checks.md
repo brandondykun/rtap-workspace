@@ -214,7 +214,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Gone while open | B has the map open when A removes B (or deletes the mission): a sheet over the map (not a popup), "Removed from mission" / "Mission deleted", never saying who. With a copy: Go to Missions beside amber Open my copy, which opens the copy; without: Go to Missions alone. No ✕; swiping it down isn't possible on iOS, and the back button goes to Missions. The notice doesn't show again on Missions. | Hand |
+| Gone while open | B has the map open when A removes B (or deletes the mission): a sheet over the map (not a popup), "Removed from mission" / "Mission deleted", never naming who (a deletion says "was deleted by its host", and with a copy "A copy of this mission has been saved to your device. Open your copy to continue working."). With a copy: Go to Missions beside amber Open my copy, which opens the copy; without: Go to Missions alone. No ✕; swiping it down isn't possible on iOS, and the back button goes to Missions. The notice doesn't show again on Missions. | Hand |
 | Leave on one phone | B leaves keeping a copy. B2 shows no notice. If B2 had the map open, it switches to the copy with no popup (without a copy: back to Missions). One copy, not two. | Hand |
 | Queued edits on the other phone | B2 in airplane mode edits the mission; B leaves keeping a copy; B2 back online. B2's edits land in its copy. | Hand |
 
