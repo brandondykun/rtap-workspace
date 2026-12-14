@@ -381,5 +381,6 @@ Short sheets list what a choice does as points, not a paragraph; Team's End shar
 | `<n> request` / `<n> requests` (shown uppercase) | Amber tag on a mission card while join requests wait for you to answer; opens Team |
 | `<n> request waiting` / `<n> requests waiting` | Read after Manage team (Team menu button, main menu row) and as the card tag's spoken label |
 | `TEAM, requests waiting` | Spoken for TEAM while its amber dot shows |
+| `REQUESTS` + amber count circle | Team screen's Requests heading (was `REQUESTS · <n>`), the same circle as on the Team menu's Manage team; read `Requests, <n> requests waiting` |
 | Team menu header: `TEAM` alone | The member count after the title was removed (owner, 2026-12-14) |
 
