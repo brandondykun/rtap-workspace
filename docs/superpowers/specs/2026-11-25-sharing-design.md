@@ -95,12 +95,12 @@ How the phone learns who is in a mission and what its own role and state are:
 - **C. Sync invites and requests too.** Rejected: someone without a subscription must see an invite before deciding to
   subscribe, and sync runs only for subscribers.
 
-**Freshness today (a stopgap, to replace):** invites and the user's own requests are fetched at launch, on foreground,
-when Missions opens, every 15 s while Missions is on screen, and on pull-down; Team asks for its requests and pending
-invites every 15 s while open (pull-to-refresh on Android only: in the iOS modal card it stopped the screen taking
-taps). **Future:** move these to a push, a websocket (works without a subscription, so it reaches invitees and
-requesters) or sync for those it can reach, and drop the polling. The badge on the map's Back to missions row then
-stays current too; today it updates on foreground and when Missions is opened.
+**Freshness (since 2026-12-14, replacing the 15 s polling):** the server stamps a synced inbox row for everyone whose
+invites or requests a change touches (the invitee or requester, and the mission's approvers); the app fetches the
+lists when its stamp moves, so they update within a second or two wherever the user is (the map's Back to missions
+badge too). They are also fetched at launch, on foreground, when Missions opens, when Team opens for an approver, and on
+pull-down (Team's pull-to-refresh: Android only, since in the iOS modal card it stopped the screen taking taps). See
+`2026-12-14-invites-sync-nudge-design.md`.
 
 ## Before sharing: the two parked sync bugs
 
@@ -258,7 +258,7 @@ Opened from the mission's menu ("Team"), in the existing side-panel style, follo
 ```
 
 - Members come from the synced table; requests and pending invites are fetched when the panel opens and refreshed
-  while it is open (every 15 s) and on pull-to-refresh (Android only; see Freshness today).
+  when it opens, whenever the inbox stamp moves, and on pull-to-refresh (Android only; see Freshness).
 - Missions that aren't shared yet show the panel too (the owner is the only member), so sharing starts here. A mission
   in a file that doesn't sync shows why (signed out / no subscription) and how to fix it, instead of the controls.
 - Force remove and Reset code ask for confirmation, saying what happens ("deletes it from their phone" / "the old code
