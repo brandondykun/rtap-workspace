@@ -434,8 +434,8 @@
  },
  "lastChange": {
   "by": "Brandon Dykun",
-  "at": "2026-12-14T20:50:42Z",
+  "at": "2026-12-14T20:55:19Z",
   "via": "Claude Code \u00b7 map@6ee73e2",
-  "note": "MissionCard: the last-opened mission keeps only its LAST tag; same border, fill and muted \u22ef as every other card"
+  "note": "Join requests: MissionCard requests pill, new RequestCard (waiting / declined) and CountCircle cards, TEAM dot on the Toolbar, Manage team (with its count) on MenuHeader, LinkGroup and the \u22ef sheet; Team header loses its member count"
  }
 }

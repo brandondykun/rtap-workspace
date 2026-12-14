@@ -135,3 +135,5 @@ x
 navigation
 pause-circle-outline
 content-save-outline
+account-clock
+close-circle-outline

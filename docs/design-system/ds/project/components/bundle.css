@@ -399,6 +399,23 @@
 .rt-sechead__row { min-height: 32px; display: flex; align-items: center; gap: var(--space-2); color: var(--text-muted); }
 .rt-sechead__title { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--text); }
 .rt-mcard { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3); border-radius: var(--radius-2xl); border: 1px solid var(--border-subtle); background: var(--surface); }
+.rt-mcard__thumbwrap { position: relative; flex: none; }
+.rt-reqpill { position: absolute; right: -9px; top: -9px; height: 30px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 3px; padding: 0 7px; border-radius: 9999px; border: 3px solid var(--surface-sunken); background: var(--accent); color: var(--on-accent); font-family: var(--font-mono); font-weight: 700; font-size: 13px; }
+.rt-reqcard { position: relative; display: flex; align-items: center; gap: var(--space-4); padding: 14px var(--space-4); border-radius: var(--radius-2xl); background: var(--accent-wash); }
+.rt-reqcard__edge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rt-reqcard__edge rect { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 2; }
+.rt-reqcard__tile { flex: none; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: var(--accent-selected-tag); color: var(--accent); }
+.rt-reqcard__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rt-reqcard__name { font-size: 18px; line-height: 28px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-reqcard__line { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--accent); }
+.rt-reqcard__btn { flex: none; height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface-raised); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; }
+.rt-reqcard--declined { background: rgba(28, 25, 23, 0.6); }
+.rt-reqcard--declined .rt-reqcard__edge rect { stroke: var(--border); }
+.rt-reqcard--declined .rt-reqcard__tile { background: var(--surface-raised); color: var(--danger); }
+.rt-reqcard--declined .rt-reqcard__line { color: var(--text-muted); }
+.rt-countc { box-sizing: border-box; height: 20px; min-width: 20px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid var(--surface); background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; line-height: 1; }
+.rt-hbtn__count { position: absolute; right: -8px; top: -8px; display: inline-flex; }
+.rt-link__count { flex: none; box-sizing: border-box; height: 24px; min-width: 24px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; }
 .rt-mcard__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
 .rt-mcard__name { font-size: 18px; line-height: 28px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rt-mcard__line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; line-height: 20px; color: var(--text-muted); }

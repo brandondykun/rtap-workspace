@@ -1,0 +1,24 @@
+<!-- @dsCard group="Missions" height=280 -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<style>
+html, body { margin: 0; background: var(--surface); }
+.stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.cap { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.rowx { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="rt stage" style="background:var(--surface-sunken);min-height:100vh;box-sizing:border-box">
+<div class="cap">waiting for approval</div><div class="rt-reqcard"><svg class="rt-reqcard__edge" aria-hidden="true"><rect x="1" y="1" rx="15" ry="15" style="width:calc(100% - 2px);height:calc(100% - 2px)"/></svg><span class="rt-reqcard__tile"><svg class="rt-icon " width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z"/></svg></span><div class="rt-reqcard__text"><div class="rt-reqcard__name">Op Ridgeline</div><div class="rt-reqcard__line">Waiting for approval</div></div><button class="rt-reqcard__btn">Cancel</button></div>
+<div class="cap">declined</div><div class="rt-reqcard rt-reqcard--declined"><svg class="rt-reqcard__edge" aria-hidden="true"><rect x="1" y="1" rx="15" ry="15" style="width:calc(100% - 2px);height:calc(100% - 2px)"/></svg><span class="rt-reqcard__tile"><svg class="rt-icon " width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2C6.47,2 2,6.47 2,12C2,17.53 6.47,22 12,22C17.53,22 22,17.53 22,12C22,6.47 17.53,2 12,2M14.59,8L12,10.59L9.41,8L8,9.41L10.59,12L8,14.59L9.41,16L12,13.41L14.59,16L16,14.59L13.41,12L16,9.41L14.59,8Z"/></svg></span><div class="rt-reqcard__text"><div class="rt-reqcard__name">Range day 4</div><div class="rt-reqcard__line">Declined</div></div><button class="rt-reqcard__btn">Dismiss</button></div>
+</div>
+<script>/* static rendition: no behaviour */</script>
+</body>
+</html>

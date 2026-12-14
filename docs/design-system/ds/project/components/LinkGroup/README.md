@@ -7,5 +7,6 @@ Rows of links in one bordered group, split by hairlines: an icon in a tile, a ti
 - The title is `title-lg`, the subtitle one line of `caption` in `text-muted`, and the chevron `text-muted`.
 - `tone: danger` (Delete, Leave): the icon and title in `danger`.
 - `compact`: 44 pt tiles, a 20 pt icon, a `body`-size bold title and 14 pt vertical padding, for a sheet with more under the rows.
+- `count`: an amber number just before the chevron (24 pt circle, `accent` with `on-accent` bold 14), read after the title. Manage team uses it for join requests waiting ("Manage team, 2 requests waiting").
 
 Source: `map/src/components/menu/LinkGroup.tsx`.

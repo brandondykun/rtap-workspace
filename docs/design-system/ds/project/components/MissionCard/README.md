@@ -3,6 +3,7 @@
 One mission in the Missions list. Tap opens it; ⋯ or a long press opens its ⋯ sheet.
 
 - **Card**: 16 pt corners, 12 pt padding and a 16 pt gap, `surface` with a `border-subtle` edge. The last-opened mission looks the same except for a LAST tag after its name (`accent` dot and text on `accent-selected-tag`).
+- **Requests waiting** (missions you can approve requests for: you host, or members can add people): an `accent` pill on the thumbnail's top right corner, 9 pt out past it. 30 pt tall, fully round, a 3 pt `surface-sunken` ring so it reads cut out of the card, 7 pt sides: a 14 pt `account-clock` and the count in mono bold 13, both `on-accent`. Read as "2 requests waiting"; tapping it opens Team (the rest of the card still opens the map).
 - **Thumbnail**: a 62 pt snapshot of the mission's map (12 pt corners). With no snapshot yet: a dashed `border` on `surface-input` with a muted `map-outline`. (Previews use a stand-in map.)
 - **Text**, 4 pt apart:
   - name in `title-lg` on one line

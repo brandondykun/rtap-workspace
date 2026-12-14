@@ -236,9 +236,15 @@ def _bar(icons_only):
             + tool('vector-polyline', 'LINE') + tool('pentagon-outline', 'POLYGON') + tool('ruler', 'MEASURE', True) + tool('target', 'PLOT')
             + '</div></div>')
 
+
+def _cc(n):
+    """CountCircle: join requests waiting (Manage team button, Requests heading)."""
+    return f'<span class="rt-countc">{n}</span>'
+
 comp('Toolbar', 'Map', 260, f'''<div class="rt stage rt-map" style="padding:16px">
 {cap('with text (default)')}{_bar(False)}
 {cap('icons only (Show toolbar text off)')}{_bar(True)}
+{cap('TEAM on a shared mission, join requests waiting')}<div class="rowx"><div class="rt-toolbar" style="padding:4px"><div class="rt-toolbar__tools" style="margin:0"><button class="rt-tool" aria-label="TEAM, requests waiting"><span class="rt-baricon__glyph">{ic('account-group-outline',18,'rt-halo')}<span class="rt-tool__dot"></span></span><span class="rt-tool__label rt-halo">TEAM</span></button></div></div></div>
 {cap('map buttons')}<div class="rowx"><button class="rt-mapbtn" aria-label="Compass">{ic('compass-outline',20,'rt-halo')}</button><button class="rt-mapbtn rt-mapbtn--active" aria-label="Follow me">{ic('crosshairs-gps',20)}</button></div>
 </div>''', '''
 # Toolbar and map buttons
@@ -251,9 +257,10 @@ The bar of tools at the top of the map, and the single map buttons (compass, fol
 - A tool: at least 48 pt wide with 8 pt sides and 12 pt corners. An 18 pt icon sits over an UPPERCASE 9 pt semibold label (LAYERS, POINT, MEASURE), or a 22 pt icon alone when toolbar text is off. Both are `text` with the soft glass halo.
 - Active tool: `accent` icon and label on an `accent-selected` fill.
 - A dot at a fixed icon's top right flags news: `accent` for waiting, `danger` for needs fixing, `unseen` for new changes. Each dot is 10 pt with a `surface` edge.
+- TEAM (shared missions only, after LAYERS) gets the same `accent` dot on its icon while join requests wait for this user to answer; it's read as "TEAM, requests waiting". The Team menu's Manage team button shows how many.
 - Map button: 40 × 40 pt (`control-height`), `surface-glass`, 16 pt corners.
 
-Source: `map/src/features/toolbar/Toolbar.tsx`, `ToolButton.tsx`, `map/src/features/map/layout.ts` (TOOL_INSET, TOOLBAR_HEIGHT), `map/src/features/map/controls/MapButton.tsx`.
+Source: `map/src/features/toolbar/Toolbar.tsx`, `ToolButton.tsx` (`dot`), `map/src/features/map/layout.ts` (TOOL_INSET, TOOLBAR_HEIGHT), `map/src/features/map/controls/MapButton.tsx`.
 ''')
 
 # ---------------------------------------------------------------- Menus
@@ -261,7 +268,7 @@ comp('MenuHeader', 'Menus', 190, f'''<div class="rt stage" style="padding:0">
 <div class="rt-panel"><button class="rt-panel__rail" aria-label="Hide menu">{ic('chevron-down',16)}</button>
 <div class="rt-header"><div class="rt-header__side"><button class="rt-hbtn">Cancel</button></div><div class="rt-header__title">New point</div><div class="rt-header__side rt-header__side--end"><button class="rt-hbtn rt-hbtn--primary">{ic('check',18)}Save</button></div></div>
 <div style="height:1px;background:var(--border-subtle)"></div>
-<div class="rt-header"><div class="rt-header__side"><button class="rt-hbtn" style="padding:0 16px 0 8px;gap:0">{ic('chevron-left',18)}Back</button></div><div class="rt-header__title">Team<span class="rt-header__count"> 5</span></div><div class="rt-header__side rt-header__side--end"><button class="rt-hbtn rt-hbtn--icon rt-hbtn--active" aria-label="Search">{ic('magnify',20)}</button><button class="rt-hbtn rt-hbtn--icon" aria-label="Manage team">{ic('account-cog-outline',20)}</button></div></div>
+<div class="rt-header"><div class="rt-header__side"><button class="rt-hbtn" style="padding:0 16px 0 8px;gap:0">{ic('chevron-left',18)}Back</button></div><div class="rt-header__title">Team</div><div class="rt-header__side rt-header__side--end"><button class="rt-hbtn rt-hbtn--icon rt-hbtn--active" aria-label="Search">{ic('magnify',20)}</button><button class="rt-hbtn rt-hbtn--icon" style="position:relative" aria-label="Manage team, 2 requests waiting">{ic('account-cog-outline',20)}<span class="rt-hbtn__count">{_cc(2)}</span></button></div></div>
 <div style="height:1px;background:var(--border-subtle)"></div>
 <div class="rt-header"><div class="rt-header__side"><button class="rt-hbtn">Close</button></div><div class="rt-header__title">Menu</div><div class="rt-header__side rt-header__side--end"><span class="rt-header__badge">RTAP</span></div></div>
 </div></div>''', '''
@@ -271,11 +278,12 @@ The header of every map menu (the Panel): an outlined leading action (Cancel, Cl
 
 - Row padding is 8 × 16 pt. Each side is at least 80 pt, so the title stays centred.
 - Every header button is 32 pt tall (`header-button-height`) with 12 pt corners. Leading: `surface-raised` with a `border` edge, `button` type. Trailing primary: an `accent` fill with `on-accent` bold text.
-- Title: `header-title` type (16 bold, UPPERCASE, 1 pt tracking). An optional count follows in `text-muted` ("Team 5").
+- Title: `header-title` type (16 bold, UPPERCASE, 1 pt tracking), alone (Team has no member count).
 - Instead of a primary: an outlined icon button for a tool (on: `accent` icon on `accent-selected`), a status box, or an amber badge (RTAP on the main menu).
+- An icon button can carry a CountCircle at its top right, 8 pt out past the corner: Team's Manage team shows how many join requests wait ("Manage team, 2 requests waiting").
 - A hairline (`border-subtle`) shows under it once the content scrolls.
 
-Source: `map/src/components/menu/MenuHeader.tsx`, `map/src/components/menu/Panel.tsx`.
+Source: `map/src/components/menu/MenuHeader.tsx`, `map/src/components/menu/Panel.tsx`, `map/src/components/ui/CountCircle.tsx`.
 ''')
 
 comp('MenuGroup', 'Menus', 380, f'''<div class="rt stage" style="padding:16px 0">
@@ -341,7 +349,7 @@ Source: `map/src/components/menu/MenuListItem.tsx`, `MenuCountButton.tsx`.
 
 comp('LinkGroup', 'Menus', 270, f'''<div class="rt stage">
 <div class="rt-links">
-<button class="rt-link"><span class="rt-link__tile">{ic('account-group-outline',22)}</span><span class="rt-link__text"><div class="rt-link__title">Team</div><div class="rt-link__subtitle">Members, invites and code</div></span>{ic('chevron-right',20)}</button>
+<button class="rt-link" aria-label="Manage team, 2 requests waiting"><span class="rt-link__tile">{ic('account-cog-outline',22)}</span><span class="rt-link__text"><div class="rt-link__title">Manage team</div><div class="rt-link__subtitle">Members, invites and code</div></span><span class="rt-link__count">2</span>{ic('chevron-right',20)}</button>
 <button class="rt-link"><span class="rt-link__tile">{ic('pencil-outline',22)}</span><span class="rt-link__text"><div class="rt-link__title">Rename</div><div class="rt-link__subtitle">Give it a new name</div></span>{ic('chevron-right',20)}</button>
 <button class="rt-link rt-link--danger"><span class="rt-link__tile">{ic('logout',22)}</span><span class="rt-link__text"><div class="rt-link__title">Leave</div><div class="rt-link__subtitle">Asks first; you can keep a copy</div></span>{ic('chevron-right',20)}</button>
 </div></div>''', '''
@@ -354,6 +362,7 @@ Rows of links in one bordered group, split by hairlines: an icon in a tile, a ti
 - The title is `title-lg`, the subtitle one line of `caption` in `text-muted`, and the chevron `text-muted`.
 - `tone: danger` (Delete, Leave): the icon and title in `danger`.
 - `compact`: 44 pt tiles, a 20 pt icon, a `body`-size bold title and 14 pt vertical padding, for a sheet with more under the rows.
+- `count`: an amber number just before the chevron (24 pt circle, `accent` with `on-accent` bold 14), read after the title. Manage team uses it for join requests waiting ("Manage team, 2 requests waiting").
 
 Source: `map/src/components/menu/LinkGroup.tsx`.
 ''')
@@ -531,8 +540,8 @@ _layers_header = f'''<div class="rt-header"><div class="rt-header__side"><button
 
 _menu_body = f'''<div style="padding:12px 16px 0"><div class="rt-links">
 <button class="rt-link"><span class="rt-link__tile">{ic('map-outline',22)}</span><span class="rt-link__text"><div class="rt-link__title">Missions</div><div class="rt-link__subtitle">Op Northwind · shared</div></span>{ic('chevron-right',20)}</button>
-<button class="rt-link"><span class="rt-link__tile">{ic('account-group-outline',22)}</span><span class="rt-link__text"><div class="rt-link__title">Team</div><div class="rt-link__subtitle">Members, invites and code</div></span>{ic('chevron-right',20)}</button>
-<button class="rt-link"><span class="rt-link__tile">{ic('cog-outline',22)}</span><span class="rt-link__text"><div class="rt-link__title">Settings</div><div class="rt-link__subtitle">Grid, units, map and display</div></span>{ic('chevron-right',20)}</button>
+<button class="rt-link" aria-label="Manage team, 2 requests waiting"><span class="rt-link__tile">{ic('account-cog-outline',22)}</span><span class="rt-link__text"><div class="rt-link__title">Manage team</div><div class="rt-link__subtitle">4 members</div></span><span class="rt-link__count">2</span>{ic('chevron-right',20)}</button>
+<button class="rt-link"><span class="rt-link__tile">{ic('cog-outline',22)}</span><span class="rt-link__text"><div class="rt-link__title">Settings</div><div class="rt-link__subtitle">Grid format, units, display</div></span>{ic('chevron-right',20)}</button>
 </div></div>'''
 
 _portrait = f'''<div class="phone rt-map" style="width:390px;height:844px">
@@ -981,7 +990,7 @@ _live = '<span class="rt-tagx rt-tagx--live"><span class="rt-tagx__dot"></span>L
 _actions = f'''<div class="rt-sheet__title-row"><div class="rt-msheet-head">{_thumb()}<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div class="rt-msheet-head__name">Op Northwind</div><div class="rt-msheet-head__meta">{_live}<span>You host · <b class="rt-mono" style="color:var(--text)">4/9</b></span></div></div></div><button class="rt-close" aria-label="Close">{ic('close',22)}</button></div>
 <div class="rt-codecard"><div style="flex:1"><div class="rt-codecard__label">Mission code</div><div class="rt-codecard__code">K7MQ-4XRT</div></div><button class="rt-sqbtn" aria-label="Copy">{ic('content-copy',20)}</button><button class="rt-sqbtn" aria-label="Share">{ic('share-variant-outline',20)}</button></div>
 <div class="rt-links rt-links--compact">
-<button class="rt-link"><span class="rt-link__tile">{ic('account-group-outline',20)}</span><span class="rt-link__text"><div class="rt-link__title">Team</div><div class="rt-link__subtitle">Members, invites and code</div></span>{ic('chevron-right',20)}</button>
+<button class="rt-link" aria-label="Manage team, 2 requests waiting"><span class="rt-link__tile">{ic('account-cog-outline',20)}</span><span class="rt-link__text"><div class="rt-link__title">Manage team</div><div class="rt-link__subtitle">Members, invites and code</div></span><span class="rt-link__count">2</span>{ic('chevron-right',20)}</button>
 <button class="rt-link"><span class="rt-link__tile">{ic('pencil-outline',20)}</span><span class="rt-link__text"><div class="rt-link__title">Rename</div><div class="rt-link__subtitle">Give it a new name</div></span>{ic('chevron-right',20)}</button>
 <button class="rt-link rt-link--danger"><span class="rt-link__tile">{ic('trash-can-outline',20)}</span><span class="rt-link__text"><div class="rt-link__title">Delete</div><div class="rt-link__subtitle">Delete this mission</div></span>{ic('chevron-right',20)}</button>
 </div>
@@ -1005,7 +1014,7 @@ A sheet of actions on one thing, as rows of a LinkGroup. A mission's ⋯ sheet (
 
 - **Header** in place of the title: a 56 pt mission thumbnail (12 pt corners), the name in `sheet-title` on one line, and under it the run tag (LIVE, STOPPED…) with "You host · " or "Host {callsign} · " in `text-body` and the member count in mono bold ("4/9", `accent` when full). A personal mission says "Only on this device" or "Synced to the cloud" in `text-muted`. A ✕ sits beside it.
 - **Mission code card** (shared missions): `surface-sunken` with a `border` edge, 16 pt corners and 16 pt padding. MISSION CODE in mono bold 11 with 3 pt tracking, `text-muted`, over the code in mono bold 24, then 44 pt Copy and Share buttons (Copy turns into a green check).
-- **Rows** (compact LinkGroup), in order, as they apply: Sync to cloud ("Back it up and use it on other devices"), Keep on this device only ("Stop syncing it"), Team ("Members, invites and code"), Rename ("Give it a new name"), then Delete ("Delete this mission") or Leave ("Asks first; you can keep a copy") in `danger`.
+- **Rows** (compact LinkGroup), in order, as they apply: Sync to cloud ("Back it up and use it on other devices"), Keep on this device only ("Stop syncing it"), Manage team (`account-cog-outline`, "Members, invites and code", with the count of join requests waiting when there are any), Rename ("Give it a new name"), then Delete ("Delete this mission") or Leave ("Asks first; you can keep a copy") in `danger`.
 - **Share button**: 56 pt with 12 pt corners. Start sharing is `accent` with a dark disc holding play; End sharing is `danger-strong` with stop. Under it, a centred `caption`: "Your team sees this map live once you start.", or while live a green dot and **Live** for 1 h 12 m · your team sees updates as they happen.
 - If sharing has run out, a warning card (`surface` with a `border` edge, `cloud-alert-outline` in `accent`, "See plans" in bold `accent`) sits above the rows.
 - **Steps stay in the sheet**: Rename swaps the rows for a name field and SheetButtons ("Save"); a confirm swaps them for SheetConfirm with a plain title, and the ✕ goes.
@@ -1073,8 +1082,11 @@ Source: `map/src/features/sharing/JoinChoiceSheet.tsx`, `sharing/CoverSheet.tsx`
 def _counts(u, p, l, g):
     return (f'<div class="rt-mcard__counts"><span>{ic("rhombus-outline",16,"rt-v-friendly")}{u}</span><span style="color:var(--text)"><span style="color:var(--accent);display:inline-flex">{ic("map-marker-outline",16)}</span>{p}</span>'
             f'<span><span style="color:var(--text-muted);display:inline-flex">{ic("vector-polyline",16)}</span>{l}</span><span><span style="color:var(--hostile);display:inline-flex">{ic("pentagon-outline",16)}</span>{g}</span></div>')
-def _card(name, last=False, host=None, status='', counts='', thumb=True, tag=''):
+def _card(name, last=False, host=None, status='', counts='', thumb=True, tag='', waiting=0):
     th = _thumb('rt-thumb--card') if thumb else f'<div class="rt-thumb rt-thumb--card rt-thumb--empty">{ic("map-outline",24)}</div>'
+    if waiting:
+        word = 'request' if waiting == 1 else 'requests'
+        th = f'<div class="rt-mcard__thumbwrap">{th}<button class="rt-reqpill" aria-label="{waiting} {word} waiting">{ic("account-clock",14)}{waiting}</button></div>'
     lt = '<span class="rt-tagx rt-tagx--last"><span class="rt-tagx__dot" style="background:var(--accent)"></span>LAST</span>' if last else ''
     if host:
         k = host.index('</svg>') + 6
@@ -1088,12 +1100,23 @@ _synced = f'<span class="rt-tagx">{ic("cloud-check-outline",12)}SYNCED</span>'
 _notstarted = '<span class="rt-tagx"><span class="rt-tagx__dot rt-tagx__dot--hollow"></span>NOT STARTED</span>'
 _stopped = f'<span class="rt-tagx rt-tagx--stopped">{ic("pause",12)}STOPPED</span>'
 _ended = '<span class="rt-tagx"><span class="rt-tagx__square"></span>ENDED</span>'
-_c1 = _card('Op Northwind', True, f'{ic("access-point",16)}You host · <b class="rt-mono" style="color:var(--text)">4/9</b> members', '7 h ago', _counts(6, 14, 3, 2), tag=_live)
+
+def _reqcard(name, declined=False):
+    """RequestCard: the user's own request to join, under JOINED on Missions."""
+    cls = ' rt-reqcard--declined' if declined else ''
+    icon = ic('close-circle-outline', 28) if declined else ic('clock-outline', 28)
+    line = 'Declined' if declined else 'Waiting for approval'
+    act = 'Dismiss' if declined else 'Cancel'
+    return (f'<div class="rt-reqcard{cls}"><svg class="rt-reqcard__edge" aria-hidden="true"><rect x="1" y="1" rx="15" ry="15" style="width:calc(100% - 2px);height:calc(100% - 2px)"/></svg>'
+            f'<span class="rt-reqcard__tile">{icon}</span><div class="rt-reqcard__text"><div class="rt-reqcard__name">{name}</div><div class="rt-reqcard__line">{line}</div></div>'
+            f'<button class="rt-reqcard__btn">{act}</button></div>')
+
+_c1 = _card('Op Northwind', True, f'{ic("access-point",16)}You host · <b class="rt-mono" style="color:var(--text)">4/9</b> members', '7 h ago', _counts(6, 14, 3, 2), tag=_live, waiting=2)
 _c2 = _card('Range day 3', False, f'{ic("account-multiple-outline",16)}Host <b class="rt-mono" style="color:var(--text)">VIPER 6</b> · <b class="rt-mono" style="color:var(--text)">6/9</b> members', 'By itself · 2 d ago', _counts(2, 5, 1, 0), tag=_stopped)
 _c3 = _card('Land nav practice', False, None, 'Opened 3 d ago', _counts(0, 8, 2, 0), tag=_ondev)
 _c4 = _card('Recon plan', False, None, 'Never opened', '<div class="rt-mcard__line">Empty — nothing plotted yet</div>', thumb=False, tag=_synced)
 comp('MissionCard', 'Missions', 560, f'''<div class="rt stage" style="background:var(--surface-sunken);min-height:100vh;box-sizing:border-box">
-{cap('last opened · hosting, live')}{_c1}
+{cap('last opened · hosting, live · 2 requests waiting')}{_c1}
 {cap('joined · stopped')}{_c2}
 {cap('personal · on device')}{_c3}
 {cap('personal · synced · no snapshot yet')}{_c4}
@@ -1104,6 +1127,7 @@ comp('MissionCard', 'Missions', 560, f'''<div class="rt stage" style="background
 One mission in the Missions list. Tap opens it; ⋯ or a long press opens its ⋯ sheet.
 
 - **Card**: 16 pt corners, 12 pt padding and a 16 pt gap, `surface` with a `border-subtle` edge. The last-opened mission looks the same except for a LAST tag after its name (`accent` dot and text on `accent-selected-tag`).
+- **Requests waiting** (missions you can approve requests for: you host, or members can add people): an `accent` pill on the thumbnail's top right corner, 9 pt out past it. 30 pt tall, fully round, a 3 pt `surface-sunken` ring so it reads cut out of the card, 7 pt sides: a 14 pt `account-clock` and the count in mono bold 13, both `on-accent`. Read as "2 requests waiting"; tapping it opens Team (the rest of the card still opens the map).
 - **Thumbnail**: a 62 pt snapshot of the mission's map (12 pt corners). With no snapshot yet: a dashed `border` on `surface-input` with a muted `map-outline`. (Previews use a stand-in map.)
 - **Text**, 4 pt apart:
   - name in `title-lg` on one line
@@ -1146,6 +1170,40 @@ ACCT = {
 }
 def _acct_frame(k):
     return f'<div class="rt rt-page" style="width:390px;background:var(--surface-sunken);border-radius:20px;padding:16px;box-sizing:border-box">{ACCT[k]}</div>'
+comp('RequestCard', 'Missions', 300, f'''<div class="rt stage" style="background:var(--surface-sunken);min-height:100vh;box-sizing:border-box">
+{cap('waiting for approval')}{_reqcard('Op Ridgeline')}
+{cap('declined')}{_reqcard('Range day 4', True)}
+</div>''', '''
+# RequestCard
+
+The user's own request to join a mission, at the end of JOINED on Missions (where the mission lands once approved): a mission card still to come.
+
+- **Shape**: the mission card's 16 pt corners, 16 × 14 pt padding and a 16 pt gap. The edge is a 2 pt dashed line with short dashes (4 on, 2 off), the same thickness on every side.
+- **Waiting**: an `accent` dashed edge on `accent-wash`. A 52 pt tile (14 pt corners) on `accent-selected-tag` holds a 28 pt `accent` `clock-outline`. The mission's name in `title-lg` on one line, then "Waiting for approval" in 14 semibold `accent`. Cancel asks first (a sheet), then withdraws the request.
+- **Declined**: the same shape, plain: a `border` dashed edge on 60% `surface`, a `surface-raised` tile with a `danger` `close-circle-outline`, "Declined" in `text-muted`, and Dismiss (no question) to clear it.
+- **Button**: 44 pt tall, 8 pt corners, `surface-raised` with a `border` edge, 16 pt sides, 14 semibold `text`.
+- Cards in the list are 10 pt apart.
+
+Source: `map/src/features/sharing/MyRequests.tsx`, `map/src/components/ui/DashedOutline.tsx`.
+''')
+
+comp('CountCircle', 'Feedback', 230, f'''<div class="rt stage" style="background:var(--surface-sunken)">
+{cap('the circle')}<div class="rowx" style="gap:12px">{_cc(1)}{_cc(2)}{_cc(12)}</div>
+{cap("Manage team · the Requests heading")}<div style="display:flex;align-items:center;gap:8px" aria-label="Requests, 2 requests waiting"><span class="rt-sechead__title" style="color:var(--text-muted)">REQUESTS</span>{_cc(2)}</div>
+{cap("Team menu header · Manage team")}<div class="rowx"><button class="rt-hbtn rt-hbtn--icon" style="position:relative" aria-label="Manage team, 2 requests waiting">{ic('account-cog-outline',20)}<span class="rt-hbtn__count">{_cc(2)}</span></button></div>
+</div>''', '''
+# CountCircle
+
+How many join requests wait for this user to answer, as an amber circle. The same circle sits on the Team menu's Manage team button and beside the Requests heading on Manage team, so the eye follows it from one to the other.
+
+- 20 pt tall and at least 20 pt wide, fully round, 4 pt sides: `accent` with a 1 pt `surface` edge, the number in 12 bold `on-accent`.
+- It never speaks alone: its holder is read with it ("Manage team, 2 requests waiting"; "Requests, 2 requests waiting").
+- On a header icon button it sits 8 pt out past the top right corner. On the Requests heading (mono bold 11, 3 pt tracking, `text-muted`) it follows 8 pt after the word, in place of the " · 2" other headings use.
+- Elsewhere the same news shows as: a 10 pt `accent` dot on the toolbar's TEAM (Toolbar), a 24 pt count before the chevron on Manage team rows (LinkGroup), and a pill on a mission card's thumbnail (MissionCard).
+
+Source: `map/src/components/ui/CountCircle.tsx`, `map/src/features/sharing/ui/team-parts.tsx` (`TeamSection`), `map/src/components/menu/MenuHeader.tsx`.
+''')
+
 comp('MissionsAccount', 'Missions', 600, f'''<div class="rt stage" style="display:grid;grid-template-columns:repeat(2,390px);gap:24px">
 <div>{cap('signed in · details open')}{_acct_frame('in-open')}</div>
 <div>{cap('signed in · folded: the callsign chip')}{_acct_frame('in-folded')}</div>
@@ -1180,6 +1238,7 @@ _screen = f'''<div class="rt rt-page" style="width:390px;height:844px;background
 {_c1}
 <div class="rt-sechead"><div class="rt-sechead__row">{ic('account-multiple-outline',16)}<span class="rt-sechead__title" style="flex:1">JOINED  ·  1</span><button class="rt-btn rt-btn--compact" style="min-height:32px;padding:0 10px;font-weight:700">{ic('plus',16)}Join</button></div><div class="rt-caption" style="text-align:left">Hosted by someone else. You see what they share.</div></div>
 {_c2}
+{_reqcard('Op Ridgeline')}
 </div></div>'''
 _empty = f'''<div class="rt rt-page" style="width:390px;height:844px;background:var(--surface-sunken);border-radius:28px;flex:none">
 <img class="rt-page__art" src="/_blob/728c646decb11556acf1337e7f102901" alt="" width="390" height="844">
