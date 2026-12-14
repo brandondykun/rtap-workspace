@@ -200,9 +200,9 @@ Opened from the Edit button on the Name and rank row of Account's details card, 
 
 A departure from before this account's file was first checked on the phone gets no notice: that phone never had the mission (new 2026-11-28). Dismissing is per phone.
 
-## Map popup when the open mission goes (never says who)
+## Map sheet when the open mission goes (never says who)
 
-`<next>` is `Your copy is kept on this phone: open it to keep working, or go to Missions.` with a copy, else `Go to Missions to open another mission.` Buttons: **Open my copy** (only with a copy) and **Go to Missions**.
+A sheet over the map since 2026-12-14 (was a popup); no ✕ or Cancel, and closing it any other way goes to Missions. `<next>` is `Your copy is kept on this device: open it to keep working, or go to Missions.` with a copy, else `Go to Missions to open another mission.` Buttons: **Go to Missions** (plain) beside **Open my copy** (amber), only with a copy; without one, Go to Missions alone (amber).
 
 | Title | Message | When |
 | --- | --- | --- |

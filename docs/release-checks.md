@@ -58,7 +58,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Signed out elsewhere | Sign the account out from another phone (change password there). This phone shows "Your sign-in ended. Sign in again to use your account." on the map, or "You're signed out." on Account. | E2E + API |
 | Delete account | DELETE ACCOUNT shows the 30-day timeline, asks for the password, and "Keep my account" backs out. Deleting shows "Account deleted. Sign in within 30 days to restore it." Maps stay on the phone. | E2E + API |
 | Restore | Signing in to a deleted account within 30 days asks "Restore account?" with the date it was requested. Restore account brings everything back; Sign out leaves it deleted. | E2E + API |
-| First sign-in with missions on the phone | Asks "Add this device's missions to your account?". Add and sign in keeps them under the account; Cancel leaves you signed out. | E2E + API |
+| First sign-in with missions on the phone | Asks in a sheet (not a popup) "Add this device's missions to your account?", naming how many and the email, with Cancel beside amber Add and sign in and no ✕. Add and sign in keeps them under the account; Cancel, a swipe down or the back button leaves you signed out on the sign-in screen. Same from Forgot password and Restore. | E2E + API |
 | A second account on the phone | Signing in as another account opens its own (maybe empty) missions on Missions, with its own callsign. Signing back in to the first brings its missions and callsign back. Nothing from the other account's open map (selection, drafts, quick plot) carries over. | E2E + API |
 | Accounts picker | Signed out with two or more accounts used on the phone, Missions shows the MISSIONS OF … picker; switching shows that account's missions. | E2E + API |
 
@@ -214,6 +214,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 
 | Check | Expected | Automate |
 |---|---|---|
+| Gone while open | B has the map open when A removes B (or deletes the mission): a sheet over the map (not a popup), "Removed from mission" / "Mission deleted", never saying who. With a copy: Go to Missions beside amber Open my copy, which opens the copy; without: Go to Missions alone. No ✕; swiping it down isn't possible on iOS, and the back button goes to Missions. The notice doesn't show again on Missions. | Hand |
 | Leave on one phone | B leaves keeping a copy. B2 shows no notice. If B2 had the map open, it switches to the copy with no popup (without a copy: back to Missions). One copy, not two. | Hand |
 | Queued edits on the other phone | B2 in airplane mode edits the mission; B leaves keeping a copy; B2 back online. B2's edits land in its copy. | Hand |
 
