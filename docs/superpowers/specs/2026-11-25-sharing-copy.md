@@ -240,7 +240,7 @@ Dev menu (dev builds): `Remove unpaid missions now` runs the removal for the sig
 
 | String | Where |
 | --- | --- |
-| `Stopped: your subscription or Op Pass has ended. Renew or use another Op Pass, then start sharing again.` (changed 2026-12-13, was "…no longer covers it…") + **See plans**, and **Start sharing** only once something covers it again | Team, the host's red card when the plan or Op Pass ran out |
+| `Stopped: your subscription or Op Pass has ended. Get a subscription or an Op Pass in Plans, then start sharing again.` (changed 2026-12-13, was "…no longer covers it…") + **See plans**, and **Start sharing** only once something covers it again | Team, the host's red card when the plan or Op Pass ran out |
 | `Stopped: its host's subscription or Op Pass has ended. You can look but not change it until they start sharing again.` (changed 2026-12-13) | Team, a member's card in the same case |
 | ~~`Your subscription has ended. This shared mission is view-only.` + `Make a copy`~~ | Banner on the map, removed 2026-11-28: a lapsed member's shared mission is locked instead (below) |
 | `Locked: your subscription has ended` (lock icon; the card dimmed, a lock in place of the chevron) | Missions card of a member's shared mission once their subscription ends |
