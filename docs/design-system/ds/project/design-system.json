@@ -434,8 +434,8 @@
  },
  "lastChange": {
   "by": "Brandon Dykun",
-  "at": "2026-12-13T18:54:09Z",
-  "via": "Claude Code \u00b7 map@eee8c7b",
-  "note": "MenuSelect: the chosen option has the accent-selected fill with an amber semibold label, and the open field an amber edge"
+  "at": "2026-12-14T20:50:42Z",
+  "via": "Claude Code \u00b7 map@6ee73e2",
+  "note": "MissionCard: the last-opened mission keeps only its LAST tag; same border, fill and muted \u22ef as every other card"
  }
 }

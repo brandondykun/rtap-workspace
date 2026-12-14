@@ -2,7 +2,7 @@
 
 One mission in the Missions list. Tap opens it; ⋯ or a long press opens its ⋯ sheet.
 
-- **Card**: 16 pt corners, 12 pt padding and a 16 pt gap, `surface` with a `border-subtle` edge. The last-opened mission gets a 2 pt `accent` border on `accent-selected`, a LAST tag after its name, and an amber ⋯.
+- **Card**: 16 pt corners, 12 pt padding and a 16 pt gap, `surface` with a `border-subtle` edge. The last-opened mission looks the same except for a LAST tag after its name (`accent` dot and text on `accent-selected-tag`).
 - **Thumbnail**: a 62 pt snapshot of the mission's map (12 pt corners). With no snapshot yet: a dashed `border` on `surface-input` with a muted `map-outline`. (Previews use a stand-in map.)
 - **Text**, 4 pt apart:
   - name in `title-lg` on one line

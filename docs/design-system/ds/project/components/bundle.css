@@ -399,7 +399,6 @@
 .rt-sechead__row { min-height: 32px; display: flex; align-items: center; gap: var(--space-2); color: var(--text-muted); }
 .rt-sechead__title { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--text); }
 .rt-mcard { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3); border-radius: var(--radius-2xl); border: 1px solid var(--border-subtle); background: var(--surface); }
-.rt-mcard--last { border: 2px solid var(--accent); background: var(--accent-selected); }
 .rt-mcard__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
 .rt-mcard__name { font-size: 18px; line-height: 28px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rt-mcard__line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; line-height: 20px; color: var(--text-muted); }

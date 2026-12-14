@@ -1074,15 +1074,14 @@ def _counts(u, p, l, g):
     return (f'<div class="rt-mcard__counts"><span>{ic("rhombus-outline",16,"rt-v-friendly")}{u}</span><span style="color:var(--text)"><span style="color:var(--accent);display:inline-flex">{ic("map-marker-outline",16)}</span>{p}</span>'
             f'<span><span style="color:var(--text-muted);display:inline-flex">{ic("vector-polyline",16)}</span>{l}</span><span><span style="color:var(--hostile);display:inline-flex">{ic("pentagon-outline",16)}</span>{g}</span></div>')
 def _card(name, last=False, host=None, status='', counts='', thumb=True, tag=''):
-    cls = ' rt-mcard--last' if last else ''
     th = _thumb('rt-thumb--card') if thumb else f'<div class="rt-thumb rt-thumb--card rt-thumb--empty">{ic("map-outline",24)}</div>'
     lt = '<span class="rt-tagx rt-tagx--last"><span class="rt-tagx__dot" style="background:var(--accent)"></span>LAST</span>' if last else ''
     if host:
         k = host.index('</svg>') + 6
         host = host[:k] + f'<span class="rt-mcard__hosttext">{host[k:]}</span>'
     hl = f'<div class="rt-mcard__line rt-mcard__host">{host}</div>' if host else ''
-    dots = f'<span style="color:{"var(--accent)" if last else "var(--text-muted)"};display:inline-flex">{ic("dots-horizontal",24)}</span>'
-    return (f'<div class="rt-mcard{cls}">{th}<div class="rt-mcard__text"><div style="display:flex;align-items:center;gap:8px"><span class="rt-mcard__name">{name}</span>{lt}</div>{hl}'
+    dots = f'<span style="color:var(--text-muted);display:inline-flex">{ic("dots-horizontal",24)}</span>'
+    return (f'<div class="rt-mcard">{th}<div class="rt-mcard__text"><div style="display:flex;align-items:center;gap:8px"><span class="rt-mcard__name">{name}</span>{lt}</div>{hl}'
             f'<div class="rt-mcard__line">{tag}<span>{status}</span></div>{counts}</div>{dots}</div>')
 _ondev = f'<span class="rt-tagx">{ic("cellphone",12)}ON DEVICE</span>'
 _synced = f'<span class="rt-tagx">{ic("cloud-check-outline",12)}SYNCED</span>'
@@ -1104,7 +1103,7 @@ comp('MissionCard', 'Missions', 560, f'''<div class="rt stage" style="background
 
 One mission in the Missions list. Tap opens it; ⋯ or a long press opens its ⋯ sheet.
 
-- **Card**: 16 pt corners, 12 pt padding and a 16 pt gap, `surface` with a `border-subtle` edge. The last-opened mission gets a 2 pt `accent` border on `accent-selected`, a LAST tag after its name, and an amber ⋯.
+- **Card**: 16 pt corners, 12 pt padding and a 16 pt gap, `surface` with a `border-subtle` edge. The last-opened mission looks the same except for a LAST tag after its name (`accent` dot and text on `accent-selected-tag`).
 - **Thumbnail**: a 62 pt snapshot of the mission's map (12 pt corners). With no snapshot yet: a dashed `border` on `surface-input` with a muted `map-outline`. (Previews use a stand-in map.)
 - **Text**, 4 pt apart:
   - name in `title-lg` on one line
