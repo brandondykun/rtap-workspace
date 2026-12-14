@@ -188,7 +188,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Cancel asks first | On C, Cancel on the request opens a sheet (not a popup), "Cancel request?", with Keep waiting beside a red Cancel request and no ✕. Offline, Cancel request says so in the sheet, which stays. | E2E + API |
 | Approve | When A approves, the mission appears on C and the request disappears by itself, without pulling to refresh. | E2E + API |
 | Decline | C's request shows as declined, and Dismiss removes it. | E2E + API |
-| Reset code | A: mission code → Reset code: the sheet turns into "Reset code" with Cancel beside a red Reset (no ✕, no popup); Cancel goes back to the code. Reset → The new code shows straight away; an open mission code on B switches by itself; scanning or typing the old code says it doesn't work. A request sent before the reset still waits on A's Team, and A can approve it. | Hand |
+| Reset code | A: mission code → Reset code: the sheet turns into "Reset code" with Cancel beside a red Reset (no ✕, no popup); Cancel goes back to the code. Reset → back on the code, a green check and New code by it, and the hint reads "Code reset. The old code no longer works." in green until the sheet closes; VoiceOver/TalkBack says "Code reset". Then The new code shows straight away; an open mission code on B switches by itself; scanning or typing the old code says it doesn't work. A request sent before the reset still waits on A's Team, and A can approve it. | Hand |
 
 ## Members can add people
 

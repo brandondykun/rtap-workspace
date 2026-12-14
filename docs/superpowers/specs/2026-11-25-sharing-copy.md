@@ -94,6 +94,7 @@ Leave `tap Leave again`; cancel my request, remove member, other `try again`.
 | `Show mission code` | Screen reader label of the QR button at the right of Team's top bar, which opens the mission code sheet |
 | `Scan in RTAP to request to join` / `Turn your screen brightness up if it won't scan.` | Mission code sheet, under the mission's name (the hint gives way to the not-on-this-phone line until the code has synced) |
 | `Code shared with the wrong people? Reset it — the old one stops working.` + **Reset code** | Mission code sheet, owner only |
+| `New code` (green, with a check, under the code) · `Code reset. The old code no longer works.` (green, in place of the hint) · read out `Code reset` (added 2026-12-13, **NEW WORDING**) | Mission code sheet after a reset, until it closes |
 | `Anyone who scans this asks to join. RAVEN approves requests.` | Mission code sheet, a member while Members can add people is off (the owner's callsign) |
 | `Anyone who scans this asks to join. Requests show on Team, where you can approve them.` | Mission code sheet, a member while Members can add people is on |
 | `Members can add people` / `Invite people and approve requests to join.` | Team, Mission settings: the owner's switch (others don't see it) |
