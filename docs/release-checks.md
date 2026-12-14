@@ -145,7 +145,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Opens as a modal with ✕ | Map menu → Team. iPhone: slides up as a card. Android: full screen. ✕ closes it, and the map menu has closed by the time you return. | E2E |
+| Opens as a modal with ✕ | Map menu → Manage team (the cog icon, as on the Team menu's Manage team button; the toolbar's TEAM opens the Team menu instead). iPhone: slides up as a card. Android: full screen. ✕ closes it, and the map menu has closed by the time you return. | E2E |
 | Opens without a delay | Tapping Team or Settings in the map menu starts the slide straight away. | Hand |
 | Owner layout | On A, top to bottom: the mission's name, the status line (run tag, OWNER, 2/9 members), the sharing control, requests, You, Mission settings (Members can add people; Stop everyone's location sharing and Learn more once started), then Teammates with + Invite and pending invites at its top. Compare with the Team screen (redesign) frames A–O on the RTAP App canvas. | Hand |
 | Member view | On B: the status line with "Hosted by RAVEN", You with Leave mission at the bottom, Teammates with RAVEN (OWNER), the QR button; no Mission settings, + Invite or ⋯. B's mission code says "Anyone who scans or types this code asks to join. RAVEN approves requests." | E2E + API |
