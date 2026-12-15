@@ -43,6 +43,19 @@ scripts/staging.sh status
 - The script needs `doctl` signed in: `brew install doctl`, then `doctl auth init` with an API token from the
   DigitalOcean console (API > Tokens, read and write).
 
+### Terms and Privacy: deploy order and publishing
+
+- **Deploy order.** Deploy the API with the Terms check only together with, or after, an app build or OTA update
+  that has the Terms gate. An older app gets `terms_needed` refusals it can't explain and has no Agree to clear them.
+- **Publishing a new version.** Don't publish a new Terms or Privacy version (Django admin, Core > Legal documents,
+  Publish) until the gated build is widely installed: from then on every account is refused until it agrees, and an
+  older app can't agree.
+- **Store review.** Before submitting a store build, sign in to the review accounts on a device and tap Agree, or say
+  in the review notes that the reviewer taps Agree on the "Terms and Privacy" screen after signing in. An account
+  made in the admin starts behind, so a reviewer would otherwise meet the gate unexplained.
+- **After publishing.** The server caches the current pair for up to 60 seconds, so for that long it may still serve
+  (and accept agreement to) the old pair.
+
 ## First-time setup
 
 Do staging first, then production the same way (production's Postgres cluster already exists, the one `SHOW

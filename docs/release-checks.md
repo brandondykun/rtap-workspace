@@ -72,7 +72,10 @@ a version only counts once it is published.
 |---|---|---|
 | Fresh install, no connection | With Wi-Fi and data off, a fresh install shows the "Terms and Privacy" gate from the text bundled in the build. Agree opens the app. | E2E |
 | New version, signed out | Publish a new Privacy version in the admin. A signed-out device that's online shows the gate; Agree opens the app. | E2E + API |
-| New version, signed in | With the same new version, a signed-in device shows the gate too. Until it agrees, sharing, sync and live locations are refused by the server (`terms_needed`). After Agree they work again. | E2E + API |
+| New version, signed in | With the same new version, a signed-in device shows the gate too. Until it agrees, new requests (sharing, invites, a new sync pass) are refused by the server (`terms_needed`); a sync pass already given keeps working until it expires (`SYNC_TOKEN_MINUTES`, 5 minutes), and an open live connection closes with 4009 `terms_needed`. After Agree they work again. | E2E + API |
+| Account behind while offline | Publish a new version; once the signed-in device shows the gate, turn Wi-Fi and data off (or force quit and reopen offline: the gate is still there). Agree opens the app, which stays usable offline. Back online, the server records the agreement once (Admin: one Terms acceptance for the account, with the shown versions) without the gate asking again. | E2E + API |
+| Live locations reconnect after Agree | On a running shared mission with the map open and live locations on, publish a new version: the live connection closes and teammates go. Agree on the gate: live locations connect again and teammates come back without reopening the map. | E2E + API |
+| Stopping sharing while behind | With the account behind, turn location sharing off in a mission before agreeing: the device's position disappears from teammates' maps right away, not after 24 hours. | E2E + API |
 | Account made in the admin | An account created in the admin gets the gate on its first sign-in. | E2E + API |
 | Sign out and Delete account while behind | On the gate, Sign out signs the device out, and Delete account starts the deletion as on the Account screen. | E2E + API |
 
