@@ -37,6 +37,9 @@ scripts/staging.sh status
   branch: `git push origin <branch>:staging --force`). Staging deploys it if it's on; if it's off, the next `up`
   deploys it.
 - **Release to production:** merge to `main` and push. Production deploys on push; migrations run first.
+- **Before building the app for release:** when a Terms or Privacy version was published since the last build, run
+  `npm run fetch:legal -- https://<production api>` in `map/` and commit `src/features/terms/bundled-legal.json`
+  before building.
 - The script needs `doctl` signed in: `brew install doctl`, then `doctl auth init` with an API token from the
   DigitalOcean console (API > Tokens, read and write).
 

@@ -62,6 +62,20 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | A second account on the phone | Signing in as another account opens its own (maybe empty) missions on Missions, with its own callsign. Signing back in to the first brings its missions and callsign back. Nothing from the other account's open map (selection, drafts, quick plot) carries over. | E2E + API |
 | Accounts picker | Signed out with two or more accounts used on the phone, Missions shows the MISSIONS OF … picker; switching shows that account's missions. | E2E + API |
 
+## Terms and Privacy agreement
+
+The gate is a full-screen "Terms and Privacy" prompt over the whole app. Signed out it shows "Agree"; signed in it also
+shows "Sign out" and "Delete account". Legal documents are published in the Django admin (Core > Legal documents), and
+a version only counts once it is published.
+
+| Check | Expected | Automate |
+|---|---|---|
+| Fresh install, no connection | With Wi-Fi and data off, a fresh install shows the "Terms and Privacy" gate from the text bundled in the build. Agree opens the app. | E2E |
+| New version, signed out | Publish a new Privacy version in the admin. A signed-out device that's online shows the gate; Agree opens the app. | E2E + API |
+| New version, signed in | With the same new version, a signed-in device shows the gate too. Until it agrees, sharing, sync and live locations are refused by the server (`terms_needed`). After Agree they work again. | E2E + API |
+| Account made in the admin | An account created in the admin gets the gate on its first sign-in. | E2E + API |
+| Sign out and Delete account while behind | On the gate, Sign out signs the device out, and Delete account starts the deletion as on the Account screen. | E2E + API |
+
 ## Map
 
 | Check | Expected | Automate |
