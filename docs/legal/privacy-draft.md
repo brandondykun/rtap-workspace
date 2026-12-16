@@ -106,8 +106,8 @@ coordinates, emails and sign-in keys are removed before reports are sent.
 
 Like most online services, our servers record basic details of each request, such as the time, the address it came
 from (IP address) and what was asked for, to keep the service running and protect it from abuse. We use IP addresses to
-limit repeated sign-in attempts. We don't use them to track you, and they aren't stored with your account. Our hosting
-provider keeps these logs for a limited time **[see note 4]**.
+limit repeated sign-in attempts. We don't use them to track you, and they aren't stored with your account. These logs
+stay with our hosting provider for a short time: we don't copy them anywhere else or keep them ourselves.
 
 ## Maps
 
@@ -198,8 +198,9 @@ Questions about privacy: [support@eratas.dev](mailto:support@eratas.dev). RTAP i
    codes a day after expiry, refused and set-aside mission changes after 90 days, RevenueCat events after 2 years. The
    periods above match it.
 3. (Merged into 2.)
-4. **Server logs.** The servers log each request with its IP address to DigitalOcean's app logs. DigitalOcean keeps
-   them for a limited time (to confirm the period before publishing). Alternative: turn the request logs off.
+4. **Server logs (decided):** DigitalOcean gives no retention period for App Platform run-time logs and says forwarding
+   is the way to keep them; the specs forward nothing (no `log_destinations`). If log forwarding is ever added, update
+   this section with the provider and period.
 5. **Deletion by email (decided, built):** `web` `/delete-account` (Play's deletion URL) explains both ways; the admin's
    user page has **Schedule deletion** (same 30 days, email and sign-out as the app). Check the request comes from the
    account's own address first.
