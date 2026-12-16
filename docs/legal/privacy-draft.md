@@ -163,8 +163,8 @@ in before then lets you restore it. After 30 days:
 
 Missions on your device stay there until you delete the app.
 
-**[You can also ask us to delete your account by emailing support@eratas.dev from the address you signed up with: see
-note 5.]**
+You can also ask us to delete your account by emailing support@eratas.dev from the address you signed up with; we
+schedule it the same way. Both ways are explained at [rtap.app/delete-account](https://www.rtap.app/delete-account).
 
 ## Your choices and rights
 
@@ -200,11 +200,11 @@ Questions about privacy: [support@eratas.dev](mailto:support@eratas.dev). RTAP i
 3. (Merged into 2.)
 4. **Server logs.** The servers log each request with its IP address to DigitalOcean's app logs. DigitalOcean keeps
    them for a limited time (to confirm the period before publishing). Alternative: turn the request logs off.
-5. **Deletion by email.** Google Play requires a web page or other way to request account deletion outside the app.
-   Options: this email line plus a short `rtap.app/delete-account` page that explains both ways (in the app, or by
-   email). Play's form needs a URL, so the page is probably needed either way.
-6. **App performance data.** The app sends performance data for 20% of sessions (the old policy already said "a sample
-   of performance data"). Keep, or turn it off and drop that phrase?
+5. **Deletion by email (decided, built):** `web` `/delete-account` (Play's deletion URL) explains both ways; the admin's
+   user page has **Schedule deletion** (same 30 days, email and sign-out as the app). Check the request comes from the
+   account's own address first.
+6. **App performance data (decided, built):** 10% of sessions, with ids and query strings stripped from addresses
+   (`map` `src/lib/monitoring`). "A sample of performance data" stays accurate.
 7. **"Deactivated" wording.** The Delete account screen says the account is "deactivated" during the 30 days; it's
    actually scheduled for deletion and hidden from lookups. Worth matching the app's words to this policy.
 8. **The Terms also need a new version at the same time.** They say "It is stored on your device" under "Your

@@ -101,6 +101,8 @@ asks you to agree to the new version before you continue.
 3. **Apple's standard EULA:** App Store apps use Apple's standard licence agreement unless you give your own. These
    terms sit alongside it. In App Store Connect, the app's description (or the EULA field) needs a link to these terms,
    and the Privacy Policy link goes in the app's privacy settings; Apple requires both for subscriptions.
-4. **The paywall:** Apple and Google also want the price, length and "renews automatically until cancelled" shown next to
-   the buy button, with links to the Terms and Privacy Policy. Worth checking the Plans screen against that before review.
+4. **The paywall (checked 2026-12-16):** Plans shows each tier's name, members, price and period (/mo or /yr), a
+   renewal line under the buy button ("Renews monthly until you cancel. Cancel at least 24 hours before renewal in your
+   Apple Account settings", or Google Play's), "One-time purchase. Doesn't renew." for Op Passes, and Restore purchases ·
+   Terms · Privacy links (to rtap.app). Nothing to change in the app.
 5. **Not legal advice.** Especially the liability section: have a lawyer look if you can.
