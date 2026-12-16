@@ -81,7 +81,9 @@ months before the claim. Nothing in these terms limits rights you have by law th
 
 ## Governing law
 
-**[These terms are governed by the laws of the State of ______, USA: see note 2.]**
+These terms are governed by the laws of the Commonwealth of Pennsylvania, USA, without regard to its conflict of law
+rules. Any dispute is to be brought in the state or federal courts located in Pennsylvania, unless the law where you
+live gives you the right to bring it there.
 
 ## Changes to these terms
 
@@ -97,7 +99,8 @@ asks you to agree to the new version before you continue.
 ## Notes for review (not part of the terms)
 
 1. **Age:** matches the Privacy Policy. If you settle on a different age, change both.
-2. **Governing law:** the state Eratas Software LLC is registered in, usually. Which one?
+2. **Governing law (decided):** Pennsylvania, where Eratas Software LLC is registered. The courts clause is worth a
+   look in the outside review (e.g. naming a county).
 3. **Apple's standard EULA:** App Store apps use Apple's standard licence agreement unless you give your own. These
    terms sit alongside it. In App Store Connect, the app's description (or the EULA field) needs a link to these terms,
    and the Privacy Policy link goes in the app's privacy settings; Apple requires both for subscriptions.
