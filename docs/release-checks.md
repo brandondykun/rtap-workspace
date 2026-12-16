@@ -49,7 +49,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Email already used | "That email already has an account." | E2E + API |
 | Confirm email | The six-digit code autofills or pastes and verifies. A wrong code: "That code didn't work." Resend counts down 60 s. Change fixes the address and sends a new code. Later, Account shows CONFIRMED (or "Not confirmed yet." with Confirm). | E2E + API |
 | Account screen | ACCOUNT across the top with the My code button at the right, over the faint terrain backdrop. PROFILE: the avatar (initials; red ! while the email isn't confirmed, amber star with a subscription, amber ticket with an Op Pass) with the callsign and its edit button, Name and rank, Public ID (Copy turns to a check), and the note "Your default callsign and rank…". SIGN-IN & PLAN: Email with CONFIRMED (or "Not confirmed yet." and Confirm), Plan ("Free", or the tier and members with when it ends; the row opens Plans), any Op Passes, Change password. Then Sign out, "Your maps stay on this device when you sign out." and Delete account, low on the page. Landscape: Profile on the left under the top bar, the rest on the right. Offline it shows the last copy. | E2E + API |
-| Edit callsign | Edit → Save. The field is the same size as a mission's callsign field (Team → Edit), with an × that empties it; typed text sits where the placeholder was (no jump). Over 16 characters or other symbols shows the rule; it can't be emptied while signed in. Going back or closing the menu without Save keeps the old callsign. Edited offline, it's sent once back online. | E2E + API |
+| Edit callsign | Account → the callsign's pencil opens the Callsign sheet, like Name and rank's: a CALLSIGN label over the field (× empties it; typed text sits where the placeholder was), the default line, Cancel and Save, ✕ in the corner. Save or Done saves and closes; Cancel, ✕ or swiping the sheet down keeps the old callsign. Over 16 characters or other symbols shows the rule; it can't be emptied while signed in. Edited offline, it's sent once back online. | E2E + API |
 | Account fields don't jump | On Sign in, Create account, Forgot password and Change password, typed text sits where the placeholder was (iOS). | Hand |
 | Callsign from the account | Signing in to an account with a different callsign shows "Callsign set to X from your account". | E2E + API |
 | First-launch callsign sheet | Opens once from Missions; Not now closes it and it doesn't come back. | E2E |
@@ -273,7 +273,8 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 
 | Check | Expected | Automate |
 |---|---|---|
-| Edit name and rank | Account → Name and rank. In landscape, the fields fit on one row and ✕ closes the sheet (iPhone and Android). On Android in landscape the keyboard doesn't cover the fields. | E2E |
+| Edit name and rank | Account → Name and rank. Each field has its label over it (RANK, FIRST NAME, LAST NAME), in portrait and landscape. In landscape, the fields fit on one row and ✕ closes the sheet (iPhone and Android). On Android in landscape the keyboard doesn't cover the fields. With larger text the sheet scrolls to Cancel and Save. | E2E |
+| Sheets close the keyboard | In the Callsign and Name and rank sheets (and New mission), tapping the sheet away from a field or button (its title, a note) closes the keyboard, in portrait and landscape. | Hand |
 | Shown to the team | Under the callsign on Team on both phones, on invite cards, and on join requests. | E2E + API |
 | Hidden from outsiders | Someone not in the mission never sees them. | E2E + API |
 
