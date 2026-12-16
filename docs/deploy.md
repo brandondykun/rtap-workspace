@@ -10,7 +10,7 @@ Two App Platform apps from the same repo (`brandondykun/rtap-api`), each with it
 | Runs | always | only when you turn it on (`api/scripts/staging.sh up`) |
 | Postgres | managed cluster (`rtap-db`) | managed cluster (`rtap-staging-db`, smallest single node) |
 | Valkey (live locations) | managed cluster (`rtap-valkey`) | a container inside the app |
-| PowerSync | PowerSync Cloud, Pro plan ($49/month, 1,000 devices online at once) | PowerSync Cloud, Free plan (50) |
+| PowerSync | PowerSync Cloud, Free plan (50 devices online at once) at launch; upgraded in place to Pro ($49/month, 1,000) as the cap nears | PowerSync Cloud, Free plan (50) |
 | Test grants (`SUBSCRIPTION_TEST_GRANTS`) | off | on |
 | Live locations | off until the Privacy update | on |
 | Used by | production builds of the app | preview builds of the app |
@@ -20,7 +20,8 @@ staging.
 
 **Cost.** Staging off (archived): only its database, about $15/month. Staging on: about $15/month more, charged per
 second, so a few hours of testing costs cents (web, live and Valkey $5 each, per month; PowerSync's Free plan costs
-nothing). Production: web and live $5 each, Postgres and Valkey about $15 each, PowerSync Pro $49. App
+nothing). Production: web and live $5 each, Postgres and Valkey about $15 each, PowerSync nothing on Free (Pro, once
+upgraded, $49). App
 Platform doesn't charge for archived apps today, but DigitalOcean says it may for apps archived for a long time
 (e.g. over 3 months).
 
@@ -110,14 +111,15 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO powersync_ro
 Run it connected to `defaultdb` (`\c defaultdb` switches), and make the password hex (`openssl rand -hex 24`).
 DigitalOcean allowed `REPLICATION` for the new role on staging (PostgreSQL 18, 2026-12-09).
 
-Then the PowerSync Cloud instance, one per app: **staging on the Free plan, production on Pro**. Its config lives in
+Then the PowerSync Cloud instance, one per app: **both start on the Free plan**; production is
+upgraded to Pro in the dashboard, in place, when devices online near the Free cap (see step 7). Its config lives in
 `api/powersync-cloud/` (`service.yaml`: connection and auth; `sync-config.yaml`: a link to the one in
 `api/powersync/`, shared with local development) and is deployed with the PowerSync CLI through
 `api/scripts/powersync-cloud.sh staging|production <command>`, which loads that environment's settings and asks
 before touching production.
 
 1. **Account and instance.** Sign up at [dashboard.powersync.com](https://dashboard.powersync.com), create a project,
-   and in it a new instance (name `rtap-staging` or `rtap-production`, region **US**; production on the Pro plan).
+   and in it a new instance (name `rtap-staging` or `rtap-production`, region **US**; Free plan for both).
    Creating the instance is the only step done in the dashboard: everything else is deployed from the repo. Create a
    personal access token there too (account > Access tokens).
 2. **Settings.** In `api/`, copy `powersync-cloud/staging.env.example` to `.env.powersync.staging` (git-ignored)
@@ -248,11 +250,16 @@ rest is set up once in the consoles:
   unless you need it (it uses the plan's quota).
 - **PowerSync Cloud:** its dashboard's usage page shows peak concurrent clients, data synced and data hosted against
   the plan (Pro: 1,000 clients, 30 GB synced a month, 10 GB hosted; overage is billed at the month's end and there's
-  no spending cap yet).
+  no spending cap yet). Production starts on Free: upgrade it to Pro in the dashboard (in place, nothing to
+  redeploy) when peak clients near 50, or when synced or hosted data nears the Free limits the usage page shows.
+  Free also deprovisions an instance after 7 days with no devices connecting, so don't create production's more
+  than a few days before its first devices use it.
 
 The admin dashboard's Activity row shows **Devices online now** (apps open in the last 20 minutes: one PowerSync
-client each). Site settings > Scaling check devices (800) turns that card orange when reached: check PowerSync's usage
-page (past 1,000, each 1,000 more costs $30 a month; 3,000 needs the Team plan) and web and live in DigitalOcean.
+client each). Site settings > Scaling check devices turns that card orange when reached: check PowerSync's usage
+page and web and live in DigitalOcean. **While production is on Free, set it to 40** in production's admin (the
+default, 800, is for Pro): orange means it's time to upgrade to Pro. After upgrading, set it back to 800 (on Pro:
+past 1,000, each 1,000 more costs $30 a month; 3,000 needs the Team plan).
 
 ## Changing a spec
 
