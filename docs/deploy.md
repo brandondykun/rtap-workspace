@@ -236,6 +236,10 @@ rest is set up once in the consoles:
      no If filters, Then email; **repeating error**: When nothing ticked, If "Number of events in an issue is more
      than 20 in one hour", Then email, action interval 1 hour. Environment: all, or production once it's live.
   4. Set `SENTRY_DSN` on web, live, migrate and the purge job (step 2's table), for staging and production.
+     An app created before these settings were in its spec file doesn't have them (the console runs the app's
+     stored spec, not the file): add `SENTRY_ENVIRONMENT` (`staging` / `production`), `SENTRY_RELEASE`
+     (`${_self.COMMIT_HASH}`) and `SENTRY_TRACES_SAMPLE_RATE` (`0`) on the same four, run time, not encrypted.
+     Without `SENTRY_ENVIRONMENT`, `sentry_check` says "(development)".
   5. Check it after the next deploy: the app > Console on **web** → `python manage.py sentry_check`. "Sentry check
      from staging" (or production) shows in Sentry within a minute. If the event's release reads
      `${_self.COMMIT_HASH}` instead of a commit, remove `SENTRY_RELEASE` from both specs (events still arrive,
