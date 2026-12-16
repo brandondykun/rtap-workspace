@@ -61,15 +61,46 @@ scripts/staging.sh status
 
 ## First-time setup
 
-Do staging first, then production the same way (production's Postgres cluster already exists, the one `SHOW
-wal_level` was checked on: use its name in `app.yaml`).
+Do staging first, then production the same way. Staging is set up (2026-12-09); production isn't: none of its
+clusters or its app exist yet. Its order, with what can be ready beforehand, is the checklist below.
+
+### Production: getting ready, then the day it goes on
+
+Production costs money from the moment its clusters exist (about $40 a month at launch: Postgres and Valkey about
+$15 each, web and live $5 each, PowerSync Free), so it goes on just before the production build. The build itself
+only needs the address (already set: `EXPO_PUBLIC_API_URL=https://api.rtap.app` in EAS `production`); the server
+must be up before the build for `fetch:legal`, and for TestFlight / Play testing and App Review.
+
+**Beforehand (free):**
+- Production's own secrets, kept in a password manager: `DJANGO_SECRET_KEY`, `JWT_PRIVATE_KEY`,
+  `REVENUECAT_WEBHOOK_AUTH` (commands in step 2's table), a production Resend API key, RevenueCat's secret key
+  (`sk_…`).
+- RevenueCat's public app keys in EAS `production` (step 6).
+- `api/.env.powersync.production` from `powersync-cloud/production.env.example`, everything but the cluster host,
+  `powersync_role`'s password and the instance id.
+- Store products, RevenueCat offering, store listing and the location notes, which don't need the server.
+
+**The day (in order):**
+1. Clusters: `rtap-db` (Postgres 18, NYC, smallest single node) and `rtap-valkey` (step 1).
+2. The app from `api/.do/app.yaml`, its secrets (including `SENTRY_DSN`), `DJANGO_ADMIN_PATH`, the `api.rtap.app`
+   CNAME and the database's trusted sources (step 2).
+3. `powersync_role`, then the PowerSync instance on the **Free** plan, deployed, and `POWERSYNC_URL` on web (step 3).
+4. Checks: health, an admin user, a test email (step 4), and `sentry_check` saying "(production)" (step 7).
+5. In production's admin, Site settings > Scaling check devices: **40** while PowerSync is on Free (step 7).
+6. RevenueCat webhook (step 5); uptime check and the cluster alerts (step 7).
+7. The store review accounts: create them, sign in on a device, tap Agree.
+8. In `map/`: `npm run fetch:legal -- https://api.rtap.app`, commit `bundled-legal.json`, then build.
+
+Don't create the PowerSync instance more than a few days before devices use it: a Free instance with no devices
+connecting for 7 days is deprovisioned (step 3).
 
 ### 1. Clusters (console: Databases > Create)
 
 - **Staging:** PostgreSQL 18 (what staging runs; 17 also works), region NYC (same as the app), the smallest single-node size ($15/month), named
   `rtap-staging-db`.
-- **Production:** set `cluster_name` under `databases` in `api/.do/app.yaml` to the existing cluster's name if it
-  isn't `rtap-db`. Create a Valkey cluster named `rtap-valkey` (single node is fine to launch).
+- **Production:** PostgreSQL 18, region NYC, the smallest single-node size, named `rtap-db` (the `cluster_name`
+  under `databases` in `api/.do/app.yaml`), and a Valkey cluster named `rtap-valkey` (single node is fine to
+  launch).
 - On each Postgres cluster, check `SHOW wal_level;` says `logical` (PowerSync needs it; DigitalOcean's default).
 
 ### 2. The app
