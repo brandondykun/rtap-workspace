@@ -232,8 +232,9 @@ rest is set up once in the consoles:
      Monitoring only (no Logging, Tracing, Profiling or Metrics).
   2. Organisation settings > Security & Privacy: **Prevent storing of IP addresses** on, and **Data scrubber** on
      with the default scrubbers (a second layer behind the server's own).
-  3. Alerts (project `rtap-api`, environment production): "A new issue is created" → email; "Number of events in an
-     issue is more than 20 in one hour" → email.
+  3. Two alerts (Alerts > Create Alert > Issues; project `rtap-api`): **new error**: When "A new issue is created",
+     no If filters, Then email; **repeating error**: When nothing ticked, If "Number of events in an issue is more
+     than 20 in one hour", Then email, action interval 1 hour. Environment: all, or production once it's live.
   4. Set `SENTRY_DSN` on web, live, migrate and the purge job (step 2's table), for staging and production.
   5. Check it after the next deploy: the app > Console on **web** → `python manage.py sentry_check`. "Sentry check
      from staging" (or production) shows in Sentry within a minute. If the event's release reads
