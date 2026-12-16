@@ -92,7 +92,7 @@ On a shared mission that's running, RTAP can share your position with the missio
 Plans and Op Passes are bought through the App Store or Google Play, which handle payment. We never see your payment
 details. RevenueCat, our purchases provider, tells us what you bought so we can turn your plan on. RevenueCat knows you
 by your public ID: we don't give it your email or name. We keep the purchase records RevenueCat sends us
-**[for as long as we need them for accounting and refunds: see note 3]**.
+for 2 years, for refunds and accounting.
 
 ## Error reports
 
@@ -142,8 +142,11 @@ We use these providers only to run RTAP, under their own privacy terms:
   servers 30 days after its cover ends; members keep their own copies.
 - **Change logs on missions:** 30 days.
 - **Team locations:** your latest position only, up to 24 hours.
-- **Sign-in records:** until you sign out or the sign-in goes unused for 180 days **[then deleted: see note 2]**.
-- **Email codes:** they work for 15 minutes **[and are deleted after that: see note 2]**.
+- **Sign-in records:** while you're signed in, then 30 days after the sign-in ends (you sign out, it's ended, or it
+  goes unused for 180 days).
+- **Email codes:** they work for 15 minutes and are deleted a day after that.
+- **Mission changes our servers couldn't apply:** 90 days, to look into sync problems.
+- **Purchase records from RevenueCat:** 2 years.
 
 ## Deleting your account
 
@@ -155,8 +158,8 @@ in before then lets you restore it. After 30 days:
 - On missions you joined but didn't own, the items you added stay part of that mission for its other members, marked
   with your public ID.
 - Your public ID is kept on its own so it's never given to someone else.
-- Purchase records RevenueCat sent us **[see note 3]**, and anything Apple, Google or RevenueCat keep under their own
-  policies, aren't removed by deleting your account.
+- Purchase records RevenueCat sent us are kept for their 2 years, and Apple, Google and RevenueCat keep their own
+  records under their own policies.
 
 Missions on your device stay there until you delete the app.
 
@@ -174,7 +177,8 @@ note 5.]**
 
 ## Children
 
-**[RTAP isn't intended for children under 13, and we don't knowingly collect data from them: see note 1.]**
+RTAP is for people 16 and over. We don't knowingly collect data from anyone younger; if you think we have, contact us
+and we'll delete it.
 
 ## Changes
 
@@ -189,16 +193,11 @@ Questions about privacy: [support@eratas.dev](mailto:support@eratas.dev). RTAP i
 
 ## Notes for review (not part of the policy)
 
-1. **Minimum age.** Nothing in the app sets one. App Store and Play both ask. 13 is the usual floor (US COPPA); 16 is
-   safer if you expect users in the EU. Which do you want?
-2. **Old sign-ins and email codes are never cleaned up.** Ended sign-ins (with their device description) and used email
-   codes stay until the account is deleted. Proposed code change: the daily job deletes sign-ins ended or unused for
-   180 days and email codes a day after they expire. Then the policy can say they're deleted.
-3. **Purchase records.** The webhook's records (public ID plus RevenueCat's full message) are never deleted, even after
-   the account is. Keeping them for a while is reasonable (refunds, tax). Proposed: delete them 2 years after they
-   arrive, or decide a different period. Two other server tables keep rejected or set-aside mission edits forever
-   (for diagnosing sync problems); proposed to delete them after 90 days. The policy doesn't need to name those if they're
-   pruned.
+1. **Minimum age:** 16 (decided). The Terms say the same.
+2. **Cleanups (decided, built):** `api` `prune_records`, run daily: ended sign-ins 30 days after they end, email
+   codes a day after expiry, refused and set-aside mission changes after 90 days, RevenueCat events after 2 years. The
+   periods above match it.
+3. (Merged into 2.)
 4. **Server logs.** The servers log each request with its IP address to DigitalOcean's app logs. DigitalOcean keeps
    them for a limited time (to confirm the period before publishing). Alternative: turn the request logs off.
 5. **Deletion by email.** Google Play requires a web page or other way to request account deletion outside the app.
