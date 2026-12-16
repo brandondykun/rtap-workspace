@@ -93,8 +93,11 @@ wal_level` was checked on: use its name in `app.yaml`).
 
    Use the same `DJANGO_SECRET_KEY` and `JWT_PRIVATE_KEY` on every component of one app, and different ones for
    staging and production.
-5. Change `DJANGO_ADMIN_PATH` from `admin/` to something less obvious (keep the trailing slash).
-6. Let the database accept the app: the cluster's Settings > Trusted sources > add the app. Check it's there: once
+5. Point the domain at the app: the spec sets it (`api.rtap.app`, `staging-api.rtap.app`); the app's Settings >
+   Domains shows the CNAME to add at the domain's DNS provider. Until it resolves, the API doesn't answer (it only
+   accepts its own domain).
+6. Change `DJANGO_ADMIN_PATH` from `admin/` to something less obvious (keep the trailing slash).
+7. Let the database accept the app: the cluster's Settings > Trusted sources > add the app. Check it's there: once
    the list has any entry, only listed sources can connect.
 
 ### 3. PowerSync's replication user
