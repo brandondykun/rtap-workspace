@@ -40,6 +40,8 @@ scripts/staging.sh status
 - **Before building the app for release:** when a Terms or Privacy version was published since the last build, run
   `npm run fetch:legal -- https://<production api>` in `map/` and commit `src/features/terms/bundled-legal.json`
   before building.
+- **Errors:** the API's and the live server's show in Sentry's `rtap-api` project (the app's are in `rtap`),
+  tagged `staging` or `production` and with the commit they came from. Setup: step 7, "Errors (Sentry)".
 - The script needs `doctl` signed in: `brew install doctl`, then `doctl auth init` with an API token from the
   DigitalOcean console (API > Tokens, read and write).
 
@@ -86,6 +88,7 @@ wal_level` was checked on: use its name in `app.yaml`).
    | `REVENUECAT_API_KEY` | web | RevenueCat secret key (`sk_...`) |
    | `REVENUECAT_WEBHOOK_AUTH` | web | `Bearer <openssl rand -hex 32>` (see step 5) |
    | `POWERSYNC_URL` | web | the PowerSync Cloud instance's URL (step 3 below; until then sync is off) |
+   | `SENTRY_DSN` | web, live, migrate, purge job | the `rtap-api` Sentry project's DSN (Sentry > Settings > Projects > rtap-api > Client Keys). One project for both apps: `SENTRY_ENVIRONMENT` (set in the spec) tells staging from production. Empty: nothing is reported |
 
    Use the same `DJANGO_SECRET_KEY` and `JWT_PRIVATE_KEY` on every component of one app, and different ones for
    staging and production.
@@ -222,6 +225,22 @@ rest is set up once in the consoles:
 - **Uptime** (Monitoring > Uptime > Create check): `https://<api host>/api/v1/health/`, alerts for down (more than
   one region), latency over 2 seconds and SSL certificate expiring within 14 days.
 
+- **Errors (Sentry).** The API reports crashes and the errors it logs (live locations, emails, account purges,
+  RevenueCat) to Sentry, without request bodies, users, cookies, IP addresses or code variables, and with grids,
+  coordinates, emails and tokens replaced (`api/core/monitoring.py`). Once:
+  1. In Sentry (the organisation the app's `rtap` project is in): a project `rtap-api`, platform Django, with Error
+     Monitoring only (no Logging, Tracing, Profiling or Metrics).
+  2. Organisation settings > Security & Privacy: **Prevent storing of IP addresses** on, and **Data scrubber** on
+     with the default scrubbers (a second layer behind the server's own).
+  3. Alerts (project `rtap-api`, environment production): "A new issue is created" → email; "Number of events in an
+     issue is more than 20 in one hour" → email.
+  4. Set `SENTRY_DSN` on web, live, migrate and the purge job (step 2's table), for staging and production.
+  5. Check it after the next deploy: the app > Console on **web** → `python manage.py sentry_check`. "Sentry check
+     from staging" (or production) shows in Sentry within a minute. If the event's release reads
+     `${_self.COMMIT_HASH}` instead of a commit, remove `SENTRY_RELEASE` from both specs (events still arrive,
+     without a version).
+  `SENTRY_TRACES_SAMPLE_RATE` (0 in the specs) turns on performance tracing for that share of requests; leave it at 0
+  unless you need it (it uses the plan's quota).
 - **PowerSync Cloud:** its dashboard's usage page shows peak concurrent clients, data synced and data hosted against
   the plan (Pro: 1,000 clients, 30 GB synced a month, 10 GB hosted; overage is billed at the month's end and there's
   no spending cap yet).
