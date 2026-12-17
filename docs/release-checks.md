@@ -293,7 +293,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Numbered on joining | C's account has the same callsign as someone in the mission; C joins and becomes "<callsign> 2", with a one-time Missions notice ("… is already taken in <mission>, so you're … 2 there…") and the same note on the Team card. Activity shows "… is now … 2 here: the callsign … was already taken". | E2E + API |
 | Changing the account callsign | Missions where you didn't set one follow the new callsign; one where you set one keeps it; where the new one is taken, you keep the old one, with a notice and a note on the card. | E2E + API |
 | Saving only a rank keeps the number | As "<callsign> 2", change only the rank. You stay numbered, and the card keeps its "… is already taken…" note. | E2E + API |
-| About explains it | About → Callsign and rank reads correctly. | E2E |
+| About explains it | About → Callsign and rank reads correctly. | **Automated** (14) |
 
 ## Live locations
 
