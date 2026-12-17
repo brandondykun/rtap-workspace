@@ -75,7 +75,7 @@ a version only counts once it is published.
 | Check | Expected | Automate |
 |---|---|---|
 | Fresh install, no connection | With Wi-Fi and data off, a fresh install shows the "Terms and Privacy" gate from the text bundled in the build. Agree opens the app. | **Automated** (07) |
-| New version, signed out | Publish a new Privacy version in the admin. A signed-out device that's online shows the gate; Agree opens the app. | E2E + API |
+| New version, signed out | Publish a new Privacy version in the admin. A signed-out device that's online shows the gate; Agree opens the app. | **Automated** (17) |
 | New version, signed in | With the same new version, a signed-in device shows the gate too, with Sign out and Delete account. Until it agrees, new requests (sharing, invites, a new sync pass) are refused by the server (`terms_needed`). After Agree they work again. | **Automated** (17) |
 | Sync pass and live connection while behind | With a new version published, a sync pass already given keeps working until it expires (`SYNC_TOKEN_MINUTES`, 5 minutes), and an open live connection closes with 4009 `terms_needed`. After Agree they work again. | E2E + API |
 | Account behind while offline | Publish a new version; once the signed-in device shows the gate, turn Wi-Fi and data off (or force quit and reopen offline: the gate is still there). Agree opens the app, which stays usable offline. Back online, the server records the agreement once (Admin: one Terms acceptance for the account, with the shown versions) without the gate asking again. | E2E + API |
@@ -252,7 +252,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Personal missions stay on the phone | Sign A in with a few missions on the phone. Nothing uploads: B (or the admin) sees none of them. Each mission's Activity says "This mission stays on this device. Start it to share it with your team." | E2E + API |
 | Start shares and starts | On A, Team → Start mission. It reads "Starting…", then "Live · 1/9 members", and the QR button appears. Only that mission reaches the server. | E2E + API |
 | A free member joins | B scans A's code (or accepts an invite) with no subscription, and joins. Live locations and edits work both ways. | Hand |
-| Invites to a stopped mission wait | A ends the mission, invites C. C's Accept says "That mission isn't running right now, so you couldn't join. Ask its host to start it, then tap Accept again." and the invite stays. A starts it; C's Accept works. | E2E + API |
+| Invites to a stopped mission wait | A ends the mission, invites C. C's Accept says "That mission isn't being shared right now, so you couldn't join. Ask its host to start sharing it, then tap Accept again." and the invite stays. A starts it; C's Accept works. | **Automated** (24) |
 | Seats | On Squad (9), fill seats to 9 with the dev wrench: the host's Team card shows "9/9 members" in red; a tenth person's Accept says the mission is full (9 of 9 members). Fill to 10 and End then Start: "This mission has more members than your plan allows… It has 10 members and your plan allows 9." | E2E + API |
 | One running mission | Start a second mission while one runs: ""<first>" is already running, and you can run one mission at a time. End it, then tap Start again." | E2E + API |
 | No plan | On an account with no subscription and no Op Pass, Start says "Starting a mission needs a subscription or an Op Pass, and this account has neither…" and nothing uploads. | E2E + API |
@@ -286,14 +286,14 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 
 | Check | Expected | Automate |
 |---|---|---|
-| The card on Team | A Mission rank and callsign card above Members shows your callsign · rank, "Set a different callsign and rank for this mission.", and Edit. | E2E + API |
-| The sheet | The helper text names the mission and your account callsign and rank. Rank shows Optional while empty. ✕ closes it on both platforms. | E2E + API |
-| Set a mission callsign and rank | Team updates on both phones, the card says "Set for this mission…", and Activity shows the old callsign crossed out next to the new one. | E2E + API |
-| Clear back to the account values | Empty both fields and Save. Team shows the account callsign and rank again. | E2E + API |
-| Taken callsign refused | Type another member's callsign: "The callsign … is already taken in this mission. Callsigns within a mission must be unique. Choose another." Only the callsign field turns red, and the sheet stays open. | E2E + API |
-| Numbered on joining | C's account has the same callsign as someone in the mission; C joins and becomes "<callsign> 2", with a one-time Missions notice ("… is already taken in <mission>, so you're … 2 there…") and the same note on the Team card. Activity shows "… is now … 2 here: the callsign … was already taken". | E2E + API |
+| The card on Team | Team's YOU card shows your callsign, your rank and role (or Add rank and role in amber), and Edit. | **Automated** (22) |
+| The screen | Edit opens "Callsign, rank and role" For <mission>, with How your team sees you at the top. Empty fields show the account's callsign and rank; Rank shows Optional while empty. ✕ closes it on both platforms. | **Automated** (22) |
+| Set a mission callsign and rank | Save: the You card shows them on this device and the teammate's Team on the other, and Activity shows the old callsign crossed out next to the new one. | **Automated** (22) |
+| Clear back to the account values | Empty both fields and Save. Team shows the account callsign and rank again. | **Automated** (22) |
+| Taken callsign refused | Type another member's callsign: "The callsign … is already taken in this mission. Callsigns within a mission must be unique. Choose another." Only the callsign field turns red, and the screen stays open. | **Automated** (22) |
+| Numbered on joining | C's account has the same callsign as someone in the mission; C joins and becomes "<callsign> 2", with a one-time Missions notice ("… is already taken in <mission>, so you're … 2 there…") and a note on the You card ("… is already taken in this mission, so you're … 2 here. Tap Edit to change it."). Activity's joined row shows "<callsign> 2" (a new member gets no separate callsign row). | **Automated** (23) |
 | Changing the account callsign | Missions where you didn't set one follow the new callsign; one where you set one keeps it; where the new one is taken, you keep the old one, with a notice and a note on the card. | E2E + API |
-| Saving only a rank keeps the number | As "<callsign> 2", change only the rank. You stay numbered, and the card keeps its "… is already taken…" note. | E2E + API |
+| Saving only a rank keeps the number | As "<callsign> 2", change only the rank. You stay numbered, and the You card keeps its "… is already taken…" note. | **Automated** (23) |
 | About explains it | About → Callsign and rank reads correctly. | **Automated** (14) |
 
 ## Live locations
