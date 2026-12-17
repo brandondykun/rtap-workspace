@@ -89,7 +89,7 @@ a version only counts once it is published.
 |---|---|---|
 | Open a mission | Opens where you left it; a new mission centres on your first GPS fix. | E2E |
 | Toolbar | Menu, Activity, LAYERS, UNIT, POINT, LINE, POLYGON, MEASURE, PLOT, AVG, LABELS, 3D, OP. Portrait: full width, scrolls sideways. Landscape: top right, narrowing beside an open panel. Rotate back and forth a few times: it never runs off the edge, and Android's width doesn't wobble. Show toolbar text switches labels and icons. | Hand |
-| Add a unit | UNIT → "Tap map" → tap or CTR → Add unit. Name, affiliation, type, echelon, rings, notes, location (Center / Map). No name: "Enter a name." The unit shows on the map. | E2E |
+| Add a unit | UNIT → "Tap map" → tap or CTR → Add unit. Name, affiliation, type, echelon, rings, notes, location (Center / Map). With no name, Add stays disabled. The unit shows on the map. | E2E |
 | Unit symbol sets | Add unit → Symbol set reads Land · Air · Dismounted in words; each lists its own unit types; Echelon shows for Land only. Air and dismounted units draw on the map and reopen with their set and type. | E2E |
 | Add a point | POINT, the same way. | E2E |
 | New unit and point symbols | Land: Special forces, SOF, Air assault, Aviation, Drone unit, Military police, Signal, Civil affairs, CBRN, Supply, Maintenance, Transportation. Points: Contact point, Passage point, Traffic control post (TCP), Firing point (FP), Supply point, Ammunition supply point (ASP), Ambulance exchange point (AXP), Mine, Vital ground (VG, purple like Key terrain), Detainee collection point (DET), Medical evacuation point (MEP; found by "medevac"), Booby trap. Each shows its own symbol in the list and on the map. | Hand |
