@@ -151,7 +151,7 @@ a version only counts once it is published.
 | Validation | "Valid · … from you" for a good grid; "Easting and northing are digits only", "Easting and northing need the same number of digits", "Not an MGRS reference". Plot stays disabled until valid. | E2E |
 | Plot | Plot works on the first tap with the keyboard up (iPhone). The map moves to the TEMP POINT with a dashed line from you; the card shows its grid and ALT. | E2E |
 | Clear and save | Clear removes it. Save → Unit / Point opens Add with the location filled in. | E2E |
-| Stays open | Tapping the map doesn't close the card; Cancel does. Opening another menu ends quick plot. | E2E |
+| Stays open | Tapping the map doesn't close the card; Cancel does. Opening another menu ends quick plot. | **Automated** (11) |
 | Landscape keyboard (Android) | Cancel and Plot stay above the keyboard. | Hand |
 
 ## Sync and the shared mark
