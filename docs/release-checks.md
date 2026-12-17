@@ -35,7 +35,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Sign in | Email and password sign in. From the menu, you return to where you were. | **Automated** (05) |
 | Empty fields | "Enter your email." / "Enter your password." | **Automated** (01) |
 | Wrong details | "Wrong email or password." | **Automated** (01) |
-| Offline | With Wi-Fi and data off: "No connection. Try again when you have signal." | E2E |
+| Offline | With Wi-Fi and data off: "No connection. Try again when you have signal." | **Automated** (07) |
 | Too many tries | Repeated wrong passwords: "Too many tries. Wait N s." | E2E + API |
 | Forgot password | Forgot? → email → Send code: "If that email has an account, we sent a code." (the same for an unknown email). Code + New password → Reset password signs you in. A wrong code: "That code didn't work." Resend counts down 60 s. "Remembered it? Sign in" goes back. | E2E + API |
 | Forgot password, back (Android) | On the code step, the back button returns to the email step. | **Automated** (03) |
@@ -74,7 +74,7 @@ a version only counts once it is published.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Fresh install, no connection | With Wi-Fi and data off, a fresh install shows the "Terms and Privacy" gate from the text bundled in the build. Agree opens the app. | E2E |
+| Fresh install, no connection | With Wi-Fi and data off, a fresh install shows the "Terms and Privacy" gate from the text bundled in the build. Agree opens the app. | **Automated** (07) |
 | New version, signed out | Publish a new Privacy version in the admin. A signed-out device that's online shows the gate; Agree opens the app. | E2E + API |
 | New version, signed in | With the same new version, a signed-in device shows the gate too. Until it agrees, new requests (sharing, invites, a new sync pass) are refused by the server (`terms_needed`); a sync pass already given keeps working until it expires (`SYNC_TOKEN_MINUTES`, 5 minutes), and an open live connection closes with 4009 `terms_needed`. After Agree they work again. | E2E + API |
 | Account behind while offline | Publish a new version; once the signed-in device shows the gate, turn Wi-Fi and data off (or force quit and reopen offline: the gate is still there). Agree opens the app, which stays usable offline. Back online, the server records the agreement once (Admin: one Terms acceptance for the account, with the shown versions) without the gate asking again. | E2E + API |
