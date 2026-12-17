@@ -170,7 +170,7 @@ a version only counts once it is published.
 | Opens as a modal with ✕ | Map menu → Manage team (the cog icon, as on the Team menu's Manage team button; the toolbar's TEAM opens the Team menu instead). iPhone: slides up as a card. Android: full screen. ✕ closes it, and the map menu has closed by the time you return. | **Automated** (08) |
 | Opens without a delay | Tapping Team or Settings in the map menu starts the slide straight away. | Hand |
 | Owner layout | On A, top to bottom: the mission's name, the status line (run tag, OWNER, 2/9 members), the sharing control, requests, You, Mission settings (Members can add people; Stop everyone's location sharing and Learn more once started), then Teammates with + Invite and pending invites at its top. Compare with the Team screen (redesign) frames A–O on the RTAP App canvas. | Hand |
-| Member view | On B: the status line with "Hosted by RAVEN", You with Leave mission at the bottom, Teammates with RAVEN (OWNER), the QR button; no Mission settings, + Invite or ⋯. B's mission code says "Anyone who scans or types this code asks to join. RAVEN approves requests." | E2E + API |
+| Member view | On B: the status line with "Hosted by RAVEN", You with Leave mission at the bottom, Teammates with RAVEN (OWNER), the QR button; no Mission settings, + Invite or ⋯. B's mission code says "Anyone who scans or types this code asks to join. RAVEN approves requests." | **Automated** (15) |
 | The right ⋯ actions | On A, each teammate's ⋯ shows Remove and Force remove; each asks first in a sheet (Remove says they keep a copy). Members have no ⋯. | E2E + API |
 | ⋯ menu near the bottom | With enough teammates to scroll, scroll to the bottom and open the last teammate's ⋯: the menu opens above the button, all of it on screen, clear of the navigation bar. Rows higher up still open it below. Both platforms, portrait and landscape. | Hand |
 | Status pills | LIVE (or ENDED / STOPPED / NOT STARTED), OWNER and "2/9 members" sit on one centred line, the pills the same height. | Hand |
@@ -190,7 +190,7 @@ a version only counts once it is published.
 | Invite by scanning their code | B: Account → My code. A: Team → + Invite → Scan their code, scan B's screen. B gets an invite. | Hand |
 | Invite by typing their ID | A: Team → + Invite → Enter ID, type B's public ID (on B's Account). B gets an invite. | E2E + API |
 | Invite card and badge | B's Missions shows "Invited by RAVEN" with rank, name and member count. Back to missions in the map menu shows a badge with the count. | E2E + API |
-| Accept | The mission appears on B and starts syncing. | E2E + API |
+| Accept | The mission appears on B and starts syncing. | **Automated** (15) |
 | Decline | The card goes from B, and the pending invite from A's Team. | E2E + API |
 | Owner cancels an invite | A cancels a pending invite on Team; the card disappears from B by itself. | E2E + API |
 | Wrong kind of code | Scanning a person's code on Missions, a mission code on Scan their code, or a QR code not from RTAP each says what the code is and what to scan instead. | Hand |
