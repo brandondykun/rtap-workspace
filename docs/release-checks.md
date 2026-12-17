@@ -32,7 +32,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 |---|---|---|
 | First launch | A fresh install opens the welcome screen ("Locate. Communicate. Dominate.") → GET STARTED → Sign in, with a back arrow to the welcome. Signing in from there lands on Missions. | **Automated** (01) |
 | Continue without an account | "Continue without an account" goes to Missions. Making missions and using the map all work signed out. | **Automated** (01) |
-| Sign in | Email and password sign in. From the menu, you return to where you were. | E2E |
+| Sign in | Email and password sign in. From the menu, you return to where you were. | **Automated** (05) |
 | Empty fields | "Enter your email." / "Enter your password." | **Automated** (01) |
 | Wrong details | "Wrong email or password." | **Automated** (01) |
 | Offline | With Wi-Fi and data off: "No connection. Try again when you have signal." | E2E |
@@ -56,7 +56,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Account fields don't jump | On Sign in, Create account, Forgot password and Change password, typed text sits where the placeholder was (iOS). | Hand |
 | Callsign from the account | Signing in to an account with a different callsign shows "Callsign set to X from your account". | E2E + API |
 | First-launch callsign sheet | Opens once from Missions; Not now closes it and it doesn't come back. | E2E |
-| My code | The QR draws. | E2E |
+| My code | The QR draws. | **Automated** (05) |
 | Change password | Step 1 current, step 2 new. A wrong current password goes back to step 1. Success: "Password changed. This device stays signed in; any other device signed in to this account was signed out." A second phone on the account is signed out. Android's back button acts like the back arrow. | E2E + API |
 | Sign out | Instant, back to the map. Missions and callsign stay on the phone. | E2E |
 | Signed out elsewhere | Sign the account out from another phone (change password there). This phone shows "Your sign-in ended. Sign in again to use your account." on the map, or "You're signed out." on Account. | E2E + API |
