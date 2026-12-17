@@ -120,6 +120,7 @@ connecting for 7 days is deprovisioned (step 3).
    | `REVENUECAT_API_KEY` | web | RevenueCat secret key (`sk_...`) |
    | `REVENUECAT_WEBHOOK_AUTH` | web | `Bearer <openssl rand -hex 32>` (see step 5) |
    | `POWERSYNC_URL` | web | the PowerSync Cloud instance's URL (step 3 below; until then sync is off) |
+   | `DJANGO_ADMIN_PATH` | the app (Settings > App-Level Environment Variables) | a hidden path with a trailing slash, different for staging and production, e.g. `python3 -c "import secrets; print('console-' + secrets.token_hex(4) + '/')"`. Every component needs it: a server refuses to start at `admin/` (`api/config/security.py`). Keep it somewhere safe: it's the admin's address |
    | `SENTRY_DSN` | web, live, migrate, purge job | the `rtap-api` Sentry project's DSN (Sentry > Settings > Projects > rtap-api > Client Keys). One project for both apps: `SENTRY_ENVIRONMENT` (set in the spec) tells staging from production. Empty: nothing is reported |
 
    Use the same `DJANGO_SECRET_KEY` and `JWT_PRIVATE_KEY` on every component of one app, and different ones for
@@ -127,7 +128,7 @@ connecting for 7 days is deprovisioned (step 3).
 5. Point the domain at the app: the spec sets it (`api.rtap.app`, `staging-api.rtap.app`); the app's Settings >
    Domains shows the CNAME to add at the domain's DNS provider. Until it resolves, the API doesn't answer (it only
    accepts its own domain).
-6. Change `DJANGO_ADMIN_PATH` from `admin/` to something less obvious (keep the trailing slash).
+6. Open the admin at `https://<domain>/<DJANGO_ADMIN_PATH>` to check the path works. `/admin/` answers 404.
 7. Let the database accept the app: the cluster's Settings > Trusted sources > add the app. Check it's there: once
    the list has any entry, only listed sources can connect.
 
