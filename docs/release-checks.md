@@ -9,6 +9,9 @@ automated:
 - **E2E**: one phone, scriptable as it is (seed the account and data first).
 - **E2E + API**: one phone, with a second account acting through the API from the test's setup (inviting, approving,
   removing, ending a subscription). Still scriptable.
+- **Automated (NN)**: covered by the Maestro test `map/.maestro/flows/NN-*.yaml`. The tests run on Android only
+  (`cd map && scripts/e2e.sh` with an Android device plugged in), so skip it on Android when that test passed on
+  this build, and still check it on the iPhone by hand.
 - **Hand**: needs two phones live, a camera, airplane mode mid-flow, or judging motion and timing. Keep it manual, or
   automate it later with more tooling.
 
@@ -27,15 +30,15 @@ Platforms: both iPhone and Android unless a check says otherwise.
 
 | Check | Expected | Automate |
 |---|---|---|
-| First launch | A fresh install opens the welcome screen ("Locate. Communicate. Dominate.") → GET STARTED → Sign in, with a back arrow to the welcome. Signing in from there lands on Missions. | E2E |
-| Continue without an account | "Continue without an account" goes to Missions. Making missions and using the map all work signed out. | E2E |
+| First launch | A fresh install opens the welcome screen ("Locate. Communicate. Dominate.") → GET STARTED → Sign in, with a back arrow to the welcome. Signing in from there lands on Missions. | **Automated** (01) |
+| Continue without an account | "Continue without an account" goes to Missions. Making missions and using the map all work signed out. | **Automated** (01) |
 | Sign in | Email and password sign in. From the menu, you return to where you were. | E2E |
-| Empty fields | "Enter your email." / "Enter your password." | E2E |
-| Wrong details | "Wrong email or password." | E2E |
+| Empty fields | "Enter your email." / "Enter your password." | **Automated** (01) |
+| Wrong details | "Wrong email or password." | **Automated** (01) |
 | Offline | With Wi-Fi and data off: "No connection. Try again when you have signal." | E2E |
 | Too many tries | Repeated wrong passwords: "Too many tries. Wait N s." | E2E + API |
 | Forgot password | Forgot? → email → Send code: "If that email has an account, we sent a code." (the same for an unknown email). Code + New password → Reset password signs you in. A wrong code: "That code didn't work." Resend counts down 60 s. "Remembered it? Sign in" goes back. | E2E + API |
-| Forgot password, back (Android) | On the code step, the back button returns to the email step. | E2E |
+| Forgot password, back (Android) | On the code step, the back button returns to the email step. | **Automated** (03) |
 | Keyboard and autofill (iPhone) | On sign in, create account and change password, the keyboard doesn't blink when a password field is focused with the Passwords bar showing. Autofill offers saved passwords, and suggests a strong one on Create account. | Hand |
 | Fields stay above the keyboard | On every account screen, portrait and landscape, the focused field and its button stay visible. | Hand |
 | Reinstall (iPhone) | Delete and reinstall the app: it opens signed out, not on the old account. | Hand |
@@ -45,7 +48,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Check | Expected | Automate |
 |---|---|---|
 | Create account | Sign in → Create account. Email, Callsign (starts as the phone's) and Password, with the strength meter. Create stays disabled until "I agree to the Terms and Privacy Policy" is ticked; both links open with their Updated dates. Success goes to Confirm email. | E2E + API |
-| Password rules | Short, numbers-only and common passwords are refused with "At least 8 characters.", "Can't be only numbers.", "Too common."; one like the email with "Too close to your email." | E2E |
+| Password rules | Short, numbers-only and common passwords are refused with "At least 8 characters.", "Can't be only numbers.", "Too common."; one like the email with "Too close to your email." | **Automated** (02) |
 | Email already used | "That email already has an account." | E2E + API |
 | Confirm email | The six-digit code autofills or pastes and verifies. A wrong code: "That code didn't work." Resend counts down 60 s. Change fixes the address and sends a new code. Later, Account shows CONFIRMED (or "Not confirmed yet." with Confirm). | E2E + API |
 | Account screen | ACCOUNT across the top with the My code button at the right, over the faint terrain backdrop. PROFILE: the avatar (initials; red ! while the email isn't confirmed, amber star with a subscription, amber ticket with an Op Pass) with the callsign and its edit button, Name and rank, Public ID (Copy turns to a check), and the note "Your default callsign and rank…". SIGN-IN & PLAN: Email with CONFIRMED (or "Not confirmed yet." and Confirm), Plan ("Free", or the tier and members with when it ends; the row opens Plans), any Op Passes, Change password. Then Sign out, "Your maps stay on this device when you sign out." and Delete account, low on the page. Landscape: Profile on the left under the top bar, the rest on the right. Offline it shows the last copy. | E2E + API |
