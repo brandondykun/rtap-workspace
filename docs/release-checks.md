@@ -55,10 +55,10 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Edit callsign | Account → the callsign's pencil opens the Callsign sheet, like Name and rank's: a CALLSIGN label over the field (× empties it; typed text sits where the placeholder was), the default line, Cancel and Save, ✕ in the corner. Save or Done saves and closes; Cancel, ✕ or swiping the sheet down keeps the old callsign. Over 16 characters or other symbols shows the rule; it can't be emptied while signed in. Edited offline, it's sent once back online. | E2E + API |
 | Account fields don't jump | On Sign in, Create account, Forgot password and Change password, typed text sits where the placeholder was (iOS). | Hand |
 | Callsign from the account | Signing in to an account with a different callsign shows "Callsign set to X from your account". | E2E + API |
-| First-launch callsign sheet | Opens once from Missions; Not now closes it and it doesn't come back. | E2E |
+| First-launch callsign sheet | Opens once from Missions; Not now closes it and it doesn't come back. | **Automated** (10) |
 | My code | The QR draws. | **Automated** (05) |
 | Change password | Step 1 current, step 2 new. A wrong current password goes back to step 1. Success: "Password changed. This device stays signed in; any other device signed in to this account was signed out." A second phone on the account is signed out. Android's back button acts like the back arrow. | E2E + API |
-| Sign out | Instant, back to the map. Missions and callsign stay on the phone. | E2E |
+| Sign out | From Missions → Menu → Account: instant, back to Missions. Missions and callsign stay on the device. | E2E |
 | Signed out elsewhere | Sign the account out from another phone (change password there). This phone shows "Your sign-in ended. Sign in again to use your account." on the map, or "You're signed out." on Account. | E2E + API |
 | Delete account | DELETE ACCOUNT shows the 30-day timeline, asks for the password, and "Keep my account" backs out. Deleting shows "Account deleted. Sign in within 30 days to restore it." Maps stay on the phone. | E2E + API |
 | Restore | Signing in to a deleted account within 30 days asks "Restore account?" with the date it was requested. Restore account brings everything back; Sign out leaves it deleted. | E2E + API |
@@ -384,7 +384,7 @@ Development builds buy through RevenueCat's Test Store (`docs/store-purchases-se
 | Check | Expected | Automate |
 |---|---|---|
 | Settings layout | Modal with ✕. Portrait: Units, then Location, then the rest. Landscape: Units alone on the left. No callsign field. | E2E |
-| MGRS grid options | The grid's other settings appear only while Show MGRS grid is on. | E2E |
+| MGRS grid options | The grid's other settings appear only while Show MGRS grid is on. | **Automated** (09) |
 | Smooth menu opening | The main menu and Activity open in one move, with no map jumping. | Hand |
 | Last-opened mission card | In Missions, the mission you opened last has a LAST tag after its name (amber dot and text on an amber tag) and otherwise looks like every other card: same thin grey border, same background, grey ⋯ (grey arrow on a card without ⋯). Open another mission and come back: the LAST tag moves to it. | E2E |
 | QR sheets draw | My code, the mission code, and the code after a reset all draw. | E2E |
