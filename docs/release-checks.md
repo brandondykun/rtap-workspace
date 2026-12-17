@@ -167,7 +167,7 @@ a version only counts once it is published.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Opens as a modal with ✕ | Map menu → Manage team (the cog icon, as on the Team menu's Manage team button; the toolbar's TEAM opens the Team menu instead). iPhone: slides up as a card. Android: full screen. ✕ closes it, and the map menu has closed by the time you return. | E2E |
+| Opens as a modal with ✕ | Map menu → Manage team (the cog icon, as on the Team menu's Manage team button; the toolbar's TEAM opens the Team menu instead). iPhone: slides up as a card. Android: full screen. ✕ closes it, and the map menu has closed by the time you return. | **Automated** (08) |
 | Opens without a delay | Tapping Team or Settings in the map menu starts the slide straight away. | Hand |
 | Owner layout | On A, top to bottom: the mission's name, the status line (run tag, OWNER, 2/9 members), the sharing control, requests, You, Mission settings (Members can add people; Stop everyone's location sharing and Learn more once started), then Teammates with + Invite and pending invites at its top. Compare with the Team screen (redesign) frames A–O on the RTAP App canvas. | Hand |
 | Member view | On B: the status line with "Hosted by RAVEN", You with Leave mission at the bottom, Teammates with RAVEN (OWNER), the QR button; no Mission settings, + Invite or ⋯. B's mission code says "Anyone who scans or types this code asks to join. RAVEN approves requests." | E2E + API |
@@ -181,7 +181,7 @@ a version only counts once it is published.
 | Invites and requests arrive on their own | Two devices, both on Wi-Fi with the app open. A invites B: B's Invites section (and the map's Back to missions badge, with B on a map) shows it within a couple of seconds, without pulling down. B declines: A's Team (open) drops the pending invite within a couple of seconds. C scans A's code: A's Team shows the request at once; A declines: C's My requests says declined. Cancelling an invite or a request clears it on the other device the same way. Nothing on either device asks the server every 15 s any more (server logs: no repeated /invites/ or /join-requests/ GETs while idle). | E2E + API |
 | Pull to refresh (Android, approvers) | As the owner, or a member while Members can add people is on, pulling down reloads requests and pending invites. A member without the switch has none. iPhone has none; it updates every 15 s. | E2E + API |
 | Untouched Team keeps taking taps (iPhone) | Open Team, touch nothing for 40 s, then tap. Everything still responds. | E2E |
-| Personal mission | On A, a mission never started shows a Sharing card: "Only on this phone. Start it to share it with your team." and Start mission. No QR button. | E2E |
+| Personal mission | On A, a mission never started shows "Only on this device. Start sharing to bring your team in." and Start sharing. No QR button. | **Automated** (08) |
 
 ## Inviting someone
 
@@ -375,7 +375,7 @@ Development builds buy through RevenueCat's Test Store (`docs/store-purchases-se
 | Cancel a purchase | Cancel in the store's sheet: nothing changes, no message. | Hand |
 | Renewal reaches the server | Test Store / sandbox monthly renews within minutes: the running mission keeps running past the first period's end, without opening Plans. | Hand |
 | Restore | On a second account on the same store account, Restore purchases moves the plan there (the first account loses it). With nothing bought: "Nothing to restore". Either toast shows on Plans. | Hand |
-| No plan on Team | A host with no plan or pass: Start opens the "Sharing needs a plan or pass" sheet; its See plans opens Plans. | E2E |
+| No plan on Team | A host with no plan or pass: Start opens the "Sharing needs a plan or pass" sheet; its See plans opens Plans. | **Automated** (08) |
 | Run tag on Missions | Every card shows NOT STARTED, LIVE (green), ENDED (someone ended it: "By you" / "By its host") or STOPPED (by itself: "By itself" / "Op Pass ran out"). Start a mission on Team, go back: its card says LIVE; End it: ENDED. On a member's phone the tag follows the host's Start/End through sync, without a refresh. | Hand |
 | Refund ends access | Refund an Op Pass or plan (sandbox / Play test card): its mission stops and Account no longer shows it. | Hand |
 
