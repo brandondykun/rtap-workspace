@@ -124,6 +124,10 @@ connecting for 7 days is deprovisioned (step 3).
    | `TEST_SETUP_ACCOUNTS` | web (staging only; production never sets it) | the test accounts' emails, comma-separated, for the Maestro tests |
    | `SENTRY_DSN` | web, live, migrate, purge job | the `rtap-api` Sentry project's DSN (Sentry > Settings > Projects > rtap-api > Client Keys). One project for both apps: `SENTRY_ENVIRONMENT` (set in the spec) tells staging from production. Empty: nothing is reported |
 
+   Staging only, for the Maestro tests: in staging's admin, Site settings, set **Mission invite rate** and **Mission join
+   request rate** to `300/hour` (30/hour stops repeat runs: test user 2 sends about 8 invites a run). Production
+   keeps the defaults.
+
    Use the same `DJANGO_SECRET_KEY` and `JWT_PRIVATE_KEY` on every component of one app, and different ones for
    staging and production.
 5. Point the domain at the app: the spec sets it (`api.rtap.app`, `staging-api.rtap.app`); the app's Settings >

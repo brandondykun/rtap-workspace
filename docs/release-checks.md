@@ -190,10 +190,10 @@ a version only counts once it is published.
 |---|---|---|
 | Invite by scanning their code | B: Account → My code. A: Team → + Invite → Scan their code, scan B's screen. B gets an invite. | Hand |
 | Invite by typing their ID | A: Team → + Invite → Enter ID, type B's public ID (on B's Account). B gets an invite. | E2E + API |
-| Invite card and badge | B's Missions shows "Invited by RAVEN" with rank, name and member count. Back to missions in the map menu shows a badge with the count. | E2E + API |
+| Invite card and badge | B's Missions shows "Invited by RAVEN" with rank, name and member count. Back to missions in the map menu shows a badge with the count. | **Automated** (18) |
 | Accept | The mission appears on B and starts syncing. | **Automated** (15) |
-| Decline | The card goes from B, and the pending invite from A's Team. | E2E + API |
-| Owner cancels an invite | A cancels a pending invite on Team; the card disappears from B by itself. | E2E + API |
+| Decline | The card goes from B, and the pending invite from A's Team. | **Automated** (18) |
+| Owner cancels an invite | A cancels a pending invite on Team; the card disappears from B by itself. | **Automated** (18) |
 | Wrong kind of code | Scanning a person's code on Missions, a mission code on Scan their code, or a QR code not from RTAP each says what the code is and what to scan instead. | Hand |
 
 ## Asking to join with the mission code
@@ -209,9 +209,9 @@ a version only counts once it is published.
 | Join sheet | Signed in, Join a mission (empty screen, the Joined card, or + Join) opens a sheet with Scan QR code and Enter code, not the camera; each opens in the sheet's place. Signed out it says joining needs an account. | Hand |
 | Code boxes | Enter code and Invite by ID show eight boxes with a dash drawn between the fours (like the email code). Typing fills them left to right in capitals, the next box ringed amber; the dash is never typed. Pasting "k7mq-4xrt" or "K7MQ 4XRT" fills all eight. Backspace clears from the end. iPhone and Android, portrait and landscape: the boxes fit the sheet. | Hand |
 | Type the code | C: Join a mission → Enter code (from the sheet, or the scanner's Enter code) → type A's code in lower case, with or without the dash → Request to join. It closes (with the scanner, from there), "Request sent to <mission>" shows, and the request is under JOINED. A wrong-shaped, wrong or reset code says "Invalid code. Double check the code and try again." | Hand |
-| Cancel asks first | On C, Cancel on the request opens a sheet (not a popup), "Cancel request?", with Keep waiting beside a red Cancel request and no ✕. Offline, Cancel request says so in the sheet, which stays. | E2E + API |
-| Approve | When A approves, the mission appears on C and the request disappears by itself, without pulling to refresh. | E2E + API |
-| Decline | C's request shows as declined, and Dismiss removes it. | E2E + API |
+| Cancel asks first | On C, Cancel on the request opens a sheet (not a popup), "Cancel request?", with Keep waiting beside a red Cancel request and no ✕. Offline, Cancel request says so in the sheet, which stays. | **Automated** (19) |
+| Approve | When A approves, the mission appears on C and the request disappears by itself, without pulling to refresh. | **Automated** (19) |
+| Decline | C's request shows as declined, and Dismiss removes it. | **Automated** (19) |
 | Reset code | A: mission code → Reset code: the sheet turns into "Reset code" with Cancel beside a red Reset (no ✕, no popup); Cancel goes back to the code. Reset → back on the code, a green check and New code by it, and the hint reads "Code reset. The old code no longer works." in green until the sheet closes; VoiceOver/TalkBack says "Code reset". Then The new code shows straight away; an open mission code on B switches by itself; scanning or typing the old code says it doesn't work. A request sent before the reset still waits on A's Team, and A can approve it. | Hand |
 
 ## Members can add people
@@ -225,14 +225,14 @@ a version only counts once it is published.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Leave, keeping a copy | B: Team → Leave mission (bottom of the You card) → Keep a copy. B keeps a local copy, A's Team no longer lists B, A's Activity shows "HAWK left the mission". | E2E + API |
-| Leave without a copy | The mission goes from B entirely. | E2E + API |
+| Leave, keeping a copy | B: Team → Leave mission (bottom of the You card) → Keep a copy. B keeps a local copy, A's Team no longer lists B, A's Activity shows "HAWK left the mission". | **Automated** (20) |
+| Leave without a copy | The mission goes from B entirely. | **Automated** (20) |
 | Leave while offline | With Wi-Fi and data off: "Couldn't reach the server, so leaving … was unsuccessful. Make sure you're online, then try again." Nothing changes. | Hand |
-| Owner removes a member | B's mission becomes a local copy, with "You were removed from … Your copy is kept on this phone." A's Activity shows "RAVEN removed HAWK". | E2E + API |
-| Owner force removes a member | The mission disappears from B with "… was removed from this phone by its owner." Activity shows "RAVEN force removed HAWK from the mission". | E2E + API |
-| Owner deletes the mission | A taps ⋯ on the mission → Delete → Delete. B gets a notice that the owner deleted it, and keeps a copy. | E2E + API |
-| Removed while on the map | With B on the mission's map, A removes B. The map explains the mission went and offers what to do next. | E2E + API |
-| Notices stay dismissed | Each notice dismisses and stays gone after closing and reopening the app. | E2E + API |
+| Owner removes a member | B's mission becomes a local copy, with "You were removed from … Your copy is kept on this phone." A's Activity shows "RAVEN removed HAWK". | **Automated** (21) |
+| Owner force removes a member | The mission disappears from B with "… was removed from this phone by its owner." Activity shows "RAVEN force removed HAWK from the mission". | **Automated** (21) |
+| Owner deletes the mission | A taps ⋯ on the mission → Delete → Delete. B gets a notice that the owner deleted it, and keeps a copy. | **Automated** (21) |
+| Removed while on the map | With B on the mission's map, A removes B. The map explains the mission went and offers what to do next. | **Automated** (21) |
+| Notices stay dismissed | Each notice dismisses and stays gone after closing and reopening the app. | **Automated** (21) |
 
 ## One account on two phones
 
