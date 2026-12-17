@@ -172,7 +172,7 @@ a version only counts once it is published.
 | Opens without a delay | Tapping Team or Settings in the map menu starts the slide straight away. | Hand |
 | Owner layout | On A, top to bottom: the mission's name, the status line (run tag, OWNER, 2/9 members), the sharing control, requests, You, Mission settings (Members can add people; Stop everyone's location sharing and Learn more once started), then Teammates with + Invite and pending invites at its top. Compare with the Team screen (redesign) frames A–O on the RTAP App canvas. | Hand |
 | Member view | On B: the status line with "Hosted by RAVEN", You with Leave mission at the bottom, Teammates with RAVEN (OWNER), the QR button; no Mission settings, + Invite or ⋯. B's mission code says "Anyone who scans or types this code asks to join. RAVEN approves requests." | **Automated** (15) |
-| The right ⋯ actions | On A, each teammate's ⋯ shows Remove and Force remove; each asks first in a sheet (Remove says they keep a copy). Members have no ⋯. | E2E + API |
+| The right ⋯ actions | On A, each teammate's ⋯ shows Remove and Force remove; each asks first in a sheet (Remove says they keep a copy). Members have no ⋯. | **Automated** (15, 25) |
 | ⋯ menu near the bottom | With enough teammates to scroll, scroll to the bottom and open the last teammate's ⋯: the menu opens above the button, all of it on screen, clear of the navigation bar. Rows higher up still open it below. Both platforms, portrait and landscape. | Hand |
 | Status pills | LIVE (or ENDED / STOPPED / NOT STARTED), OWNER and "2/9 members" sit on one centred line, the pills the same height. | Hand |
 | End sharing confirm | Its red End sharing has the dark disc behind the stop mark, like the button on Team. | Hand |
@@ -269,8 +269,9 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 
 | Check | Expected | Automate |
 |---|---|---|
-| Member events | Joined, left, removed and force removed rows appear. Deleting an account shows "deleted their account and left the mission". | E2E + API |
-| Blue dot for unseen changes | Changes by others show a blue dot until you've opened Activity. | E2E + API |
+| Member events | Joined, left, removed and force removed rows appear. | **Automated** (25) |
+| Account deleted row | Deleting an account shows "deleted their account and left the mission". | E2E + API |
+| Blue dot for unseen changes | Changes by others show a blue dot until you've opened Activity. | **Automated** (25) |
 | Callsign at the time | Each row shows the callsign the person had then, even after they change it. | E2E + API |
 
 ## Name and rank (account)
@@ -279,7 +280,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 |---|---|---|
 | Edit name and rank | Account → Name and rank. Each field has its label over it (RANK, FIRST NAME, LAST NAME), in portrait and landscape. In landscape, the fields fit on one row and ✕ closes the sheet (iPhone and Android). On Android in landscape the keyboard doesn't cover the fields. With larger text the sheet scrolls to Cancel and Save. | E2E |
 | Sheets close the keyboard | In the Callsign and Name and rank sheets (and New mission), tapping the sheet away from a field or button (its title, a note) closes the keyboard, in portrait and landscape. | Hand |
-| Shown to the team | Under the callsign on Team on both phones, on invite cards, and on join requests. | E2E + API |
+| Shown to the team | Under the callsign on Team on both phones, on invite cards, and on join requests. | **Automated** (18, 25) |
 | Hidden from outsiders | Someone not in the mission never sees them. | E2E + API |
 
 ## Mission rank and callsign
