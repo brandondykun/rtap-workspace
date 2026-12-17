@@ -103,8 +103,10 @@ All of these, so no single mistake opens it:
   `test-setup/` endpoint answers 404 to everyone, before authentication (like `DevOnlyView`).
 - **Only the test accounts:** `TEST_SETUP_ACCOUNTS`, a comma-separated list of emails (staging secret). A caller not
   on it gets 404. On with an empty list is a startup error.
-- **Refused in production:** if `SENTRY_ENVIRONMENT` is `production`, the server refuses to start with
-  `TEST_SETUP_ENABLED` on.
+- **Only on staging:** the server refuses to start with `TEST_SETUP_ENABLED` on unless `SENTRY_ENVIRONMENT` is
+  `staging` (hardened 2026-12-17 from "refused in production", so production losing that name can't let it on).
+- **No routes when off:** the `test-setup/` URLs are only registered when the switch is on at startup, so a server
+  with it off answers exactly as for a path that never existed (added 2026-12-17 after the final review).
 - **Deploy specs:** `api/.do/staging.yaml` turns it on and sets the account list; `api/.do/app.yaml` sets it to
   `"false"` explicitly. `.env.example` and `docker-compose.yml` get the new variables (repo rule).
 - **Hidden from the schema** (`extend_schema(exclude=True)`), so `map/`'s generated types never see them.
