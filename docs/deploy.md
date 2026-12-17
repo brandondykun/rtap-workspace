@@ -121,6 +121,7 @@ connecting for 7 days is deprovisioned (step 3).
    | `REVENUECAT_WEBHOOK_AUTH` | web | `Bearer <openssl rand -hex 32>` (see step 5) |
    | `POWERSYNC_URL` | web | the PowerSync Cloud instance's URL (step 3 below; until then sync is off) |
    | `DJANGO_ADMIN_PATH` | the app (Settings > App-Level Environment Variables) | a hidden path with a trailing slash, different for staging and production, e.g. `python3 -c "import secrets; print('console-' + secrets.token_hex(4) + '/')"`. Every component needs it: a server refuses to start at `admin/` (`api/config/security.py`). Keep it somewhere safe: it's the admin's address |
+   | `TEST_SETUP_ACCOUNTS` | web (staging only; production never sets it) | the test accounts' emails, comma-separated, for the Maestro tests |
    | `SENTRY_DSN` | web, live, migrate, purge job | the `rtap-api` Sentry project's DSN (Sentry > Settings > Projects > rtap-api > Client Keys). One project for both apps: `SENTRY_ENVIRONMENT` (set in the spec) tells staging from production. Empty: nothing is reported |
 
    Use the same `DJANGO_SECRET_KEY` and `JWT_PRIVATE_KEY` on every component of one app, and different ones for
