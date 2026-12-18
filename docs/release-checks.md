@@ -94,7 +94,7 @@ a version only counts once it is published.
 | Check | Expected | Automate |
 |---|---|---|
 | Open a mission | A new mission centres on your first GPS fix (the crosshair metres from ME). | **Automated** (47) |
-| Opens where you left it | Pan a mission's map, leave it and come back: the map and the CTR readout are where you left them. | E2E |
+| Opens where you left it | Pan a mission's map, leave it and come back: the map and the CTR readout are where you left them. | **Automated** (48) |
 | Toolbar | Menu, Activity, LAYERS, UNIT, POINT, LINE, POLYGON, MEASURE, PLOT, AVG, LABELS, 3D, OP. Portrait: full width, scrolls sideways. Landscape: top right, narrowing beside an open panel. Rotate back and forth a few times: it never runs off the edge, and Android's width doesn't wobble. Show toolbar text switches labels and icons. | Hand |
 | Add a unit | UNIT → "Tap map" → tap or CTR → Add unit. Name, affiliation, type, echelon, rings, notes, location (Center / Map). With no name, Add stays disabled. The unit shows on the map. | E2E |
 | Unit symbol sets | Add unit → Symbol set reads Land · Air · Dismounted in words; each lists its own unit types; Echelon shows for Land only. Air and dismounted units draw on the map and reopen with their set and type. | E2E |
