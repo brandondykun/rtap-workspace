@@ -13,8 +13,9 @@ automated:
   (`cd map && scripts/e2e.sh` with an Android device plugged in), so skip it on Android when that test passed on
   this build, and still check it on the iPhone by hand. Flows run the code built into the installed app; to check an
   over-the-air update before a new build, run `OTA=1 scripts/e2e.sh` (each flow restarts onto the update first).
-- **Hand**: needs two phones live, a camera, airplane mode mid-flow, or judging motion and timing. Keep it manual, or
-  automate it later with more tooling.
+- **Hand**: needs two phones live, a camera, airplane mode mid-flow, judging motion and timing, judging how something
+  looks (a test can't read what the map draws, such as labels, zoom or tilt), or store purchases (the preview build has
+  none). Keep it manual, or automate it later with more tooling.
 
 Platforms: both iPhone and Android unless a check says otherwise.
 
@@ -59,7 +60,7 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | First-launch callsign sheet | Opens once from Missions; Not now closes it and it doesn't come back. | **Automated** (10) |
 | My code | The QR draws. | **Automated** (05) |
 | Change password | Step 1 current, step 2 new. A wrong current password goes back to step 1. Success: "Password changed. This device stays signed in; any other device signed in to this account was signed out." A second phone on the account is signed out. Android's back button acts like the back arrow. | E2E + API |
-| Sign out | From Missions → Menu → Account: instant, back to Missions. Missions and callsign stay on the device. | E2E |
+| Sign out | From Missions → Menu → Account: instant, back to Missions. Missions and callsign stay on the device. | **Automated** (10) |
 | Signed out elsewhere | Sign the account out from another phone (change password there). This phone shows "Your sign-in ended. Sign in again to use your account." on the map, or "You're signed out." on Account. | E2E + API |
 | Delete account | DELETE ACCOUNT shows the 30-day timeline, asks for the password, and "Keep my account" backs out. Deleting shows "Account deleted. Sign in within 30 days to restore it." Maps stay on the phone. | E2E + API |
 | Restore | Signing in to a deleted account within 30 days asks "Restore account?" with the date it was requested. Restore account brings everything back; Sign out leaves it deleted. | E2E + API |
@@ -96,9 +97,9 @@ a version only counts once it is published.
 | Open a mission | A new mission centres on your first GPS fix (the crosshair metres from ME). | **Automated** (47) |
 | Opens where you left it | Pan a mission's map, leave it and come back: the map and the CTR readout are where you left them. | **Automated** (48) |
 | Toolbar | Menu, Activity, LAYERS, UNIT, POINT, LINE, POLYGON, MEASURE, PLOT, AVG, LABELS, 3D, OP. Portrait: full width, scrolls sideways. Landscape: top right, narrowing beside an open panel. Rotate back and forth a few times: it never runs off the edge, and Android's width doesn't wobble. Show toolbar text switches labels and icons. | Hand |
-| Add a unit | UNIT → "Tap map" → tap or CTR → Add unit. Name, affiliation, type, echelon, rings, notes, location (Center / Map). With no name, Add stays disabled. The unit shows on the map. | E2E |
-| Unit symbol sets | Add unit → Symbol set reads Land · Air · Dismounted in words; each lists its own unit types; Echelon shows for Land only. Air and dismounted units draw on the map and reopen with their set and type. | E2E |
-| Add a point | POINT, the same way. | E2E |
+| Add a unit | UNIT → "Tap map" → tap or CTR → Add unit. Name, affiliation, type, echelon, rings, notes, location (Center / Map). With no name, Add stays disabled. The unit shows on the map. | **Automated** (06, 49) |
+| Unit symbol sets | Add unit → Symbol set reads Land · Air · Dismounted in words; each lists its own unit types; Echelon shows for Land only. Air and dismounted units draw on the map and reopen with their set and type. | **Automated** (13, 49) |
+| Add a point | POINT, the same way. | **Automated** (06, 49) |
 | New unit and point symbols | Land: Special forces, SOF, Air assault, Aviation, Drone unit, Military police, Signal, Civil affairs, CBRN, Supply, Maintenance, Transportation. Points: Contact point, Passage point, Traffic control post (TCP), Firing point (FP), Supply point, Ammunition supply point (ASP), Ambulance exchange point (AXP), Mine, Vital ground (VG, purple like Key terrain), Detainee collection point (DET), Medical evacuation point (MEP; found by "medevac"), Booby trap. Each shows its own symbol in the list and on the map. | Hand |
 | New area types | Polygon type lists Area of operations (AO), Attack position (ATK), Assault position (ASLT), Landing zone (LZ), Pickup zone (PZ), Drop zone (DZ), Detainee holding area (DHA), Forward arming and refueling point (FARP), Brigade/Division/Corps support area (BSA/DSA/CSA), Base camp (BC), Blue/Purple kill box (BKB/PKB), Dead space area (DA). Searching a label (e.g. "farp") finds it; a saved area shows its label on the map. | Hand |
 | New and corrected line types | Line type lists FEBA, LD/LC, Final coordination line (FCL), Probable line of deployment (PLD, dashed), Battle handover line (BHL), Release line (RL), Delay line (DLY), Bridgehead line (BL), Main supply route (MSR), Alternate supply route (ASR). Restrictive fire line is solid. A new route is named ROUTE-1, reads "ROUTE …" and has no arrowhead; an older route named RTE-1 still reads RTE-1. A new axis is named AXIS-1; renamed DAVID it reads DAVID, still with its arrow. | Hand |
@@ -120,16 +121,17 @@ a version only counts once it is published.
 | Notes | "No notes — tap to add" edits in place. On Android the keyboard opens, not just a cursor. | Hand |
 | Copy a coordinate (iPhone) | Long-press an item's coordinate copies it. | E2E |
 | Stray map tap | Tapping blank map clears the selection, but never loses text typed in Set manually or Quick plot. | Hand |
-| Layers | Units / Points / Lines / Polys tabs with counts (99+). Unit chips: All plus each affiliation; an empty one is dimmed. Search, Show all / Hide all, rings on and off, hide per row, tap a row to open it (Back returns to Layers). An empty tab: "No … yet". The Top button after scrolling. | E2E |
+| Layers | Units / Points / Lines / Polys tabs with counts. Unit chips: All plus each affiliation; an empty one is dimmed. Search, Show all / Hide all, rings on and off, hide per row (a hidden unit is gone from the map), tap a row to open it (Back returns to Layers). An empty tab: "No … yet". | **Automated** (12, 50) |
+| Layers, long lists | Counts stop at 99+; the Top button after scrolling a long list. (Also in the LayersMenu component tests.) | Hand |
 | Overlays | Add overlay, rename, show/hide, delete through its sheet ("Delete overlay?"). A duplicate name: "There is already an overlay named …". In an item's view: Add to / Take out of / Move to Base, each at once, with the line under them saying where it is. | **Automated** (12, 45) |
 | Delete overlay sheet, the look | A sheet, not a popup: "Delete overlay?" … "Its items are not deleted…", Cancel beside a red Delete, no ✕; compare with the "Delete overlay sheet" frame. | Hand |
-| Labels and 3D | LABELS turns names on and off; 3D tilts the map. | E2E |
+| Labels and 3D | LABELS turns names on and off; 3D tilts the map. | Hand |
 | OP | OP → tap or CTR to place, drag to look around, the eye-height slider, Exit. The ME row shows the OP. On iPhone, a two-finger tap doesn't zoom out and snap back. | Hand |
 | Measure | Set start → Set end → tap a point to edit, Set at CTR, Stop measuring. Snaps to units and points. | Hand |
 | Averaging | AVG shows AVERAGE MODE; walking pauses it ("you moved …") with Resume / Stop. With location off or not on GPS, the message says what to switch on. | Hand |
 | Readouts | CTR: the crosshair's grid, distance and bearing from you. ME: your grid, ALT, ± accuracy; tapping it recentres and follows. Landscape is compact bottom right; Minimal grids in landscape shows just the grids. Show center grid off hides CTR. A menu pulled past halfway hides them. Text and icons have the 1 px outline, no dark backing. | Hand |
-| Crosshair and CTR buttons | The crosshair sits in the middle of the visible map beside any open panel. CTR actions show the crosshair icon. | E2E |
-| Zoom and north | Zoom +/− (Show zoom buttons) and North up work. | E2E |
+| Crosshair and CTR buttons | The crosshair sits in the middle of the visible map beside any open panel. CTR actions show the crosshair icon. | Hand |
+| Zoom and north | Zoom +/− (Show zoom buttons) and North up work. | Hand |
 | MGRS grid | Show MGRS grid, labels, 100 m lines, color and line strength all change the map. | Hand |
 | Units of measure | Coordinates (MGRS · Lat/Lon), Angles (Degrees · Mils), Altitude (Meters · Feet) change every readout, a form's ALT and an item's view (a form's location fields stay MGRS, for typing a grid), and changing back changes them back. | **Automated** (09, 44) |
 | Map settings | Basemap, symbol size, label size, terrain height, terrain in 2D, north reference, manual declination and panel background each take effect. | Hand |
@@ -226,7 +228,8 @@ a version only counts once it is published.
 | Cancel asks first | On C, Cancel on the request opens a sheet (not a popup), "Cancel request?", with Keep waiting beside a red Cancel request and no ✕. Offline, Cancel request says so in the sheet, which stays. | **Automated** (19) |
 | Approve | When A approves, the mission appears on C and the request disappears by itself, without pulling to refresh. | **Automated** (19) |
 | Decline | C's request shows as declined, and Dismiss removes it. | **Automated** (19) |
-| Reset code | A: mission code → Reset code: the sheet turns into "Reset code" with Cancel beside a red Reset (no ✕, no popup); Cancel goes back to the code. Reset → back on the code, a green check and New code by it, and the hint reads "Code reset. The old code no longer works." in green until the sheet closes; VoiceOver/TalkBack says "Code reset". Then The new code shows straight away; an open mission code on B switches by itself; scanning or typing the old code says it doesn't work. A request sent before the reset still waits on A's Team, and A can approve it. | Hand |
+| Reset code | A: mission code → Reset code: the sheet turns into "Reset code"; Cancel goes back to the same code. Reset → back on a new code, marked new, and it draws; the old code is refused ("isn't valid any more") and the new one asks to join. | **Automated** (51) |
+| Reset code, the rest | The confirm step's look (Cancel beside a red Reset, no ✕, no popup); the green hint "Code reset. The old code no longer works." until the sheet closes; VoiceOver/TalkBack says "Code reset". An open mission code on B switches by itself; scanning the old code says it doesn't work. A request sent before the reset still waits on A's Team, and A can approve it. | Hand |
 
 ## Members can add people
 
@@ -361,9 +364,9 @@ Development builds buy through RevenueCat's Test Store (`docs/store-purchases-se
 
 | Check | Expected | Automate |
 |---|---|---|
-| Plans shows the store's prices | Account → Plan row: the plan pill (FREE PLAN or the plan in use); Subscription lists four tiers with members and prices, Monthly / Annual switch them and the terms under the button; Op Pass lists three passes with the 72-hour card and "One-time purchase". Picking a tier changes the button ("Subscribe · Platoon $9.99/mo"). Restore purchases, Terms and Privacy under it. Portrait and landscape, iPhone and Android. | E2E |
+| Plans shows the store's prices | Account → Plan row: the plan pill (FREE PLAN or the plan in use); Subscription lists four tiers with members and prices, Monthly / Annual switch them and the terms under the button; Op Pass lists three passes with the 72-hour card and "One-time purchase". Picking a tier changes the button ("Subscribe · Platoon $9.99/mo"). Restore purchases, Terms and Privacy under it. Portrait and landscape, iPhone and Android. | Hand |
 | Buy a plan | Pick Squad and press Subscribe: the store's sheet, then "Squad is active" shows on Plans, which stays open with the pill on SQUAD PLAN and Squad marked CURRENT. Account shows Squad Monthly · 9 members. Start on a personal mission works. | Hand |
-| CURRENT follows the period | With Squad monthly, Plans opens on Monthly with Squad CURRENT; on Annual, Squad isn't CURRENT and the button says Switch. With Squad annual, it opens on Annual. | E2E |
+| CURRENT follows the period | With Squad monthly, Plans opens on Monthly with Squad CURRENT; on Annual, Squad isn't CURRENT and the button says Switch. With Squad annual, it opens on Annual. | Hand |
 | Switch tier | With Squad, Switch to Platoon: Account shows Platoon · 30 members; on Android only one subscription remains in Google Play. | Hand |
 | Buy an Op Pass | Op Pass → Squad → Buy: "Op Pass added"; Plans' Op Pass card shows 1 unused Op Pass; starting a mission uses it (72 h). | Hand |
 | Op Passes on Account | After buying a pass, Account has an Op Passes row: "Squad Op Pass, Not used yet. Bought …". Once a mission starts with it: "In use on <mission>. Expires …" (72 h on). Used-up passes drop off; no row without passes. | Hand |
@@ -408,7 +411,8 @@ Development builds buy through RevenueCat's Test Store (`docs/store-purchases-se
 | Settings layout | Modal with ✕. Portrait: Units, then Location, then the rest. Landscape: Units alone on the left. No callsign field. | **Automated** (09, 46) |
 | MGRS grid options | The grid's other settings appear only while Show MGRS grid is on. | **Automated** (09) |
 | Smooth menu opening | The main menu and Activity open in one move, with no map jumping. | Hand |
-| Last-opened mission card | In Missions, the mission you opened last has a LAST tag after its name (amber dot and text on an amber tag) and otherwise looks like every other card: same thin grey border, same background, grey ⋯ (grey arrow on a card without ⋯). Open another mission and come back: the LAST tag moves to it. | E2E |
-| QR sheets draw | My code, the mission code, and the code after a reset all draw. | E2E |
+| Last-opened mission card | In Missions, the mission you opened last has a LAST tag after its name. Open another mission and come back: the LAST tag moves to it. | **Automated** (14) |
+| Last-opened mission card, the look | The LAST tag is an amber dot and text on an amber tag, and the card otherwise looks like every other: same thin grey border, same background, grey ⋯ (grey arrow on a card without ⋯). | Hand |
+| QR sheets draw | My code, the mission code, and the code after a reset all draw. | **Automated** (05, 16, 51) |
 | Keyboard in sheets | In every sheet, portrait and landscape, the keyboard never traps you: Cancel or ✕ stays reachable. | Hand |
 | Sheet swipe and ✕ (Android) | Swiping down on a sheet's top closes it; the ✕ beside the title still takes taps. | Hand |
