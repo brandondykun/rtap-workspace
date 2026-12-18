@@ -11,7 +11,8 @@ automated:
   removing, ending a subscription). Still scriptable.
 - **Automated (NN)**: covered by the Maestro test `map/.maestro/flows/NN-*.yaml`. The tests run on Android only
   (`cd map && scripts/e2e.sh` with an Android device plugged in), so skip it on Android when that test passed on
-  this build, and still check it on the iPhone by hand.
+  this build, and still check it on the iPhone by hand. Flows run the code built into the installed app; to check an
+  over-the-air update before a new build, run `OTA=1 scripts/e2e.sh` (each flow restarts onto the update first).
 - **Hand**: needs two phones live, a camera, airplane mode mid-flow, or judging motion and timing. Keep it manual, or
   automate it later with more tooling.
 
@@ -260,7 +261,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Seats, the joiner's side | With the mission full, a tenth person's Accept on an invite says "That mission is full (9 of 9 members), so you couldn't join…", and the invite stays; once there's room, Accept works. | **Automated** (34) |
 | One running mission | Start sharing a second mission while one is shared: ""<first>" is already being shared, and you can share one mission at a time. End sharing it, then tap Start sharing again." | **Automated** (29) |
 | No plan | On an account with no subscription and no Op Pass, Start says "Starting a mission needs a subscription or an Op Pass, and this account has neither…" and nothing uploads. | E2E + API |
-| Op Pass | With only a test Op Pass, Start uses it: Account then lists it used on that mission, running out 72 h after the first start. A second mission can't start with it. | E2E + API |
+| Op Pass | With only a test Op Pass, Start uses it: Account then lists it used on that mission, running out 72 h after the first start. A second mission can't start with it. | **Automated** (35) |
 | End | A: End mission asks "End this mission?", then the card reads "Ended. Start it again to pick up where you left off." B's map turns view only (add tools greyed) with a toast saying it isn't running any more; B's live location stops. | Hand |
 | Start again picks up | A starts it again: the same members, map and history; B can edit again and live locations come back. | Hand |
 | Idle end | Dev wrench → Make idle: the card reads "Ended after 24 hours unused…", B's map turns view only at once (through sync). | E2E + API |
