@@ -135,7 +135,8 @@ a version only counts once it is published.
 | Team menu search | The search button (Open search / Close search) opens a field that filters everyone by callsign, rank or name; your own row ("… (you)") stays only while it matches too; with no match it reads "No members match "<search>"." | Hand |
 | Team menu, your card | Your card is first, on a darker rounded card: your blue arrow marker, your callsign and a YOU pill. VoiceOver/TalkBack read "<callsign> (you)" and your status. | Hand |
 | Team menu header | The header reads TEAM alone (no member count); Search and Manage team sit side by side on the right. | Hand |
-| Requests waiting indicators | A hosts Op Iron; B scans its code. Within a couple of seconds, without pulling down: A's Missions card for Op Iron shows an amber pill on the map picture's top right corner (person-and-clock icon and the count, ringed in the screen's colour; compare with the "Mission card · join requests" design frame), read as "1 request waiting", and tapping the pill opens Team for it (tapping the rest of the card opens the map); the pill isn't clipped, also on the last-opened card; on Op Iron's map, TEAM has an amber dot (VoiceOver: "TEAM, requests waiting"); the Team menu's Manage team button shows the count at its top right, and Manage team's Requests heading shows the same amber circle with the count (VoiceOver: "Requests, 1 request waiting"); the main menu's Manage team row shows it before the chevron, and so does Manage team on Op Iron's ⋯ sheet in Missions. A approves or declines: every indicator goes. A request on another mission doesn't dot this map's TEAM. A member sees them only while Members can add people is on (turning it on or off updates them within seconds). Portrait and landscape; the count doesn't clip on the small header button. | E2E + API |
+| Requests waiting indicators | A hosts Op Iron; B asks to join with its code. Within a couple of seconds, without pulling down: A's Missions card for Op Iron shows a pill read as "1 request waiting", and tapping it opens Team for it (Requests, read as "Requests, 1 request waiting"); on Op Iron's map, TEAM has a dot (read as "TEAM, requests waiting"), and the main menu's Manage team row shows the count. A approves: every indicator goes. | **Automated** (31) |
+| Requests waiting, the look | The pill is amber on the map picture's top right corner (person-and-clock icon and the count, ringed in the screen's colour; compare with the "Mission card · join requests" design frame), not clipped, also on the last-opened card; tapping the rest of the card opens the map. The Team menu's Manage team button shows the count at its top right, and so does Manage team on Op Iron's ⋯ sheet in Missions. A request on another mission doesn't dot this map's TEAM. A member sees them only while Members can add people is on (turning it on or off updates them within seconds). Portrait and landscape; the count doesn't clip on the small header button. VoiceOver reads them as on Android. | Hand |
 | Team menu status words | Status lines are words only, no icon beside them; Active is green on active rows. Use Developer menu → Team preview to see every state. | Hand |
 | Team menu, mission not running | Ended or not started mission: the menu shows "Locations show while the mission is running." and every member reads Not sharing. | Hand |
 | Team menu, Manage team | The Manage team button in the header opens the Team screen. | Hand |
@@ -220,8 +221,8 @@ a version only counts once it is published.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Switch on | B sees + Invite, can invite, and can see and approve requests. B's mission code says requests show on Team for B to approve. | E2E + API |
-| Switch off | B's controls disappear. An invite B sent earlier still works. | E2E + API |
+| Switch on | B sees + Invite, can invite, and can see and approve requests. B's mission code says requests show on Team for B to approve. | **Automated** (30) |
+| Switch off | B's controls disappear. An invite B sent earlier still works. | **Automated** (30) |
 
 ## Leaving, removing, deleting
 
@@ -255,7 +256,8 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Start shares and starts | On A, Team → Start mission. It reads "Starting…", then "Live · 1/9 members", and the QR button appears. Only that mission reaches the server. | E2E + API |
 | A free member joins | B scans A's code (or accepts an invite) with no subscription, and joins. Live locations and edits work both ways. | Hand |
 | Invites to a stopped mission wait | A ends the mission, invites C. C's Accept says "That mission isn't being shared right now, so you couldn't join. Ask its host to start sharing it, then tap Accept again." and the invite stays. A starts it; C's Accept works. | **Automated** (24) |
-| Seats | On Squad (9), fill seats to 9 with the dev wrench: the host's Team card shows "9/9 members" in red; a tenth person's Accept says the mission is full (9 of 9 members). Fill to 10 and End then Start: "This mission has more members than your plan allows… It has 10 members and your plan allows 9." | E2E + API |
+| Seats | On Squad (9), fill seats to 9 with the dev wrench: the host's Team reads "9/9 members" in red, and approving a tenth person's request says "This mission is full (9 of 9 members), so they weren't added…". Fill to 10 and End sharing: Team shows "Too many members to share it: 10, and your plan allows 9…" with See plans, and no Start sharing. | **Automated** (33) |
+| Seats, the joiner's side | With the mission full, a tenth person's Accept on an invite says the mission is full (9 of 9 members), and the invite stays. | E2E + API |
 | One running mission | Start sharing a second mission while one is shared: ""<first>" is already being shared, and you can share one mission at a time. End sharing it, then tap Start sharing again." | **Automated** (29) |
 | No plan | On an account with no subscription and no Op Pass, Start says "Starting a mission needs a subscription or an Op Pass, and this account has neither…" and nothing uploads. | E2E + API |
 | Op Pass | With only a test Op Pass, Start uses it: Account then lists it used on that mission, running out 72 h after the first start. A second mission can't start with it. | E2E + API |
@@ -296,7 +298,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Clear back to the account values | Empty both fields and Save. Team shows the account callsign and rank again. | **Automated** (22) |
 | Taken callsign refused | Type another member's callsign: "The callsign … is already taken in this mission. Callsigns within a mission must be unique. Choose another." Only the callsign field turns red, and the screen stays open. | **Automated** (22) |
 | Numbered on joining | C's account has the same callsign as someone in the mission; C joins and becomes "<callsign> 2", with a one-time Missions notice ("… is already taken in <mission>, so you're … 2 there…") and a note on the You card ("… is already taken in this mission, so you're … 2 here. Tap Edit to change it."). Activity's joined row shows "<callsign> 2" (a new member gets no separate callsign row). | **Automated** (23) |
-| Changing the account callsign | Missions where you didn't set one follow the new callsign; one where you set one keeps it; where the new one is taken, you keep the old one, with a notice and a note on the card. | E2E + API |
+| Changing the account callsign | Missions where you didn't set one follow the new callsign; one where you set one keeps it; where the new one is taken, you keep the old one, with a notice and a note on the card. | **Automated** (23, 32) |
 | Saving only a rank keeps the number | As "<callsign> 2", change only the rank. You stay numbered, and the You card keeps its "… is already taken…" note. | **Automated** (23) |
 | About explains it | About → Callsign and rank reads correctly. | **Automated** (14) |
 
