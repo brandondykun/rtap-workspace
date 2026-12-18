@@ -81,11 +81,13 @@ a version only counts once it is published.
 | New version, signed out | Publish a new Privacy version in the admin. A signed-out device that's online shows the gate; Agree opens the app. | **Automated** (17) |
 | New version, signed in | With the same new version, a signed-in device shows the gate too, with Sign out and Delete account. Until it agrees, new requests (sharing, invites, a new sync pass) are refused by the server (`terms_needed`). After Agree they work again. | **Automated** (17) |
 | Sync pass and live connection while behind | With a new version published, a sync pass already given keeps working until it expires (`SYNC_TOKEN_MINUTES`, 5 minutes), and an open live connection closes with 4009 `terms_needed`. After Agree they work again. | E2E + API |
-| Account behind while offline | Publish a new version; once the signed-in device shows the gate, turn Wi-Fi and data off (or force quit and reopen offline: the gate is still there). Agree opens the app, which stays usable offline. Back online, the server records the agreement once (Admin: one Terms acceptance for the account, with the shown versions) without the gate asking again. | E2E + API |
+| Account behind while offline | Publish a new version; once the signed-in device shows the gate, turn Wi-Fi and data off (or force quit and reopen offline: the gate is still there). Agree opens the app, which stays usable offline. Back online with the app left open, the server records the agreement within seconds, without the gate asking again (not even after the app goes to the background and back). | **Automated** (42) |
+| Agreement recorded once | After that, Admin shows one Terms acceptance for the account, with the shown versions. | Hand |
 | Live locations reconnect after Agree | On a running shared mission with the map open and live locations on, publish a new version: the live connection closes and teammates go. Agree on the gate: live locations connect again and teammates come back without reopening the map. | E2E + API |
 | Stopping sharing while behind | With the account behind, turn location sharing off in a mission before agreeing: the device's position disappears from teammates' maps right away, not after 24 hours. | E2E + API |
 | Account made in the admin | An account created in the admin gets the gate on its first sign-in. | E2E + API |
-| Sign out and Delete account while behind | On the gate, Sign out signs the device out, and Delete account starts the deletion as on the Account screen. | E2E + API |
+| Sign out while behind | On the gate, Sign out signs the device out. The device itself hasn't agreed to the new version either, so the signed-out gate follows ("The Terms or Privacy Policy changed…", Agree only), then Missions. | **Automated** (42) |
+| Delete account while behind | On the gate, Delete account starts the deletion as on the Account screen. | Hand |
 
 ## Map
 
