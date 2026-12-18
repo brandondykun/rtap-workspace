@@ -163,8 +163,8 @@ a version only counts once it is published.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Shared mark and role | After B joins, the mission shows Shared · 2, with Owner on A and Member on B. A mission on only one phone shows no mark. | E2E + API |
-| All, Shared and Personal filter | Once a mission is shared, Missions shows All, Shared and Personal pills with counts above the sort row. Shared lists only missions someone else is in; Personal the rest (including one uploaded that nobody has joined). The choice survives closing and reopening the app. An account with nothing shared shows no pills. | E2E + API |
+| Who hosts, on the card | Once B joins, A's card says "You host · 2/N members" and B's "Host <A's callsign> · 2/N members". A mission only on this device says neither (ON DEVICE). | **Automated** (38) |
+| Groups and filters | With a mission hosted, one joined and one only on this device: HOSTING, JOINED and PERSONAL, each with its count, and the pills All / Hosting / Joined / Personal with theirs. A filter lists only its group, and stays picked after the app restarts. (How it all looks: Missions grouped by kind.) | **Automated** (38) |
 | Live edits | Units, points, lines and areas added, moved, renamed or deleted on one phone appear on the other within seconds. | Hand |
 | Offline edits catch up | Put B in airplane mode, add, move and delete a few items, turn airplane mode off. A shows exactly those changes: nothing lost or duplicated. | Hand |
 
@@ -254,17 +254,18 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Check | Expected | Automate |
 |---|---|---|
 | Personal missions stay on the phone | Sign A in with a few missions on the phone. Nothing uploads: B (or the admin) sees none of them. Each mission's Activity says "This mission stays on this device. Start it to share it with your team." | E2E + API |
-| Start shares and starts | On A, Team → Start mission. It reads "Starting…", then "Live · 1/9 members", and the QR button appears. Only that mission reaches the server. | E2E + API |
+| Start shares and starts | On A, with two missions only on the device, Team → Start sharing on one: "Live · 1/9 members", End sharing, and the Show mission code button appears. Only that mission reaches the server. | E2E + API |
+| Starting… while it starts | Start sharing reads "Starting…" until the server answers (too brief for a test to catch). | Hand |
 | A free member joins | B scans A's code (or accepts an invite) with no subscription, and joins. Live locations and edits work both ways. | Hand |
 | Invites to a stopped mission wait | A ends the mission, invites C. C's Accept says "That mission isn't being shared right now, so you couldn't join. Ask its host to start sharing it, then tap Accept again." and the invite stays. A starts it; C's Accept works. | **Automated** (24) |
 | Seats | On Squad (9), fill seats to 9 with the dev wrench: the host's Team reads "9/9 members" in red, and approving a tenth person's request says "This mission is full (9 of 9 members), so they weren't added…". Fill to 10 and End sharing: Team shows "Too many members to share it: 10, and your plan allows 9…" with See plans, and no Start sharing. | **Automated** (33) |
 | Seats, the joiner's side | With the mission full, a tenth person's Accept on an invite says "That mission is full (9 of 9 members), so you couldn't join…", and the invite stays; once there's room, Accept works. | **Automated** (34) |
 | One running mission | Start sharing a second mission while one is shared: ""<first>" is already being shared, and you can share one mission at a time. End sharing it, then tap Start sharing again." | **Automated** (29) |
-| No plan | On an account with no subscription and no Op Pass, Start says "Starting a mission needs a subscription or an Op Pass, and this account has neither…" and nothing uploads. | E2E + API |
+| No plan | On an account with no subscription and no Op Pass, Team → Start sharing opens "Sharing needs a plan or pass" (what a subscription and an Op Pass give, and that the mission starts once you have one) with See plans and Not now. Not now goes back, and nothing reaches the server. | E2E + API |
 | Op Pass | With only a test Op Pass, Start uses it: Account then lists it used on that mission, running out 72 h after the first start. A second mission can't start with it. | **Automated** (35) |
 | End | A: End mission asks "End this mission?", then the card reads "Ended. Start it again to pick up where you left off." B's map turns view only (add tools greyed) with a toast saying it isn't running any more; B's live location stops. | Hand |
 | Start again picks up | A starts it again: the same members, map and history; B can edit again and live locations come back. | Hand |
-| Idle end | Dev wrench → Make idle: the card reads "Ended after 24 hours unused…", B's map turns view only at once (through sync). | E2E + API |
+| Idle end | A shared mission unused for 24 hours (staging's dev endpoint, or the dev wrench → Make idle) stops by itself. The host's Team reads "Stopped by itself after 24 hours unused. Start sharing again…" with By itself and Start sharing, and the card STOPPED. A member's open map turns view only at once, with a toast. | **Automated** (37) |
 | Member's side of End and Start | With B on the map, A ends the mission: B sees "This mission isn't being shared any more…" and the add tools grey out at once. B's Missions card locks (ENDED) or unlocks within a few seconds of the host's End or Start, without leaving the screen, and with B's device making no requests for it. | **Automated** (28) |
 | Paused on Missions | While A's mission isn't running, B's card shows its ENDED / STOPPED tag. A tap opens a sheet (not a popup), "<Mission> isn't live", with ✕, Make a copy (plain) and Open (amber): Open opens the map view only (the add tools greyed out), Make a copy opens the copy, ✕ closes it. Compare with the "Mission isn't live sheet" frame on the RTAP App canvas. Both platforms. | **Automated** (28) |
 | Edits made while stopped | B in airplane mode; A ends the mission; B edits it; airplane mode off. The edits go into "<name> (copy)" on B's phone only, and a sync problem says "Changed while the mission wasn't running." | Hand |
@@ -278,7 +279,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Member events | Joined, left, removed and force removed rows appear. | **Automated** (25) |
 | Account deleted row | Deleting an account shows "deleted their account and left the mission". | E2E + API |
 | Blue dot for unseen changes | Changes by others show a blue dot until you've opened Activity. | **Automated** (25) |
-| Callsign at the time | Each row shows the callsign the person had then, even after they change it. | E2E + API |
+| Callsign at the time | Each row shows the callsign the person had then, even after they change it (joined under the old one; the change and later rows under the new one). | **Automated** (39) |
 
 ## Name and rank (account)
 
@@ -287,7 +288,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Edit name and rank | Account → Name and rank. Each field has its label over it (RANK, FIRST NAME, LAST NAME), in portrait and landscape. In landscape, the fields fit on one row and ✕ closes the sheet (iPhone and Android). On Android in landscape the keyboard doesn't cover the fields. With larger text the sheet scrolls to Cancel and Save. | E2E |
 | Sheets close the keyboard | In the Callsign and Name and rank sheets (and New mission), tapping the sheet away from a field or button (its title, a note) closes the keyboard, in portrait and landscape. | Hand |
 | Shown to the team | Under the callsign on Team on both phones, on invite cards, and on join requests. | **Automated** (18, 25) |
-| Hidden from outsiders | Someone not in the mission never sees them. | E2E + API |
+| Hidden from outsiders | Someone not in the mission never sees them: their join request shows only the mission and its count (an invite shows only its sender's). Once in, Team shows them. | **Automated** (40) |
 
 ## Mission rank and callsign
 
@@ -319,7 +320,8 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | One marker for one account | B and B2 are on the same account and both have the map open. A sees one marker for B, not two. | Hand |
 | Hand over | B's phone switches Your location off, closes the map or signs out: B2's marker shows on A at once. If B's phone just goes silent, B2 takes over 60 s after it stops. There's never a gap or a second marker. | Hand |
 | Removed, left or stopped | When B is removed from the mission, leaves it, the mission stops (ended, idle, or A's plan lapsed) or is deleted, B's marker vanishes from A's map. | E2E + API |
-| Your location on by default | A fresh join of a mission shows Your location already on in its Team screen. B's marker appears for teammates without touching it. | E2E + API |
+| Your location on by default | A fresh join of a mission shows Your location already on in its Team screen. | **Automated** (41) |
+| Your marker without touching it | After that fresh join, B's marker appears for teammates without B touching anything. | Hand |
 | Locked-device walk (iPhone and Android) | Both on a running shared mission with Always allowed; B opens the map, locks the device and walks. On A, B's marker turns hollow and keeps moving. iPhone shows the location indicator; Android shows "Sharing your location" / "With <Mission>. Turn it off on the mission's Team screen." Unlock and open the map: the marker is solid again. | Hand |
 | Keepalive while still | B locked and standing still for 5 min or more: B's marker on A doesn't dim or show an age. | Hand |
 | Denied and While Using | Location denied: Your location says "Not shared. Allow location for RTAP in Settings to share it." with Open Settings, and no prompt repeats on later opens. With only While Using: "Shared while the map is open. Allow Always in Settings to share in the background."; the marker shows while the map is open and the app doesn't ask again. The one-time "Share in the background" sheet shows once before the system's Always prompt; Not now doesn't ask again. | Hand |
@@ -327,7 +329,8 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Owner stop, locked device | A taps Stop everyone's location sharing in Mission settings (confirm; toast "Everyone's location sharing is off."), only shown while the mission is sharing (not before it starts, nor once ended or stopped); Learn more under it opens the short explanation sheet. B's locked device stops sharing (notification or indicator goes) and B's marker vanishes on A. | Hand |
 | Owner stop, offline device | B in airplane mode when A stops everyone, then back online: Your location is off on B. On next open, B sees once "The mission owner stopped location sharing for everyone." with "To share yours again, turn on Your location on this mission's Team screen." Not shown again. B turns it on and it stays on. | Hand |
 | Owner stop, notice after unlock | B shares from the background with the device locked when A stops everyone. B's sharing stops (notification or indicator goes) and no toast flashes by unseen. B unlocks and opens RTAP: the notice "The mission owner stopped location sharing for everyone." / "To share yours again, turn on Your location on this mission's Team screen." shows once, and not again on the next open. Also with RTAP swiped away before unlocking: shown once on the next open. | Hand |
-| Joined after an owner stop | A stops everyone, then C joins the mission. C's Your location stays on, C sees no notice, and C's marker appears on A (C's positions are accepted). | E2E + API |
+| Joined after an owner stop | A stops everyone, then C joins the mission. C's Your location stays on and C sees no notice. A stopping everyone again while C's map is open: the notice, and C's switch off. | **Automated** (41) |
+| Joined after an owner stop, the marker | In that case C's marker appears on A (C's positions are accepted). | Hand |
 | Rename while locked (Android) | B shares from the background with the device locked; A renames the mission. B keeps sharing (B's hollow marker keeps moving on A, the notification stays). B unlocks with the map open: the notification shows the new name, and sharing carries on. Also when B's role changes while locked. | Hand |
 | Swipe-away stops | B shares from the background, then swipes RTAP away from the app switcher: sharing stops, B's marker dims and goes after a minute, and the notification or indicator goes. | Hand |
 | No resume after a system relaunch | After the system relaunches the app on its own (Android: kill it from developer options; or after a restart), nothing shares until B opens a mission's map again. | Hand |
