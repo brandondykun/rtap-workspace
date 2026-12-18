@@ -93,7 +93,8 @@ a version only counts once it is published.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Open a mission | Opens where you left it; a new mission centres on your first GPS fix. | E2E |
+| Open a mission | A new mission centres on your first GPS fix (the crosshair metres from ME). | **Automated** (47) |
+| Opens where you left it | Pan a mission's map, leave it and come back: the map and the CTR readout are where you left them. | E2E |
 | Toolbar | Menu, Activity, LAYERS, UNIT, POINT, LINE, POLYGON, MEASURE, PLOT, AVG, LABELS, 3D, OP. Portrait: full width, scrolls sideways. Landscape: top right, narrowing beside an open panel. Rotate back and forth a few times: it never runs off the edge, and Android's width doesn't wobble. Show toolbar text switches labels and icons. | Hand |
 | Add a unit | UNIT → "Tap map" → tap or CTR → Add unit. Name, affiliation, type, echelon, rings, notes, location (Center / Map). With no name, Add stays disabled. The unit shows on the map. | E2E |
 | Unit symbol sets | Add unit → Symbol set reads Land · Air · Dismounted in words; each lists its own unit types; Echelon shows for Land only. Air and dismounted units draw on the map and reopen with their set and type. | E2E |
@@ -114,12 +115,14 @@ a version only counts once it is published.
 | Long press | Adds an enemy unit (with Long press to add unit on). While adding or editing a unit, it moves that unit. While drawing, it adds a point. Never in OP or while measuring. | Hand |
 | Draw a line | LINE → tap points, CTR, Move to CTR, Undo, Done. Fewer than 2 points: "A line needs at least 2 points". | Hand |
 | Draw a polygon | POLYGON → points, or a circle with Radius (0 or over 500 km: "Radius must be more than 0 and at most 500 km"). | Hand |
-| View and edit an item | Tap an item: read-only view with Center (Fit for lines and polygons), Show/Hide, Ring, Lengths, Delete ("Tap again" to confirm). Edit unlocks, Save or Cancel locks. Opening a saved line fits it on screen. | E2E |
+| View and edit an item | Tap an item: read-only view with Center, Show/Hide, Delete ("Tap again" to confirm). Edit unlocks; Cancel locks, and Save keeps the change. | **Automated** (06, 45) |
+| View and edit, lines and rings | Fit for lines and polygons, Ring, Lengths. Opening a saved line fits it on screen. | Hand |
 | Notes | "No notes — tap to add" edits in place. On Android the keyboard opens, not just a cursor. | Hand |
 | Copy a coordinate (iPhone) | Long-press an item's coordinate copies it. | E2E |
 | Stray map tap | Tapping blank map clears the selection, but never loses text typed in Set manually or Quick plot. | Hand |
 | Layers | Units / Points / Lines / Polys tabs with counts (99+). Unit chips: All plus each affiliation; an empty one is dimmed. Search, Show all / Hide all, rings on and off, hide per row, tap a row to open it (Back returns to Layers). An empty tab: "No … yet". The Top button after scrolling. | E2E |
-| Overlays | Add overlay, rename, show/hide, delete (a sheet, not a popup: "Delete overlay?" … "Its items are not deleted…", Cancel beside a red Delete, no ✕; compare with the "Delete overlay sheet" frame). A duplicate name: "There is already an overlay named …". In an item: Add to / Take out of / Move to Base. | E2E |
+| Overlays | Add overlay, rename, show/hide, delete through its sheet ("Delete overlay?"). A duplicate name: "There is already an overlay named …". In an item's view: Add to / Take out of / Move to Base, each at once, with the line under them saying where it is. | **Automated** (12, 45) |
+| Delete overlay sheet, the look | A sheet, not a popup: "Delete overlay?" … "Its items are not deleted…", Cancel beside a red Delete, no ✕; compare with the "Delete overlay sheet" frame. | Hand |
 | Labels and 3D | LABELS turns names on and off; 3D tilts the map. | E2E |
 | OP | OP → tap or CTR to place, drag to look around, the eye-height slider, Exit. The ME row shows the OP. On iPhone, a two-finger tap doesn't zoom out and snap back. | Hand |
 | Measure | Set start → Set end → tap a point to edit, Set at CTR, Stop measuring. Snaps to units and points. | Hand |
@@ -128,7 +131,7 @@ a version only counts once it is published.
 | Crosshair and CTR buttons | The crosshair sits in the middle of the visible map beside any open panel. CTR actions show the crosshair icon. | E2E |
 | Zoom and north | Zoom +/− (Show zoom buttons) and North up work. | E2E |
 | MGRS grid | Show MGRS grid, labels, 100 m lines, color and line strength all change the map. | Hand |
-| Units of measure | Coordinates (MGRS · Lat/Lon), Angles (Degrees · Mils), Altitude (Meters · Feet) change every readout and form. | E2E |
+| Units of measure | Coordinates (MGRS · Lat/Lon), Angles (Degrees · Mils), Altitude (Meters · Feet) change every readout, a form's ALT and an item's view (a form's location fields stay MGRS, for typing a grid), and changing back changes them back. | **Automated** (09, 44) |
 | Map settings | Basemap, symbol size, label size, terrain height, terrain in 2D, north reference, manual declination and panel background each take effect. | Hand |
 | Location off | Deny location: the banner "Location is off, so your position and range are hidden…" with Settings and Dismiss; dismissed, it stays gone. Settings shows "Location is off…" with Open Settings. Turning it on in system settings and coming back shows your position. | Hand |
 | Team menu on shared missions only | The toolbar shows TEAM on a shared mission and not on a personal one. | Hand |
@@ -145,7 +148,8 @@ a version only counts once it is published.
 | Team menu, Manage team | The Manage team button in the header opens the Team screen. | Hand |
 | Team menu closes when sharing stops | With the menu open, stop sharing the mission (or have the host do it): the menu closes and TEAM goes. | Hand |
 | Team menu layouts | Portrait shows a sheet and landscape a drawer; both scroll with a long member list. | Hand |
-| Manual position | Use my position from manual: type a grid, or Choose on map / Adjust on map. The ME row uses it. | E2E |
+| Manual position | Use my position from Manual → Set: type a grid; the ME row uses it, marked MANUAL. | **Automated** (47) |
+| Manual position on the map | Choose on map, and Adjust on map for one already set. | Hand |
 | Allow Once (iPhone) | After an Allow Once grant expires, choosing GPS asks again. | Hand |
 | Activity dots | Amber while changes wait to upload, red when one needs fixing, blue for unseen changes from others. | E2E + API |
 
@@ -153,11 +157,15 @@ a version only counts once it is published.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Open | PLOT → the card under the toolbar with zone, square, easting, northing. Zone and square come from the crosshair, and easting has the keyboard up (on Android too, not just a cursor). | E2E |
-| Typing | Pasting a full grid into the first field spreads it across all four. Backspace in an empty field goes back one. | E2E |
-| Validation | "Valid · … from you" for a good grid; "Easting and northing are digits only", "Easting and northing need the same number of digits", "Not an MGRS reference". Plot stays disabled until valid. | E2E |
-| Plot | Plot works on the first tap with the keyboard up (iPhone). The map moves to the TEMP POINT with a dashed line from you; the card shows its grid and ALT. | E2E |
-| Clear and save | Clear removes it. Save → Unit / Point opens Add with the location filled in. | E2E |
+| Open | PLOT → the card under the toolbar with zone, square, easting, northing. Zone and square come from the crosshair. | **Automated** (04, 43) |
+| Open, the keyboard | Easting has the keyboard up on opening (on Android too, not just a cursor). | Hand |
+| Typing | Each field moves on to the next once full, so a grid types straight through. Backspace in an empty field goes back one, so a whole grid erases in one go. | **Automated** (43) |
+| Pasting a grid | Pasting a full grid into the first field spreads it across all four. | Hand |
+| Validation | "Valid · … from you" for a good grid; "Easting and northing need the same number of digits". Plot stays disabled until valid. | **Automated** (04, 11, 43) |
+| Validation, pasted text | Pasting letters into easting or northing: "Easting and northing are digits only"; a pasted reference that isn't one: "Not an MGRS reference". | Hand |
+| Plot | The map moves to the TEMP POINT; the card shows its grid and ALT. | **Automated** (04, 43) |
+| Plot, first tap and the line | Plot works on the first tap with the keyboard up (iPhone). A dashed line runs from you to the TEMP POINT. | Hand |
+| Clear and save | Clear removes it. Save → Unit / Point opens Add with the location filled in. | **Automated** (04, 11, 43) |
 | Stays open | Tapping the map doesn't close the card; Cancel does. Opening another menu ends quick plot. | **Automated** (11) |
 | Landscape keyboard (Android) | Cancel and Plot stay above the keyboard. | Hand |
 
@@ -287,7 +295,8 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 
 | Check | Expected | Automate |
 |---|---|---|
-| Edit name and rank | Account → Name and rank. Each field has its label over it (RANK, FIRST NAME, LAST NAME), in portrait and landscape. In landscape, the fields fit on one row and ✕ closes the sheet (iPhone and Android). On Android in landscape the keyboard doesn't cover the fields. With larger text the sheet scrolls to Cancel and Save. | E2E |
+| Edit name and rank | Account → Name and rank: Rank, First name and Last name, in portrait and landscape. In landscape, the fields fit on one row and ✕ closes the sheet. | **Automated** (05, 46) |
+| Name and rank, the rest | Each label sits over its field. On Android in landscape the keyboard doesn't cover the fields. With larger text the sheet scrolls to Cancel and Save. | Hand |
 | Sheets close the keyboard | In the Callsign and Name and rank sheets (and New mission), tapping the sheet away from a field or button (its title, a note) closes the keyboard, in portrait and landscape. | Hand |
 | Shown to the team | Under the callsign on Team on both phones, on invite cards, and on join requests. | **Automated** (18, 25) |
 | Hidden from outsiders | Someone not in the mission never sees them: their join request shows only the mission and its count (an invite shows only its sender's). Once in, Team shows them. | **Automated** (40) |
@@ -396,7 +405,7 @@ Development builds buy through RevenueCat's Test Store (`docs/store-purchases-se
 
 | Check | Expected | Automate |
 |---|---|---|
-| Settings layout | Modal with ✕. Portrait: Units, then Location, then the rest. Landscape: Units alone on the left. No callsign field. | E2E |
+| Settings layout | Modal with ✕. Portrait: Units, then Location, then the rest. Landscape: Units alone on the left. No callsign field. | **Automated** (09, 46) |
 | MGRS grid options | The grid's other settings appear only while Show MGRS grid is on. | **Automated** (09) |
 | Smooth menu opening | The main menu and Activity open in one move, with no map jumping. | Hand |
 | Last-opened mission card | In Missions, the mission you opened last has a LAST tag after its name (amber dot and text on an amber tag) and otherwise looks like every other card: same thin grey border, same background, grey ⋯ (grey arrow on a card without ⋯). Open another mission and come back: the LAST tag moves to it. | E2E |
