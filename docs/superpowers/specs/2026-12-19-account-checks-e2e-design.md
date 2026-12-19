@@ -78,8 +78,12 @@ same as for a caller not on the list.
 
 ### 2. Throwaway accounts (`map/.maestro/.env.local`, staging secret)
 
-- There are two new emails, **`USER4_EMAIL`** and **`USER5_EMAIL`**, the second used only by Confirm email's
-  Change. Each throwaway flow starts and ends with `test-setup/accounts/` for user 4, so a failed run leaves nothing
+- Two new test accounts follow the existing convention:
+  - **`TEST_ANDROID_4`**: `support+test-android-4@eratas.dev`, with a password and callsign in `.env.local`.
+  - **`TEST_ANDROID_5`**: `support+test-android-5@eratas.dev`, email only. It's the address Confirm email's Change
+    switches to.
+
+  The flows see them as `USER4_*` and `USER5_EMAIL`. Each throwaway flow starts and ends with `test-setup/accounts/` for user 4, so a failed run leaves nothing
   behind that matters.
 - Both emails are added to **`TEST_SETUP_ACCOUNTS`** in `api/.do/staging.yaml` and in the staging secret.
 - The real emails (confirm and reset codes) go to these addresses: a few per full run.
