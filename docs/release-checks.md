@@ -54,14 +54,15 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Email already used | "That email already has an account." | E2E + API |
 | Confirm email | The six-digit code autofills or pastes and verifies. A wrong code: "That code didn't work." Resend counts down 60 s. Change fixes the address and sends a new code. Later, Account shows CONFIRMED (or "Not confirmed yet." with Confirm). | E2E + API |
 | Account screen | ACCOUNT across the top with the My code button at the right, over the faint terrain backdrop. PROFILE: the avatar (initials; red ! while the email isn't confirmed, amber star with a subscription, amber ticket with an Op Pass) with the callsign and its edit button, Name and rank, Public ID (Copy turns to a check), and the note "Your default callsign and rank…". SIGN-IN & PLAN: Email with CONFIRMED (or "Not confirmed yet." and Confirm), Plan ("Free", or the tier and members with when it ends; the row opens Plans), any Op Passes, Change password. Then Sign out, "Your maps stay on this device when you sign out." and Delete account, low on the page. Landscape: Profile on the left under the top bar, the rest on the right. Offline it shows the last copy. | E2E + API |
-| Edit callsign | Account → the callsign's pencil opens the Callsign sheet, like Name and rank's: a CALLSIGN label over the field (× empties it; typed text sits where the placeholder was), the default line, Cancel and Save, ✕ in the corner. Save or Done saves and closes; Cancel, ✕ or swiping the sheet down keeps the old callsign. Over 16 characters or other symbols shows the rule; it can't be emptied while signed in. Edited offline, it's sent once back online. | E2E + API |
+| Edit callsign | Account → the callsign's pencil opens the Callsign sheet, like Name and rank's: a CALLSIGN label over the field (× empties it), the default line, Cancel and Save, ✕ in the corner. Save saves and closes, on the device and the account; Cancel or ✕ keeps the old callsign. Over 16 characters or other symbols shows the rule; it can't be emptied while signed in. | **Automated** (56) |
+| Edit callsign, the rest | Typed text sits where the placeholder was; Done on the keyboard saves; swiping the sheet down keeps the old callsign. Edited offline, it's sent once back online. | Hand |
 | Account fields don't jump | On Sign in, Create account, Forgot password and Change password, typed text sits where the placeholder was (iOS). | Hand |
 | Callsign from the account | Signing in to an account with a different callsign shows "Callsign set to X from your account". | **Automated** (27) |
 | First-launch callsign sheet | Opens once from Missions; Not now closes it and it doesn't come back. | **Automated** (10) |
 | My code | The QR draws. | **Automated** (05) |
 | Change password | Step 1 current, step 2 new. A wrong current password goes back to step 1. Success: "Password changed. This device stays signed in; any other device signed in to this account was signed out." A second phone on the account is signed out. Android's back button acts like the back arrow. | E2E + API |
 | Sign out | From Missions → Menu → Account: instant, back to Missions. Missions and callsign stay on the device. | **Automated** (10) |
-| Signed out elsewhere | Sign the account out from another phone (change password there). This phone shows "Your sign-in ended. Sign in again to use your account." on the map, or "You're signed out." on Account. | E2E + API |
+| Signed out elsewhere | Sign the account out from another phone (change password there). This phone shows "Your sign-in ended. Sign in again to use your account." on the map, or "You're signed out." on Account. | **Automated** (55) |
 | Delete account | DELETE ACCOUNT shows the 30-day timeline, asks for the password, and "Keep my account" backs out. Deleting shows "Account deleted. Sign in within 30 days to restore it." Maps stay on the phone. | E2E + API |
 | Restore | Signing in to a deleted account within 30 days asks "Restore account?" with the date it was requested. Restore account brings everything back; Sign out leaves it deleted. | E2E + API |
 | First sign-in with missions on the phone | Asks in a sheet (not a popup) "Add this device's missions to your account?", naming how many and the email, with Cancel beside amber Add and sign in and no ✕. Add and sign in keeps them under the account; Cancel leaves you signed out on the sign-in screen. | **Automated** (27) |
@@ -153,7 +154,8 @@ a version only counts once it is published.
 | Manual position | Use my position from Manual → Set: type a grid; the ME row uses it, marked MANUAL. | **Automated** (47) |
 | Manual position on the map | Choose on map, and Adjust on map for one already set. | Hand |
 | Allow Once (iPhone) | After an Allow Once grant expires, choosing GPS asks again. | Hand |
-| Activity dots | Amber while changes wait to upload, red when one needs fixing, blue for unseen changes from others. | E2E + API |
+| Activity dots | Amber while changes wait to upload (offline), going once they upload; blue for unseen changes from others (a teammate's new point, also in Activity and Layers). | **Automated** (54) |
+| Activity dot red | Red when a change needs fixing. | Hand |
 
 ## Quick plot
 
@@ -266,7 +268,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 
 | Check | Expected | Automate |
 |---|---|---|
-| Personal missions stay on the phone | Sign A in with a few missions on the phone. Nothing uploads: B (or the admin) sees none of them. Each mission's Activity says "This mission stays on this device. Start it to share it with your team." | E2E + API |
+| Personal missions stay on the phone | Sign A in with a few missions on the phone. Nothing uploads: B (or the admin) sees none of them. Each mission's Activity says "This mission stays on this device. Start sharing to bring your team in." | **Automated** (53) |
 | Start shares and starts | On A, with two missions only on the device, Team → Start sharing on one: "Live · 1/9 members", End sharing, and the Show mission code button appears. Only that mission reaches the server. | **Automated** (36) |
 | Starting… while it starts | Start sharing reads "Starting…" until the server answers (too brief for a test to catch). | Hand |
 | A free member joins | B scans A's code (or accepts an invite) with no subscription, and joins. Live locations and edits work both ways. | Hand |
@@ -328,12 +330,13 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Labels hide zoomed out | Zoom A out past the level where point labels disappear: B's callsign disappears with them, and B's disc and cone stay. Zoom back in: the callsign returns. | E2E + API |
 | Closing the app dims | B closes the app. On A the marker dims after 60 s, its cone disappears, and it shows the age: "<N> s ago", then "<N> min ago", then "<N> h ago". | Hand |
 | Gone after 24 h | With B still closed, B's marker stays on A, dimmed, with its age in hours ("3 h ago"), and disappears 24 h after B's last update. (The 24 h cut-off itself is covered by the server tests; a hand check only needs the marker still there after an hour or more.) | Hand |
-| Share off hides you | B turns off Your location on the mission's Team screen, with B's map open, then again with B's map closed. B vanishes from A at once both times. | E2E + API |
+| Share off hides you | B turns off Your location on the mission's Team screen, with B's map open, then again with B's map closed. B vanishes from A at once both times. (A's side, B sharing with the map open then turning off, is flow 52: A's Team menu lists B in the same states the markers show.) | Hand |
 | Share off while offline | With B in airplane mode, turn Your location off on Team, then turn airplane mode off. B vanishes from A once B is back online. | Hand |
 | Switch hidden | With live locations off on the server, Team has no Your location row. It is also hidden when signed out. | E2E + API |
 | One marker for one account | B and B2 are on the same account and both have the map open. A sees one marker for B, not two. | Hand |
 | Hand over | B's phone switches Your location off, closes the map or signs out: B2's marker shows on A at once. If B's phone just goes silent, B2 takes over 60 s after it stops. There's never a gap or a second marker. | Hand |
-| Removed, left or stopped | When B is removed from the mission, leaves it, the mission stops (ended, idle, or A's plan lapsed) or is deleted, B's marker vanishes from A's map. | E2E + API |
+| Removed, left or stopped | When B is removed from the mission, leaves it, or the mission ends, B's marker vanishes from A's map (checked on A's Team menu, which lists the states the markers show). | **Automated** (52) |
+| Removed, left or stopped, the rest | B's marker also vanishes when the mission goes idle or A's plan lapses, or it's deleted; the marker itself goes from the map. | Hand |
 | Your location on by default | A fresh join of a mission shows Your location already on in its Team screen. | **Automated** (41) |
 | Your marker without touching it | After that fresh join, B's marker appears for teammates without B touching anything. | Hand |
 | Locked-device walk (iPhone and Android) | Both on a running shared mission with Always allowed; B opens the map, locks the device and walks. On A, B's marker turns hollow and keeps moving. iPhone shows the location indicator; Android shows "Sharing your location" / "With <Mission>. Turn it off on the mission's Team screen." Unlock and open the map: the marker is solid again. | Hand |
