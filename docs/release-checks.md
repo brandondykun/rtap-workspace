@@ -38,8 +38,8 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Empty fields | "Enter your email." / "Enter your password." | **Automated** (01) |
 | Wrong details | "Wrong email or password." | **Automated** (01) |
 | Offline | With Wi-Fi and data off: "No connection. Try again when you have signal." | **Automated** (07) |
-| Too many tries | Repeated wrong passwords: "Too many tries. Wait N s." | E2E + API |
-| Forgot password | Forgot? → email → Send code: "If that email has an account, we sent a code." (the same for an unknown email). Code + New password → Reset password signs you in. A wrong code: "That code didn't work." Resend counts down 60 s. "Remembered it? Sign in" goes back. | E2E + API |
+| Too many tries | Repeated wrong passwords: "Too many tries. Wait N s." | **Automated** (64) |
+| Forgot password | Forgot? → email → Send code: "If that email has an account, we sent a code." (the same for an unknown email). Code + New password → Reset password signs you in. A wrong code: "That code didn't work." Resend counts down 60 s. "Remembered it? Sign in" goes back. | **Automated** (62) |
 | Forgot password, back (Android) | On the code step, the back button returns to the email step. | **Automated** (03) |
 | Keyboard and autofill (iPhone) | On sign in, create account and change password, the keyboard doesn't blink when a password field is focused with the Passwords bar showing. Autofill offers saved passwords, and suggests a strong one on Create account. | Hand |
 | Fields stay above the keyboard | On every account screen, portrait and landscape, the focused field and its button stay visible. | Hand |
@@ -49,10 +49,12 @@ Platforms: both iPhone and Android unless a check says otherwise.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Create account | Sign in → Create account. Email, Callsign (starts as the phone's) and Password, with the strength meter. Create stays disabled until "I agree to the Terms and Privacy Policy" is ticked; both links open with their Updated dates. Success goes to Confirm email. | E2E + API |
+| Create account | Sign in → Create account. Email, Callsign (starts as the phone's) and Password, with the strength meter. Create stays disabled until "I agree to the Terms and Privacy Policy" is ticked; both links show their Updated dates. Success goes to Confirm email. | **Automated** (60) |
+| Create account, the links | The Terms and Privacy Policy links open the documents. | Hand |
 | Password rules | Short, numbers-only and common passwords are refused with "At least 8 characters.", "Can't be only numbers.", "Too common."; one like the email with "Too close to your email." | **Automated** (02) |
 | Email already used | "That email already has an account." | E2E + API |
-| Confirm email | The six-digit code autofills or pastes and verifies. A wrong code: "That code didn't work." Resend counts down 60 s. Change fixes the address and sends a new code. Later, Account shows CONFIRMED (or "Not confirmed yet." with Confirm). | E2E + API |
+| Confirm email | The six-digit code pastes and verifies. A wrong code: "That code didn't work." Resend counts down 60 s. Change fixes the address and sends a new code. Later, Account shows CONFIRMED (or "Not confirmed yet." with Confirm). | **Automated** (60, 61) |
+| Confirm email, autofill | The code autofills from the email or message suggestion above the keyboard. | Hand |
 | Account screen | ACCOUNT across the top with the My code button at the right, over the faint terrain backdrop. PROFILE: the avatar (initials; red ! while the email isn't confirmed, amber star with a subscription, amber ticket with an Op Pass) with the callsign and its edit button, Name and rank, Public ID (Copy turns to a check), and the note "Your default callsign and rank…". SIGN-IN & PLAN: Email with CONFIRMED (or "Not confirmed yet." and Confirm), Plan ("Free", or the tier and members with when it ends; the row opens Plans), any Op Passes, Change password. Then Sign out, "Your maps stay on this device when you sign out." and Delete account, low on the page. Landscape: Profile on the left under the top bar, the rest on the right. Offline it shows the last copy. | **Automated** (57) |
 | Account screen, how it looks | The faint terrain backdrop; the avatar's marks (initials; red ! while the email isn't confirmed, amber star with a subscription, amber ticket with an Op Pass); "Not confirmed yet." with Confirm on an unconfirmed account. | Hand |
 | Edit callsign | Account → the callsign's pencil opens the Callsign sheet, like Name and rank's: a CALLSIGN label over the field (× empties it), the default line, Cancel and Save, ✕ in the corner. Save saves and closes, on the device and the account; Cancel or ✕ keeps the old callsign. Over 16 characters or other symbols shows the rule; it can't be emptied while signed in. | **Automated** (56) |
@@ -61,14 +63,15 @@ Platforms: both iPhone and Android unless a check says otherwise.
 | Callsign from the account | Signing in to an account with a different callsign shows "Callsign set to X from your account". | **Automated** (27) |
 | First-launch callsign sheet | Opens once from Missions; Not now closes it and it doesn't come back. | **Automated** (10) |
 | My code | The QR draws. | **Automated** (05) |
-| Change password | Step 1 current, step 2 new. A wrong current password goes back to step 1. Success: "Password changed. This device stays signed in; any other device signed in to this account was signed out." A second phone on the account is signed out. Android's back button acts like the back arrow. | E2E + API |
+| Change password | Step 1 current, step 2 new. A wrong current password goes back to step 1. Success: "Password changed. This device stays signed in; any other device signed in to this account was signed out." A second phone on the account is signed out. Android's back button acts like the back arrow. | **Automated** (63) |
 | Sign out | From Missions → Menu → Account: instant, back to Missions. Missions and callsign stay on the device. | **Automated** (10) |
 | Signed out elsewhere | Sign the account out from another phone (change password there). This phone shows "Your sign-in ended. Sign in again to use your account." on the map, or "You're signed out." on Account. | **Automated** (55) |
-| Delete account | DELETE ACCOUNT shows the 30-day timeline, asks for the password, and "Keep my account" backs out. Deleting shows "Account deleted. Sign in within 30 days to restore it." Maps stay on the phone. | E2E + API |
-| Restore | Signing in to a deleted account within 30 days asks "Restore account?" with the date it was requested. Restore account brings everything back; Sign out leaves it deleted. | E2E + API |
+| Delete account | DELETE ACCOUNT shows the 30-day timeline, asks for the password, and "Keep my account" backs out. Deleting shows "Account deleted. Sign in within 30 days to restore it." Maps stay on the phone. | **Automated** (65) |
+| Restore | Signing in to a deleted account within 30 days asks "Restore account?" with the date it was requested. Restore account brings everything back; Sign out leaves it deleted. | **Automated** (65) |
 | First sign-in with missions on the phone | Asks in a sheet (not a popup) "Add this device's missions to your account?", naming how many and the email, with Cancel beside amber Add and sign in and no ✕. Add and sign in keeps them under the account; Cancel leaves you signed out on the sign-in screen. | **Automated** (27) |
 | The same sheet elsewhere | The back button on that sheet leaves you signed out on the sign-in screen, like Cancel. | **Automated** (27) |
-| The same sheet elsewhere, the rest | A swipe down on that sheet does the same. The same sheet comes up from Forgot password and Restore. | E2E + API |
+| The same sheet elsewhere, swipe and Forgot password | A swipe down on that sheet does what Cancel does. The same sheet comes up from Forgot password. | **Automated** (62) |
+| The same sheet elsewhere, Restore | With missions only on the device (signed out, never an account's), restoring a deleted account brings up the same sheet. | Hand |
 | A second account on the phone | Signing in as another account opens its own (maybe empty) missions on Missions, with its own callsign. Signing back in to the first brings its missions and callsign back. | **Automated** (27) |
 | Nothing carries over between accounts | Nothing from the other account's open map (selection, drafts, quick plot) carries over after switching accounts. | **Automated** (58) |
 | Accounts picker | Signed out with two or more accounts used on the phone, Missions shows the MISSIONS OF … picker; switching shows that account's missions. | **Automated** (27) |
@@ -88,7 +91,7 @@ a version only counts once it is published.
 | Account behind while offline | Publish a new version; once the signed-in device shows the gate, turn Wi-Fi and data off (or force quit and reopen offline: the gate is still there). Agree opens the app, which stays usable offline. Back online with the app left open, the server records the agreement within seconds, without the gate asking again (not even after the app goes to the background and back). | **Automated** (42) |
 | Agreement recorded once | After that, Admin shows one Terms acceptance for the account, with the shown versions. | Hand |
 | Live locations reconnect after Agree | On a running shared mission with the map open and live locations on, publish a new version: the live connection closes and teammates go. Agree on the gate: live locations connect again and teammates come back without reopening the map. | E2E + API |
-| Stopping sharing while behind | With the account behind, turn location sharing off in a mission before agreeing: the device's position disappears from teammates' maps right away, not after 24 hours. | E2E + API |
+| Stopping sharing while behind | With the account behind, turn location sharing off in a mission before agreeing: the device's position disappears from teammates' maps right away, not after 24 hours. The gate covers the app, so the way to stop is the gate's Sign out. | **Automated** (66) |
 | Account made in the admin | An account created in the admin gets the gate on its first sign-in. | E2E + API |
 | Sign out while behind | On the gate, Sign out signs the device out. The device itself hasn't agreed to the new version either, so the signed-out gate follows ("The Terms or Privacy Policy changed…", Agree only), then Missions. | **Automated** (42) |
 | Delete account while behind | On the gate, Delete account starts the deletion as on the Account screen. | Hand |
@@ -332,7 +335,8 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Labels hide zoomed out | Zoom A out past the level where point labels disappear: B's callsign disappears with them, and B's disc and cone stay. Zoom back in: the callsign returns. | E2E + API |
 | Closing the app dims | B closes the app. On A the marker dims after 60 s, its cone disappears, and it shows the age: "<N> s ago", then "<N> min ago", then "<N> h ago". | Hand |
 | Gone after 24 h | With B still closed, B's marker stays on A, dimmed, with its age in hours ("3 h ago"), and disappears 24 h after B's last update. (The 24 h cut-off itself is covered by the server tests; a hand check only needs the marker still there after an hour or more.) | Hand |
-| Share off hides you | B turns off Your location on the mission's Team screen, with B's map open, then again with B's map closed. B vanishes from A at once both times. (A's side, B sharing with the map open then turning off, is flow 52: A's Team menu lists B in the same states the markers show.) | Hand |
+| Share off hides you | B turns off Your location on the mission's Team screen with B's map open: B's position is gone from the server at once. (A's side, B sharing with the map open then turning off, is flow 52: A's Team menu lists B in the same states the markers show.) | **Automated** (67) |
+| Share off hides you, map closed | The same with B's map closed (sharing from the background): B vanishes from A at once. | Hand |
 | Share off while offline | With B in airplane mode, turn Your location off on Team, then turn airplane mode off. B vanishes from A once B is back online. | Hand |
 | Switch hidden | Signed out, a shared mission's Team has no Your location row (signed in, it has). | **Automated** (59) |
 | Switch hidden, live locations off | With live locations off on the server, Team has no Your location row. | Hand |
