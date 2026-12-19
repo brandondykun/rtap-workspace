@@ -1,6 +1,6 @@
 # Group 6: account checks and the last live-location checks, automated
 
-Status: draft for review, 2026-12-19. Spans `api/` (three more staging-only `test-setup/` endpoints) and
+Status: approved approach (code swap) 2026-12-19; addresses set. Spans `api/` (three more staging-only `test-setup/` endpoints) and
 `map/.maestro/` (helpers and about nine flows). Builds on
 `docs/superpowers/specs/2026-12-17-staging-test-setup-design.md`; every safety rule there applies unchanged.
 
@@ -55,7 +55,7 @@ sharer's side of Share off hides you). They can't be automated with what exists 
 - **C. Read the inbox.** Gmail's API from a Mac-side helper. Maestro can't call it mid-flow without a local server
   in between, and it would need Google credentials. Rejected.
 
-I recommend **A**. It's the only one that leaves the real code path untouched, and the part B adds (the emailed code
+**Owner chose A (2026-12-19), to keep test code out of production.**  It's the only one that leaves the real code path untouched, and the part B adds (the emailed code
 matching the stored one) is already covered by `accounts/tests`.
 
 ## The design
@@ -78,7 +78,7 @@ same as for a caller not on the list.
 
 ### 2. Throwaway accounts (`map/.maestro/.env.local`, staging secret)
 
-- There are two new emails, **`USER4_EMAIL`** and **`USER4_EMAIL_NEW`**, the second used only by Confirm email's
+- There are two new emails, **`USER4_EMAIL`** and **`USER5_EMAIL`**, the second used only by Confirm email's
   Change. Each throwaway flow starts and ends with `test-setup/accounts/` for user 4, so a failed run leaves nothing
   behind that matters.
 - Both emails are added to **`TEST_SETUP_ACCOUNTS`** in `api/.do/staging.yaml` and in the staging secret.
@@ -102,7 +102,7 @@ All of them run as user 1 (`AS: "1"`), so only one sign-in per flow counts towar
 | # | Flow | Covers |
 |---|---|---|
 | 60 | Create account | Create account starts with the device's callsign. The strength meter moves. Create stays disabled until the box is ticked. Terms and Privacy open with their Updated dates. Success goes to Confirm email, where a wrong code shows "That code didn't work." and the code from `emailCode` confirms. Account shows CONFIRMED. Ends by purging user 4. |
-| 61 | Confirm email later | User 4 starts not confirmed. The avatar's red !, "Not confirmed yet." and Confirm are all there. Resend counts down 60 s. Change to `USER4_EMAIL_NEW` sends a new code, and that code confirms. The code is pasted (`setClipboard`) to cover paste. |
+| 61 | Confirm email later | User 4 starts not confirmed. The avatar's red !, "Not confirmed yet." and Confirm are all there. Resend counts down 60 s. Change to `USER5_EMAIL` sends a new code, and that code confirms. The code is pasted (`setClipboard`) to cover paste. |
 | 62 | Forgot password | An unknown email and user 4's both get "If that email has an account, we sent a code." A wrong code shows "That code didn't work." Resend counts down. Reset password with the right code signs in. "Remembered it? Sign in" goes back. With a mission on the device, the same "Add this device's missions…" sheet comes up, and a **swipe down** on it acts like Cancel. |
 | 63 | Change password | A wrong current password goes back to step 1. Success shows its message, and the script's own sign-in for user 4 is now refused. Android's back button acts like the back arrow. |
 | 64 | Too many tries | Wrong passwords for user 4 until "Too many tries. Wait N s.", then the flow waits until Sign in works again. |
