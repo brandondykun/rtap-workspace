@@ -228,24 +228,27 @@ a version only counts once it is published.
 | Check | Expected | Automate |
 |---|---|---|
 | Mission code draws | A: Team → QR button. The code draws, not a blank square, with the code to type under it (like K7MQ-4XRT: 8 letters and numbers, never 0, O, 1, I, L or U). | **Automated** (16) |
-| Tall sheets scroll | In landscape (iPhone and Android), a shared mission's ⋯ sheet and the Missions menu (☰) scroll under their title, so the last row (Leave, About) can be reached; the title and ✕ stay put. | **Automated** (74) |
+| Tall sheets scroll | In landscape (iPhone and Android), a shared mission's ⋯ sheet and the Missions menu (☰) reach their last row (Leave, About), scrolling under their title where they don't fit; the title and ✕ stay put. (On a Pixel 7a both fit.) | **Automated** (74) |
 | Tall sheets scroll, Start with… | In landscape, Start with… scrolls the same way. | Hand |
-| Code on the ⋯ sheet | A shared mission's ⋯ sheet (host or member, running or stopped) shows MISSION CODE with the code and Copy / Share, above its rows; a mission only on this device has none, and no Manage team row either (Rename, Delete and Start sharing only). A shared one's Manage team row has the cog icon (as on the map menu) and opens Team. | **Automated** (74) |
-| Copy and Share | Copy puts K7MQ-4XRT on the clipboard and the button itself turns to a green check (Copied) for two seconds; no toast. | **Automated** (74) |
+| Code on the ⋯ sheet | A member's ⋯ sheet on a running shared mission shows MISSION CODE with the code and Copy / Share, above its rows; Manage team opens Team. A mission only on this device has none, and no Manage team row (Rename, Delete and Start sharing). | **Automated** (74) |
+| Code on the ⋯ sheet, host and stopped | The same on the host's sheet and on a stopped mission; Manage team has the cog icon (as on the map menu). | Hand |
+| Copy and Share | Copy puts K7MQ-4XRT on the clipboard. | **Automated** (74) |
+| Copy, the button | The Copy button itself turns to a green check (Copied) for two seconds; no toast. | Hand |
 | Share | Share opens the share sheet with "Join "<mission>" in RTAP: on Missions, tap Join a mission, then Enter code, and type K7MQ-4XRT." | Hand |
 | Mission code works offline | With A in airplane mode, the mission code sheet still shows the code. | **Automated** (74) |
 | Request to join | C: Missions → scan A's mission code. The request shows under JOINED on C as a dashed amber card on a faint amber fill, short dashes the same thickness on every side and corners like the mission cards above (amber clock tile, the mission's name, "Waiting for approval" in amber; compare with the "Pending request · A" design frame; a declined one keeps the plain grey dashed look), with Cancel (with no missions yet, the list shows instead of the empty screen), and on A's Team with C's name and rank. | Hand |
 | Join sheet | Signed in, Join a mission opens a sheet with Scan QR code and Enter code, not the camera; Enter code opens in the sheet's place. Signed out it says joining needs an account. | **Automated** (75) |
 | Join sheet, Scan QR code | Scan QR code opens the scanner in the sheet's place. | Hand |
-| Code boxes | Enter code shows eight boxes with a dash between the fours. Typing fills them left to right in capitals; the dash is never typed. Pasting "k7mq-4xrt" or "K7MQ 4XRT" fills all eight. Backspace clears from the end. Portrait and landscape: all eight boxes on screen. | **Automated** (74, 75) |
+| Code boxes | Enter code shows eight boxes with a dash between the fours. Typing fills them left to right in capitals; the dash is never typed. Pasting "k7mq-4xrt" or "K7MQ 4XRT" fills all eight. Backspace clears from the end. Portrait and landscape: all eight boxes on screen. | **Automated** (75) |
 | Code boxes, the look | The next box ringed amber; the boxes fit the sheet on iPhone too. | Hand |
-| Type the code | C: Join a mission → Enter code (from the sheet, or the scanner's Enter code) → type A's code in lower case, with or without the dash → Request to join. It closes (with the scanner, from there), "Request sent to <mission>" shows, and the request is under JOINED. A wrong-shaped, wrong or reset code says "Invalid code. Double check the code and try again." | **Automated** (19, 75) |
+| Type the code | C: Join a mission → Enter code → type A's code in lower case, with or without the dash → Request to join. It closes, "Request sent to <mission>" shows, and the request is under JOINED. A wrong-shaped, wrong or reset code says "Invalid code. Double check the code and try again." | **Automated** (19, 75) |
 | Type the code, from the scanner | The scanner's Enter code leads to the same form, and closing it from there closes the scanner too. | Hand |
 | Cancel asks first | On C, Cancel on the request opens a sheet (not a popup), "Cancel request?", with Keep waiting beside a red Cancel request and no ✕. Offline, Cancel request says so in the sheet, which stays. | **Automated** (19) |
 | Approve | When A approves, the mission appears on C and the request disappears by itself, without pulling to refresh. | **Automated** (19) |
 | Decline | C's request shows as declined, and Dismiss removes it. | **Automated** (19) |
 | Reset code | A: mission code → Reset code: the sheet turns into "Reset code"; Cancel goes back to the same code. Reset → back on a new code, marked new, and it draws; the old code is refused ("isn't valid any more") and the new one asks to join. | **Automated** (51) |
 | Reset code, the rest | The green hint "Code reset. The old code no longer works." until the sheet closes. An open mission code on B switches by itself; the old code is refused (flow 51). A request sent before the reset still waits on A's Team, and A can approve it. | **Automated** (51, 76) |
+| Reset code, scanning the old code | Scanning the old code says it doesn't work. | Hand |
 | Reset code, the look | The confirm step's look (Cancel beside a red Reset, no ✕, no popup); VoiceOver/TalkBack says "Code reset". | Hand |
 
 ## Members can add people
@@ -273,7 +276,7 @@ a version only counts once it is published.
 | Check | Expected | Automate |
 |---|---|---|
 | Gone while open | B has the map open when A removes B (or deletes the mission): a sheet over the map (not a popup), "Removed from mission" / "Mission deleted", never naming who (a deletion says "was deleted by its host", and with a copy "A copy of this mission has been saved to your device. Open your copy to continue working."). With a copy: Go to Missions beside amber Open my copy, which opens the copy; without: Go to Missions alone. No ✕; swiping it down isn't possible on iOS, and the back button goes to Missions. The notice doesn't show again on Missions. | **Automated** (21, 71, 78) |
-| Leave on one phone | B leaves; B2 has the map open and nothing unsent: B2 goes back to Missions with no popup and no notice (B's copy is B's own, unless the account syncs personal missions). | **Automated** (77) |
+| Leave on one phone | B leaves keeping a copy while B2 has the map open: B2 shows no popup or notice, and the shared mission goes from B2. Whether B2 also makes its own copy depends today on which runs first, sync taking the mission off or B2's departure check (which copies a kept mission still on the phone); flow 77 accepts either. Decide which is intended. | Hand |
 | Leave on one phone, a synced copy | With a subscription (personal missions sync), B leaves keeping a copy: B2 switches to that copy with no popup. One copy, not two. | Hand |
 | Queued edits on the other phone | B2 in airplane mode edits the mission; B leaves; B2 back online: B2's map stays open on a copy of its own holding its edits. | **Automated** (77) |
 
@@ -294,7 +297,8 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | One running mission | Start sharing a second mission while one is shared: ""<first>" is already being shared, and you can share one mission at a time. End sharing it, then tap Start sharing again." | **Automated** (29) |
 | No plan | On an account with no subscription and no Op Pass, Team → Start sharing opens "Sharing needs a plan or pass" (what a subscription and an Op Pass give, and that the mission starts once you have one) with See plans and Not now. Not now goes back, and nothing reaches the server. | **Automated** (36) |
 | Op Pass | With only a test Op Pass, Start uses it: Account then lists it used on that mission, running out 72 h after the first start. A second mission can't start with it. | **Automated** (35) |
-| End | A: End sharing asks first, then the card reads "Ended. Start it again to pick up where you left off." B's map turns view only (add tools greyed) with a toast saying it isn't running any more; B's live location leaves the server. | **Automated** (28, 79) |
+| End | B's map turns view only (add tools greyed) with a toast saying it isn't running any more, when A ends sharing; B's live location leaves the server. | **Automated** (28, 79) |
+| End, the host's side | A: End sharing asks first, then the card reads "Ended. Start it again to pick up where you left off." | Hand |
 | Start again picks up | A starts it again: B's items are still there, B can edit again and B's live location comes back. | **Automated** (79) |
 | Start again picks up, members and history | The same members and history after starting again. | Hand |
 | Idle end | A shared mission unused for 24 hours (staging's dev endpoint, or the dev wrench → Make idle) stops by itself. The host's Team reads "Stopped by itself after 24 hours unused. Start sharing again…" with By itself and Start sharing, and the card STOPPED. A member's open map turns view only at once, with a toast. | **Automated** (37) |
