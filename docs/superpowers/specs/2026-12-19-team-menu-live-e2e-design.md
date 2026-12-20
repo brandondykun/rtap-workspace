@@ -85,7 +85,7 @@ user 1 signed in on the device, user 2 hosting "Maestro Host" through the API (r
 - User 2 turns Your location off: Not sharing their location at once.
 
 **70 Team menu in landscape**
-- Rotated, the menu opens as a drawer at the side, not a sheet (see App change).
+- Rotated, the menu opens as a drawer at the side, not a sheet (no "Resize panel" handle; "Hide menu" on its edge).
 - With a long team (placeholder members to 20, `fillSeats`), the list scrolls to the last member, in the drawer and,
   turned back, in the sheet.
 - Search in landscape: the field and the results stay visible with the keyboard up.
@@ -120,9 +120,8 @@ user 1 signed in on the device, user 2 hosting "Maestro Host" through the API (r
 
 - **api.js `sendPosition`** takes optional `LAT`, `LON` (default the current spot) and `SOURCE` (`live` or
   `background`, default live). The server already accepts both sources.
-- **App: test hooks on the menu panel.** The menu host gets `testID="menu-sheet"` in portrait and
-  `testID="menu-drawer"` in landscape, so flow 70 can tell the two layouts apart. No visible change. It goes out in
-  a preview update like the last one.
+- **No app change.** The menu panel already tells the layouts apart: the portrait sheet has its "Resize panel"
+  handle, the landscape drawer has none (and has "Hide menu" on its edge). Flow 70 reads those.
 - No server change.
 
 ## Calls I made (check these)
