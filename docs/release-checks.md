@@ -276,7 +276,7 @@ a version only counts once it is published.
 | Check | Expected | Automate |
 |---|---|---|
 | Gone while open | B has the map open when A removes B (or deletes the mission): a sheet over the map (not a popup), "Removed from mission" / "Mission deleted", never naming who (a deletion says "was deleted by its host", and with a copy "A copy of this mission has been saved to your device. Open your copy to continue working."). With a copy: Go to Missions beside amber Open my copy, which opens the copy; without: Go to Missions alone. No ✕; swiping it down isn't possible on iOS, and the back button goes to Missions. The notice doesn't show again on Missions. | **Automated** (21, 71, 78) |
-| Leave on one phone | Without a subscription, B leaves keeping a copy while B2 has the map open: B2 goes back to Missions with no popup, no notice and no copy (the copy is B's alone). | 77 |
+| Leave on one phone | Without a subscription, B leaves keeping a copy while B2 has the map open: B2 goes back to Missions with no popup, no notice and no copy (the copy is B's alone). | **Automated** (77) |
 | Leave on one phone, a synced copy | With a subscription, B leaves keeping a copy: the copy shows SYNCED on B and appears on B2's Missions list, one copy, not two; B2 makes none of its own. At the cloud mission limit the copy stays on B only. Needs two real devices (or a device and the simulator), as the API can't make the leaving device's copy. | Hand |
 | Queued edits on the other phone | B2 in airplane mode edits the mission; B leaves; B2 back online: B2's map stays open on a copy of its own holding its edits. | **Automated** (77) |
 
