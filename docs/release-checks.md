@@ -123,7 +123,8 @@ a version only counts once it is published.
 | Long press, the rest | While adding or editing a unit, it moves that unit. Never in OP or while measuring. | Hand |
 | Draw a line | LINE → CTR adds a point at the crosshair, Undo takes it back; fewer than 2 points: "A line needs at least 2 points" and Save off; Save adds it. | **Automated** (99) |
 | Draw a line, the rest | Tapping the map to add points, Move to CTR, Done. | Hand |
-| Draw a polygon | POLYGON → points (3 make one), or a circle: Set center at CTR, Radius; 0 or over 500 km keeps Save off. | **Automated** (99) |
+| Draw a polygon | POLYGON → points (3 make one), or a circle: Set center at CTR, Radius; 0 or over 500 km keeps Save off and says "Radius must be more than 0 and at most 500 km" under the field (nothing while it's empty). | **Automated** (99) |
+| Draw a polygon, the area | As a circle, the area on the Radius heading appearing (once a radius is typed) moves nothing: the field and everything under it stay put. | Hand |
 | View and edit an item | Tap an item: read-only view with Center, Show/Hide, Delete ("Tap again" to confirm). Edit unlocks; Cancel locks, and Save keeps the change. | **Automated** (06, 45) |
 | View and edit, lines and rings | Fit for lines and polygons, Ring, Lengths. Opening a saved line fits it on screen. | Hand |
 | Notes | "No notes — tap to add" edits in place; Save keeps the note. On Android the keyboard opens, not just a cursor. | **Automated** (100) |
