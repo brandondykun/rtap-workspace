@@ -9,7 +9,8 @@ automated:
 - **E2E**: one phone, scriptable as it is (seed the account and data first).
 - **E2E + API**: one phone, with a second account acting through the API from the test's setup (inviting, approving,
   removing, ending a subscription). Still scriptable.
-- **Automated (NN)**: covered by the Maestro test `map/.maestro/flows/NN-*.yaml`. The tests run on Android only
+- **Automated (NN)**: covered by the Maestro test `map/.maestro/flows/NN-*.yaml`; mNN is a merged flow
+  (`mNN-*.yaml`), whose sections are headed by the old flow numbers they came from. The tests run on Android only
   (`cd map && scripts/e2e.sh` with an Android device plugged in), so skip it on Android when that test passed on
   this build, and still check it on the iPhone by hand. Flows run the code built into the installed app; to check an
   over-the-air update before a new build, run `OTA=1 scripts/e2e.sh` (each flow restarts onto the update first).
@@ -148,24 +149,24 @@ a version only counts once it is published.
 | Map settings | Basemap, symbol size, label size, terrain height, terrain in 2D, north reference, manual declination and panel background each take effect. | Hand |
 | Location off | Deny location: the banner "Location is off, so your position and range are hidden…" with Settings and Dismiss; dismissed, it stays gone. | **Automated** (100) |
 | Location off, the rest | Settings shows "Location is off…" with Open Settings. Turning it on in system settings and coming back shows your position. | Hand |
-| Team menu on shared missions only | The toolbar shows TEAM on a shared mission and not on a personal one. | **Automated** (68) |
-| Team menu statuses | Menu rows match the map markers, in fuller words: Active · map open, Active · in the background, Last seen 3 min ago · had the map open / Last seen 1 hr 20 min ago · was in the background when dimmed (the map label says "3 min ago"), Not sharing their location when there is no marker. Your row: Active · sharing your location / Not sharing your location. (Ages in hours: unit tests.) | **Automated** (68, 69) |
+| Team menu on shared missions only | The toolbar shows TEAM on a shared mission and not on a personal one. | **Automated** (m20) |
+| Team menu statuses | Menu rows match the map markers, in fuller words: Active · map open, Active · in the background, Last seen 3 min ago · had the map open / Last seen 1 hr 20 min ago · was in the background when dimmed (the map label says "3 min ago"), Not sharing their location when there is no marker. Your row: Active · sharing your location / Not sharing your location. (Ages in hours: unit tests.) | **Automated** (m20) |
 | Team menu statuses, the symbols | Each teammate's role symbol as the map draws it, dimmed when stale or not sharing. | Hand |
-| Team menu tap centers | Tapping a member with a position centers the map on them; the menu stays open. | **Automated** (68, 70) |
+| Team menu tap centers | Tapping a member with a position centers the map on them; the menu stays open. | **Automated** (m20) |
 | Team menu tap centers, the zoom | Centering on a member keeps the zoom. | Hand |
-| Team menu untappable rows | Not sharing members and the You row do nothing when tapped. | **Automated** (68) |
-| Team menu search | The search button (Open search / Close search) opens a field that filters everyone by callsign, rank or name; your own row ("… (you)") stays only while it matches too; with no match it reads "No members match "<search>"." | **Automated** (68, 70) |
-| Team menu, your card | Your card is first, with your callsign and a YOU pill; screen readers read "<callsign> (you)" and your status. | **Automated** (68) |
+| Team menu untappable rows | Not sharing members and the You row do nothing when tapped. | **Automated** (m20) |
+| Team menu search | The search button (Open search / Close search) opens a field that filters everyone by callsign, rank or name; your own row ("… (you)") stays only while it matches too; with no match it reads "No members match "<search>"." | **Automated** (m20) |
+| Team menu, your card | Your card is first, with your callsign and a YOU pill; screen readers read "<callsign> (you)" and your status. | **Automated** (m20) |
 | Team menu, your card, the look | Your card is on a darker rounded card, with your blue arrow marker. | Hand |
-| Team menu header | The header reads TEAM alone (no member count); Search and Manage team sit side by side on the right. | **Automated** (68) |
+| Team menu header | The header reads TEAM alone (no member count); Search and Manage team sit side by side on the right. | **Automated** (m20) |
 | Requests waiting indicators | A hosts Op Iron; B asks to join with its code. Within a couple of seconds, without pulling down: A's Missions card for Op Iron shows a pill read as "1 request waiting", and tapping it opens Team for it (Requests, read as "Requests, 1 request waiting"); on Op Iron's map, TEAM has a dot (read as "TEAM, requests waiting"), and the main menu's Manage team row shows the count. A approves: every indicator goes. | **Automated** (31) |
 | Requests waiting, the look | The pill is amber on the map picture's top right corner (person-and-clock icon and the count, ringed in the screen's colour; compare with the "Mission card · join requests" design frame), not clipped, also on the last-opened card; tapping the rest of the card opens the map. The Team menu's Manage team button shows the count at its top right, and so does Manage team on Op Iron's ⋯ sheet in Missions. A request on another mission doesn't dot this map's TEAM. A member sees them only while Members can add people is on (turning it on or off updates them within seconds). Portrait and landscape; the count doesn't clip on the small header button. VoiceOver reads them as on Android. | Hand |
 | Team menu status words | Status lines are words only, no icon beside them; Active is green on active rows. Use Developer menu → Team preview to see every state. | Hand |
-| Team menu, mission not running | A mission that isn't running (tested: gone idle): the menu shows "Locations show while the mission is running." and every member, you included, reads Not sharing. | **Automated** (71) |
+| Team menu, mission not running | A mission that isn't running (tested: gone idle): the menu shows "Locations show while the mission is running." and every member, you included, reads Not sharing. | **Automated** (m20) |
 | Team menu, mission ended or not started | The same on an ended mission and on one not started yet. | Hand |
-| Team menu, Manage team | The Manage team button in the header opens the Team screen. | **Automated** (68) |
-| Team menu closes when sharing stops | With the menu open, losing the mission (removed, or the host deletes it): the menu closes for the sheet, and TEAM goes. (Ending sharing keeps TEAM: the menu then says locations show while the mission is running.) | **Automated** (71) |
-| Team menu layouts | Portrait shows a sheet and landscape a drawer; both scroll with a long member list. | **Automated** (70) |
+| Team menu, Manage team | The Manage team button in the header opens the Team screen. | **Automated** (m20) |
+| Team menu closes when sharing stops | With the menu open, losing the mission (removed, or the host deletes it): the menu closes for the sheet, and TEAM goes. (Ending sharing keeps TEAM: the menu then says locations show while the mission is running.) | **Automated** (m20) |
+| Team menu layouts | Portrait shows a sheet and landscape a drawer; both scroll with a long member list. | **Automated** (m20) |
 | Manual position | Use my position from Manual → Set: type a grid; the ME row uses it, marked MANUAL. | **Automated** (47) |
 | Manual position on the map | Choose on map, and Adjust on map for one already set. | Hand |
 | Allow Once (iPhone) | After an Allow Once grant expires, choosing GPS asks again. | Hand |
@@ -176,16 +177,16 @@ a version only counts once it is published.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Open | PLOT → the card under the toolbar with zone, square, easting, northing. Zone and square come from the crosshair. | **Automated** (04, 43) |
+| Open | PLOT → the card under the toolbar with zone, square, easting, northing. Zone and square come from the crosshair. | **Automated** (m02) |
 | Open, the keyboard | Easting has the keyboard up on opening (on Android too, not just a cursor). | Hand |
-| Typing | Each field moves on to the next once full, so a grid types straight through. Backspace in an empty field goes back one, so a whole grid erases in one go. | **Automated** (43) |
+| Typing | Each field moves on to the next once full, so a grid types straight through. Backspace in an empty field goes back one, so a whole grid erases in one go. | **Automated** (m02) |
 | Pasting a grid | Pasting a full grid into the first field spreads it across all four. | Hand |
-| Validation | "Valid · … from you" for a good grid; "Easting and northing need the same number of digits". Plot stays disabled until valid. | **Automated** (04, 11, 43) |
+| Validation | "Valid · … from you" for a good grid; "Easting and northing need the same number of digits". Plot stays disabled until valid. | **Automated** (m02) |
 | Validation, pasted text | Pasting letters into easting or northing: "Easting and northing are digits only"; a pasted reference that isn't one: "Not an MGRS reference". | Hand |
-| Plot | The map moves to the TEMP POINT; the card shows its grid and ALT. | **Automated** (04, 43) |
+| Plot | The map moves to the TEMP POINT; the card shows its grid and ALT. | **Automated** (m02) |
 | Plot, first tap and the line | Plot works on the first tap with the keyboard up (iPhone). A dashed line runs from you to the TEMP POINT. | Hand |
-| Clear and save | Clear removes it. Save → Unit / Point opens Add with the location filled in. | **Automated** (04, 11, 43) |
-| Stays open | Tapping the map doesn't close the card; Cancel does. Opening another menu ends quick plot. | **Automated** (11) |
+| Clear and save | Clear removes it. Save → Unit / Point opens Add with the location filled in. | **Automated** (m02) |
+| Stays open | Tapping the map doesn't close the card; Cancel does. Opening another menu ends quick plot. | **Automated** (m02) |
 | Landscape keyboard (Android) | Cancel and Plot stay above the keyboard. | Hand |
 
 ## Sync and the shared mark
@@ -283,7 +284,7 @@ a version only counts once it is published.
 
 | Check | Expected | Automate |
 |---|---|---|
-| Gone while open | B has the map open when A removes B (or deletes the mission): a sheet over the map (not a popup), "Removed from mission" / "Mission deleted", never naming who (a deletion says "was deleted by its host", and with a copy "A copy of this mission has been saved to your device. Open your copy to continue working."). With a copy: Go to Missions beside amber Open my copy, which opens the copy; without: Go to Missions alone. No ✕; swiping it down isn't possible on iOS, and the back button goes to Missions. The notice doesn't show again on Missions. | **Automated** (21, 71, 78) |
+| Gone while open | B has the map open when A removes B (or deletes the mission): a sheet over the map (not a popup), "Removed from mission" / "Mission deleted", never naming who (a deletion says "was deleted by its host", and with a copy "A copy of this mission has been saved to your device. Open your copy to continue working."). With a copy: Go to Missions beside amber Open my copy, which opens the copy; without: Go to Missions alone. No ✕; swiping it down isn't possible on iOS, and the back button goes to Missions. The notice doesn't show again on Missions. | **Automated** (21, m20, 78) |
 | Leave on one phone | Without a subscription, B leaves keeping a copy while B2 has the map open: B2 goes back to Missions with no popup, no notice and no copy (the copy is B's alone). | **Automated** (77) |
 | Leave on one phone, a synced copy | With a subscription, B leaves keeping a copy: the copy shows SYNCED on B and appears on B2's Missions list, one copy, not two; B2 makes none of its own. At the cloud mission limit the copy stays on B only. Needs two real devices (or a device and the simulator), as the API can't make the leaving device's copy. | Hand |
 | Queued edits on the other phone | B2 in airplane mode edits the mission; B leaves; B2 back online: B2's map stays open on a copy of its own holding its edits. | **Automated** (77) |
@@ -358,7 +359,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | Heading cone | The cone turns around B's disc as B turns, pointing the way B faces, also when A rotates the map. With no heading there's no cone. | Hand |
 | Still, never dims | Both phones on the map, set down still (or indoors without GPS) for 5 min or more, while you pan around. Neither marker dims on the other phone. | Hand |
 | Labels hide zoomed out | Zoom A out past the level where point labels disappear: B's callsign disappears with them, and B's disc and cone stay. Zoom back in: the callsign returns. | **Automated** (105, via `scripts/e2e-map-labels.sh`, which reads the screenshots with the Mac's text recognition) |
-| Closing the app dims | B goes silent (closing the app; the flow stops B's updates through the API): after 60 s A's Team menu says "Last seen 1 min ago · had the map open" (or "· was in the background"). | **Automated** (69) |
+| Closing the app dims | B goes silent (closing the app; the flow stops B's updates through the API): after 60 s A's Team menu says "Last seen 1 min ago · had the map open" (or "· was in the background"). | **Automated** (m20) |
 | Closing the app dims, a real close | B really closes the app (swiped away or backgrounded without background sharing): A's Team menu says Last seen after a minute. | Hand |
 | Closing the app dims, the marker | On A the marker dims after 60 s, its cone disappears, and it shows the age: "<N> s ago", then "<N> min ago", then "<N> h ago". | Hand |
 | Gone after 24 h | With B still closed, B's marker stays on A, dimmed, with its age in hours ("3 h ago"), and disappears 24 h after B's last update. (The 24 h cut-off itself is covered by the server tests; a hand check only needs the marker still there after an hour or more.) | Hand |
@@ -370,7 +371,7 @@ Fill seats; Missions' wrench steps the test subscription through the tiers and a
 | One marker for one account | B and B2 are on the same account and both have the map open. A sees one marker for B, not two. | Hand |
 | Hand over | B's phone switches Your location off, closes the map or signs out: B2's marker shows on A at once. If B's phone just goes silent, B2 takes over 60 s after it stops. There's never a gap or a second marker. | Hand |
 | Removed, left or stopped | When B is removed from the mission, leaves it, or the mission ends, B's marker vanishes from A's map (checked on A's Team menu, which lists the states the markers show). | **Automated** (52) |
-| Removed, left or stopped, the rest | B's marker also vanishes when the mission goes idle (A's Team menu says locations show while the mission is running, everyone Not sharing) or it's deleted (B's map shows Mission deleted). | **Automated** (71) |
+| Removed, left or stopped, the rest | B's marker also vanishes when the mission goes idle (A's Team menu says locations show while the mission is running, everyone Not sharing) or it's deleted (B's map shows Mission deleted). | **Automated** (m20) |
 | Removed, left or stopped, plan lapse | B's marker vanishes when A's plan lapses (automated with batch 4's staging addition). | Hand |
 | Your location on by default | A fresh join of a mission shows Your location already on in its Team screen. | **Automated** (41) |
 | Your marker without touching it | After that fresh join, B's marker appears for teammates without B touching anything. | Hand |
@@ -407,20 +408,20 @@ Development builds buy through RevenueCat's Test Store (`docs/store-purchases-se
 | CURRENT follows the period | With Squad monthly, Plans opens on Monthly with Squad CURRENT; on Annual, Squad isn't CURRENT and the button says Switch. With Squad annual, it opens on Annual. | Hand |
 | Switch tier | With Squad, Switch to Platoon: Account shows Platoon · 30 members; on Android only one subscription remains in Google Play. | Hand |
 | Buy an Op Pass | Op Pass → Squad → Buy: "Op Pass added"; Plans' Op Pass card shows 1 unused Op Pass; starting a mission uses it (72 h). | Hand |
-| Op Passes on Account | After getting a pass, Account has an Op Passes row: "Squad Op Pass, Not used yet. Bought …". Once a mission starts with it: "In use on <mission>. Expires …". No row without passes. | **Automated** (35, 83) |
+| Op Passes on Account | After getting a pass, Account has an Op Passes row: "Squad Op Pass, Not used yet. Bought …". Once a mission starts with it: "In use on <mission>. Expires …". No row without passes. | **Automated** (35, m31) |
 | Op Passes on Account, used up | Used-up passes drop off the row (none left: no row). | **Automated** (89) |
 | Start with… | With Squad and a Platoon pass, Team → Start opens Start with: Squad (picked) and Platoon Op Pass; in landscape its Start sharing is reachable. Start with the pass: 1/30, and Account shows the pass in use. With only a subscription that fits, Start starts at once; whenever a pass fits, even just one and no subscription, Start with opens. Two unused passes of a tier are listed once ("2 unused"). | **Automated** (35, 80) |
 | Start with…, store periods | With a store plan (Squad Monthly), the option reads "Squad Monthly". | Hand |
 | First run: empty Missions | No missions: "No missions yet", one line on what a mission is, Create mission, Join a mission, and How RTAP works (opens Help). Create mission stays on Missions. Signed out, Join a mission opens a sheet saying an account is needed; its Sign in opens Sign in. Portrait and landscape (all three reachable). | **Automated** (96) |
-| Empty Hosting and Joined | With a mission on the device and none hosted or joined, Hosting's dashed card says the next step: signed out "Sign in" (opens Sign in); no plan or pass "See plans"; able to share "Start sharing" naming that mission (it shares); no mission of your own "Create". Joined's card says "Join a mission"; signed out it opens the sheet saying an account is needed. While searching, the dashed cards are hidden. | **Automated** (84) |
+| Empty Hosting and Joined | With a mission on the device and none hosted or joined, Hosting's dashed card says the next step: signed out "Sign in" (opens Sign in); no plan or pass "See plans"; able to share "Start sharing" naming that mission (it shares); no mission of your own "Create". Joined's card says "Join a mission"; signed out it opens the sheet saying an account is needed. While searching, the dashed cards are hidden. | **Automated** (m31) |
 | Empty Hosting and Joined, the rest | PERSONAL first, then HOSTING · 0 and JOINED · 0. Signed in, Join a mission opens the scanner. The Hosting and Joined filters show the same cards when empty; with missions joined, + Join sits on the JOINED heading; no Scan button in the header, no "Tap ⋯" hint; Help shows WAYS TO USE RTAP and the four steps. | Hand |
-| Buy then share | Free account, Start sharing on Team or a card's ⋯: "Sharing needs a plan or pass" with Not now and See plans. The empty Hosting card's See plans opens Plans saying "To start sharing, pick a plan or an Op Pass". | **Automated** (08, 36, 84) |
+| Buy then share | Free account, Start sharing on Team or a card's ⋯: "Sharing needs a plan or pass" with Not now and See plans. The empty Hosting card's See plans opens Plans saying "To start sharing, pick a plan or an Op Pass". | **Automated** (08, 36, m31) |
 | Buy then share, buying | Buying a plan goes straight back and the mission starts sharing; buying an Op Pass goes back to Start with to pick it. | Hand |
-| Plan chip | Missions' account panel shows FREE, or SQUAD · 9 and any unused passes; tapping opens Plans. | **Automated** (83) |
+| Plan chip | Missions' account panel shows FREE, or SQUAD · 9 and any unused passes; tapping opens Plans. | **Automated** (m31) |
 | Loading spinners | On a slow device (or a big account): Missions, a mission's map while it opens, Activity, Layers and Callsign and rank show a muted spinner if loading takes more than a moment; a quick load shows none. Already there: Team's Sharing card, an item's panel, a card's ⋯ sheet, the mission code and Plans. | Hand |
 | No flash of a wrong state | Force-quit with a stopped mission (and a running one) in the list, reopen: each card shows its real state from the first frame; a stopped one never shows as running first. Same coming back from the background after 20+ minutes. Also on the map: hide an item, reopen the mission (it never shows for a moment); open an item (Hide/Show, Ring, its overlays and its sync line are right the moment it opens, never changing after); Layers, Activity (no initials or new marks changing), the Menu's Team line, Mission code, Callsign and rank, a card's ⋯ title, and Account's Op Passes all open complete. | Hand |
 | Hosted missions limit | With the limit at 2 (staging's test setup), host two missions (running or stopped), then Start sharing a third: "Max missions in the cloud reached. Delete an old mission, then try again."; nothing is shared. Delete one of the two, Start sharing again: it shares. The limit goes back to 100. | **Automated** (90) |
-| Avatar badge | The account avatar shows a red ! while the email is not confirmed; else a star with a subscription, a ticket with an Op Pass and no subscription; no badge with neither. | **Automated** (57, 83) |
+| Avatar badge | The account avatar shows a red ! while the email is not confirmed; else a star with a subscription, a ticket with an Op Pass and no subscription; no badge with neither. | **Automated** (57, m31) |
 | Avatar badge, the look and ending | The badge is amber (red for !) on the portrait header, landscape column, rail and folded chip; the folded chip shows a plain dot in the same colour. The badge goes once a plan or pass ends. | Hand |
 | Same Start / End on Team | Team's Start sharing and End sharing are the same buttons as on the ⋯ sheet: amber with a play mark, darker red with a white stop mark; Starting… / Ending… while they work. | Hand |
 | A mission's ⋯, the actions | A long press opens the sheet too. Rename edits the name in the sheet (Cancel goes back unchanged; Save renames and the sheet slides away); Delete asks in it (Cancel back to the rows; Delete removes it); a member's Leave asks in it, and Cancel changes nothing. | **Automated** (98) |
@@ -453,7 +454,7 @@ Development builds buy through RevenueCat's Test Store (`docs/store-purchases-se
 | Renewal reaches the server | Test Store / sandbox monthly renews within minutes: the running mission keeps running past the first period's end, without opening Plans. | Hand |
 | Restore | On a second account on the same store account, Restore purchases moves the plan there (the first account loses it). With nothing bought: "Nothing to restore". Either toast shows on Plans. | Hand |
 | No plan on Team | A host with no plan or pass: Start opens the "Sharing needs a plan or pass" sheet; its See plans opens Plans. | **Automated** (08) |
-| Run tag on Missions | A host's card shows LIVE, ENDED (By you) or STOPPED (By itself); a member's card follows the host's End and Start through sync (ENDED, By its host; LIVE again), without a refresh. | **Automated** (37, 85) |
+| Run tag on Missions | A host's card shows LIVE, ENDED (By you) or STOPPED (By itself); a member's card follows the host's End and Start through sync (ENDED, By its host; LIVE again), without a refresh. | **Automated** (37, m31) |
 | Run tag on Missions, the rest | NOT STARTED (a shared mission never started; one device can't reach it), and the tag colours. ("Op Pass ran out": flow 89.) | Hand |
 | Refund ends access | Refund an Op Pass or plan (sandbox / Play test card): its mission stops and Account no longer shows it. | Hand |
 
