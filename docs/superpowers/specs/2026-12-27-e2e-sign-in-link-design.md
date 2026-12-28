@@ -1,0 +1,66 @@
+# Test sign-in link for Maestro (design)
+
+Approved by the owner 2026-12-27 (the tokens-in-the-link version, after asking why the script's own sign-in couldn't
+be used).
+
+## Why
+
+After steps 1 and 2 (shorter guard checks; detail checks moved to jest), a full Maestro run is about 3.9 h on the
+iOS Simulator. Setup is about 55 min of that: most flows sign test user 1 in by typing an email and password on Sign in
+(about 50 s each, plus the wait for the password-save prompt). That path is also the least reliable part of the suite
+(keyboard, password-save prompts, ignored taps). The goal is the whole suite under 2 h eventually; this is the largest
+single cut.
+
+## Goals
+
+- A flow that only needs "signed in as test user 1" gets there in seconds, without the Sign in screen.
+- The Sign in screen keeps its own on-device tests: m01, m07, the user 4 account flows (m08–m10), and m13's ask before
+  the device's missions join (`sign-in-user1-typed.yaml`).
+- JS only: an OTA to the preview channel or a new preview build carries it.
+
+## Anti-goals
+
+- Never works on the production channel or against the production API.
+- No change to how a real user signs in.
+- The link (which holds a session) never reaches Sentry.
+
+## Approaches considered
+
+1. **The script's sign-in in the link (chosen).** `api.js` already signs in on staging. It signs in once more (a
+   session of the app's own, so a sign-out on the device doesn't end the script's) and opens
+   `map-preview://e2e-sign-in?auth=<the sign-in response, %-encoded JSON>`. No API change, no staging deploy.
+2. A one-time code from a new staging endpoint, swapped by the app for a session. Nothing usable left in a log, but an
+   API change and a deploy to protect staging test accounts. Rejected by the owner as more than this needs.
+3. Launch arguments: a native module and a new native build. Rejected.
+
+## Design
+
+**App (`map/`)**
+
+- Route `src/app/e2e-sign-in.tsx` → `features/dev/E2eSignInScreen`. Does nothing and goes home on the production
+  channel (`Updates.channel`), against `api.rtap.app`, or without an API URL (`e2eSignInAllowed`).
+- Otherwise it reads the sign-in response (`parseE2eAuth`: tokens and a user with an id, else an error on screen),
+  marks the welcome seen, and finishes through `afterSignIn(res, 'welcome', 2, confirm)`: the same path as Sign in, with
+  the same ask before the device's missions join (`useCombineConfirm`); 2 screens to leave (the link's and the
+  welcome's), so Missions is the bottom screen. A failure stays on screen in words (`Test sign-in link failed: …`).
+- Sentry: any breadcrumb or performance event mentioning `e2e-sign-in` is dropped (`redactBreadcrumb`,
+  `redactTransaction`). Sentry is off on the iOS Simulator anyway; this covers the Pixel.
+
+**Maestro (`map/.maestro`)**
+
+- `api.js` `ACTION: signInLink` → `output.signInLink` (every character outside `A-Z a-z 0-9 - _ .` %-encoded, so it
+  passes through adb's shell and simctl unchanged; `map-dev` / `map-preview` from `APP_ID`, none for the store app).
+- `sign-in-user1.yaml`: reset user 1 (PLAN / PASS as before), `signInLink`, `openLink`, then wait for the link's
+  screen to go. The typed version is kept as `sign-in-user1-typed.yaml` (m13).
+- The flows themselves don't change: they already reach `sign-in-user1` signed out on Missions.
+
+## Later (not in this change)
+
+- Skipping the welcome and callsign sheet of `fresh-signed-out` when a sign-in follows (a fresh install could open the
+  link straight after the Terms gate).
+- `sign-in-user2` / `sign-in-user4` stay typed (few uses; user 4's flows are about accounts).
+
+## Rollout
+
+App commit → an OTA to the preview channel (or new preview builds) with the owner's OK → run the flows that use
+`sign-in-user1` on both devices → commit the Maestro side.
