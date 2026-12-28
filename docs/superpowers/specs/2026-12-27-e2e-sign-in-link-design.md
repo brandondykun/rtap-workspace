@@ -1,7 +1,7 @@
 # Test sign-in link for Maestro (design)
 
 Approved by the owner 2026-12-27 (the tokens-in-the-link version, after asking why the script's own sign-in couldn't
-be used).
+be used). Changed 2026-12-28, with the owner's OK, to carry only the refresh token (see "Link format").
 
 ## Why
 
@@ -28,7 +28,7 @@ single cut.
 
 1. **The script's sign-in in the link (chosen).** `api.js` already signs in on staging. It signs in once more (a
    session of the app's own, so a sign-out on the device doesn't end the script's) and opens
-   `map-preview://e2e-sign-in?auth=<the sign-in response, %-encoded JSON>`. No API change, no staging deploy.
+   `map-preview://e2e-sign-in?refresh=<that session's refresh token>`. No API change, no staging deploy.
 2. A one-time code from a new staging endpoint, swapped by the app for a session. Nothing usable left in a log, but an
    API change and a deploy to protect staging test accounts. Rejected by the owner as more than this needs.
 3. Launch arguments: a native module and a new native build. Rejected.
@@ -38,9 +38,11 @@ single cut.
 **App (`map/`)**
 
 - Route `src/app/e2e-sign-in.tsx` → `features/dev/E2eSignInScreen`. Does nothing and goes home on the production
-  channel (`Updates.channel`), against `api.rtap.app`, or without an API URL (`e2eSignInAllowed`).
-- Otherwise it reads the sign-in response (`parseE2eAuth`: tokens and a user with an id, else an error on screen),
-  marks the welcome seen, and finishes through `afterSignIn(res, 'welcome', 2, confirm)`: the same path as Sign in, with
+  channel (`Updates.channel`), against `api.rtap.app`, or without an API URL (`e2eLinksAllowed`).
+- Otherwise it reads the refresh token (`readE2eRefresh`: a JWT, else an error on screen), trades it for a pair of its
+  own (`auth/refresh/`) and reads the account with it (`me/`; `fetchE2eSession`, straight to the server, around the
+  session client): the same `{ user, tokens }` that `auth/login/` answers. Both stay allowed for an account behind on
+  the Terms. Then it marks the welcome seen and finishes through `afterSignIn(res, 'welcome', 2, confirm)`: the same path as Sign in, with
   the same ask before the device's missions join (`useCombineConfirm`); 2 screens to leave (the link's and the
   welcome's), so Missions is the bottom screen. A failure stays on screen in words (`Test sign-in link failed: …`).
 - Sentry: any breadcrumb or performance event mentioning `e2e-sign-in` is dropped (`redactBreadcrumb`,
@@ -48,11 +50,19 @@ single cut.
 
 **Maestro (`map/.maestro`)**
 
-- `api.js` `ACTION: signInLink` → `output.signInLink` (every character outside `A-Z a-z 0-9 - _ .` %-encoded, so it
-  passes through adb's shell and simctl unchanged; `map-dev` / `map-preview` from `APP_ID`, none for the store app).
+- `api.js` `ACTION: signInLink` → `output.signInLink` (`map-dev` / `map-preview` from `APP_ID`, none for the store
+  app). A JWT is letters, digits, `-`, `_` and `.` only, so it passes through adb's shell, simctl and iOS unchanged.
 - `sign-in-user1.yaml`: reset user 1 (PLAN / PASS as before), `signInLink`, `openLink`, then wait for the link's
   screen to go. The typed version is kept as `sign-in-user1-typed.yaml` (m13).
 - The flows themselves don't change: they already reach `sign-in-user1` signed out on Missions.
+
+## Link format
+
+The first versions carried the whole sign-in response (JSON, %-encoded, then base64url, because iOS decodes some of a
+%-encoded link on its way to the app). Both failed on the Simulator: iOS cuts a link off at about 2048 characters, and
+the response is about 2050 characters of JSON (two tokens of about 710 each), 2740 in base64url. The app got the first
+2016 characters of the value. Only the refresh token goes now: about 750 characters in all, and the app builds the rest
+with two staging requests. The screen's error says which step failed and the length that arrived, never a value.
 
 ## Later (not in this change)
 
