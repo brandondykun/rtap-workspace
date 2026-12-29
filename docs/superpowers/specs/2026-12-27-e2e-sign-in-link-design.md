@@ -64,10 +64,18 @@ the response is about 2050 characters of JSON (two tokens of about 710 each), 27
 2016 characters of the value. Only the refresh token goes now: about 750 characters in all, and the app builds the rest
 with two staging requests. The screen's error says which step failed and the length that arrived, never a value.
 
+## Reset past the first run (added 2026-12-29)
+
+`<scheme>://e2e-reset?ready=1` (`&callsign=…`) clears the app as the plain reset does, then records the first run as
+its taps would (`features/dev/first-run`: the Terms agreed to the newer of the copy fetched before the reset and the
+bundled one, the welcome seen, the callsign sheet answered with Not now or the callsign saved), and shows
+`e2e-reset-done` instead of restarting. `fresh-signed-out` waits for that mark, restarts the app itself and waits for
+Missions. Saves the Terms gate, welcome and callsign sheet before every flow (about 20-40 s each), and the app's own
+reload, which raced the flow's checks on the Simulator. The first run's screens stay tested where they are the subject
+(m01, m06, m10). A build without `ready` ignores it (a plain reset): the flow taps through as before.
+
 ## Later (not in this change)
 
-- Skipping the welcome and callsign sheet of `fresh-signed-out` when a sign-in follows (a fresh install could open the
-  link straight after the Terms gate).
 - `sign-in-user2` / `sign-in-user4` stay typed (few uses; user 4's flows are about accounts).
 
 ## Rollout
